@@ -1,6 +1,6 @@
 // ضغطي - Service Worker
 // ارفع رقم الكاش مع كل تحديث
-const CACHE_NAME = 'daghti-v1';
+const CACHE_NAME = 'daghti-v3';
 const ASSETS = [
   './',
   './index.html',
