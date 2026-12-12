@@ -1,6 +1,6 @@
-// ضغطي - Service Worker
+// مؤشرات (daghti) - Service Worker
 // ارفع رقم الكاش مع كل تحديث
-const CACHE_NAME = 'daghti-v4';
+const CACHE_NAME = 'daghti-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -31,7 +31,7 @@ self.addEventListener('fetch', (e) => {
   // الصفحة: الشبكة أولاً ثم الكاش (حتى تصل التحديثات بسرعة)
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      fetch(req.url, { cache: 'no-cache' })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy));
