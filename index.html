@@ -83,8 +83,10 @@ main{padding-bottom:calc(104px + var(--sab))}
 .dh .dd{font-size:16px;color:var(--text2)}
 .dh i{font-style:normal;margin-inline-start:auto;font-size:14px;color:var(--muted)}
 .dh+.rows{margin-top:0}
-.row .p,.row .s{white-space:nowrap}
-@media (max-width:430px){.row{gap:10px;padding:8px 16px}.row .t{width:58px}.row .v{font-size:22px}.row .nt{padding-inline-start:68px}}
+.row .ps{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px;font-size:15px}
+.row .ps>span{white-space:nowrap}
+.row .ps .sep{color:#C9C9D1}
+.row .ps .s{font-weight:500}
 .rows .row:first-child{border-top:0}
 .rlist{display:none;margin-bottom:12px}
 .rlist>h2{margin:8px 4px 0;font-size:17px;font-weight:600}
@@ -99,8 +101,8 @@ canvas.chart.sm{height:120px}
 .row:active{background:#F4F4F7}
 .row .t{width:66px;font-size:15px;color:var(--muted);flex:none}
 .row .v{font-size:24px;font-weight:500}
-.row .p{font-size:15px;color:var(--muted);flex:1;min-width:0}
-.row .s{font-size:15px;color:var(--text2);display:flex;align-items:center;gap:6px}
+.row .p{color:var(--muted)}
+.row .s{color:var(--text2)}
 .row .pi{color:var(--muted);display:flex}
 .row .nt{flex-basis:100%;font-size:14px;color:var(--muted);padding-inline-start:78px;margin-top:-6px;line-height:1.6}
 .empty{text-align:center;padding:32px 16px;color:var(--muted);line-height:1.8}
@@ -274,6 +276,8 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
 }
 @media (min-width:760px){ .entrygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start} .sheet .panel{max-width:760px} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation-duration:0s!important} }
+@media (max-width:430px){.row{gap:10px;padding:8px 16px}.row .t{width:54px;font-size:14px}.row .v{font-size:21px}.row .ps{font-size:14px;column-gap:5px}.row .nt{padding-inline-start:64px}}
+@media (max-width:380px){.row .ps{flex-direction:column;align-items:flex-start}.row .ps .sep{display:none}}
 </style>
 </head>
 <body>
@@ -336,11 +340,11 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
       <div class="rcount" id="rCount"></div>
     </div></div>
     <div class="wrap">
-      <div id="rBody"></div>
       <div class="btns">
         <button class="btn" id="rPdf"><svg class="i"><use href="#i-doc"/></svg>تقرير PDF</button>
         <button class="btn ghost" id="rCsv"><svg class="i"><use href="#i-table"/></svg>ملف Excel</button>
       </div>
+      <div id="rBody"></div>
       <p class="note" id="rNote"></p>
     </div>
   </section>
@@ -568,7 +572,7 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
 
 <script>
 'use strict';
-const APP_VERSION = '5.1';
+const APP_VERSION = '5.2';
 const APP_URL = 'https://khalidmaz.github.io/daghti/';
 const LS_REC = 'daghti.records.v1';
 const LS_SUG = 'daghti.sugar.v1';
@@ -789,6 +793,16 @@ function setTab(t){
 document.addEventListener('click',e=>{const b=e.target.closest('.seg button[data-t]'); if(b) setTab(b.dataset.t);});
 
 /* ---------- عرض السجل ---------- */
+/* لون نص التصنيف: نفس لون التصنيف بدرجة أغمق حتى يُقرأ على الأبيض */
+const INK={'#D99A06':'#8A6300','#EA7A14':'#C2410C','#16A34A':'#15803D','#15803D':'#166534','#DC2626':'#C81E1E','#991B1B':'#991B1B','#2563EB':'#1D4ED8'};
+function inkOf(hex){
+  if(INK[hex]) return INK[hex];
+  const m=/^#?([0-9a-f]{6})$/i.exec(hex||''); if(!m) return 'var(--text2)';
+  const n=parseInt(m[1],16); let r=n>>16, g=(n>>8)&255, b=n&255;
+  const lum=(0.299*r+0.587*g+0.114*b)/255, k=lum>0.55?0.62:lum>0.4?0.78:0.9;
+  r=Math.round(r*k); g=Math.round(g*k); b=Math.round(b*k);
+  return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+}
 function dayGroups(list,rowFn){
   let html='',cur='',buf='',n=0,t0=0;
   const flush=()=>{ if(!buf) return; const today=isoDate(t0)===isoDate(Date.now());
@@ -802,8 +816,8 @@ function rowBP(x){
   return '<div class="row" role="button" tabindex="0" data-k="bp" data-id="'+escapeHtml(x.id)+'">'+
     '<span class="t">'+fTime(x.t)+'</span>'+
     '<span class="v num">'+x.sys+'/'+x.dia+'</span>'+
-    '<span class="p">'+(x.pulse?'نبض <span class="num">'+x.pulse+'</span>':'')+'</span>'+
-    '<span class="s"><i class="dot" style="background:'+cc.c+'"></i>'+escapeHtml(cc.l)+'</span>'+
+    '<span class="ps">'+(x.pulse?'<span class="p">نبض <span class="num">'+x.pulse+'</span></span><span class="sep" aria-hidden="true">|</span>':'')+
+    '<span class="s" style="color:'+inkOf(cc.c)+'">'+escapeHtml(cc.l)+'</span></span>'+
     (x.hasPhoto?'<span class="pi" aria-label="فيها صورة">'+I('camera','sm')+'</span>':'')+
     (note?'<span class="nt">'+escapeHtml(note)+'</span>':'')+'</div>';
 }
@@ -813,8 +827,8 @@ function rowSU(x){
   return '<div class="row" role="button" tabindex="0" data-k="su" data-id="'+escapeHtml(x.id)+'">'+
     '<span class="t">'+fTime(x.t)+'</span>'+
     '<span class="v num">'+fmtSug(x.mg)+'</span>'+
-    '<span class="p">'+escapeHtml(WHEN_SHORT[x.w])+'</span>'+
-    '<span class="s"><i class="dot" style="background:'+cc.c+'"></i>'+escapeHtml(cc.l)+'</span>'+
+    '<span class="ps"><span class="p">'+escapeHtml(WHEN_SHORT[x.w])+'</span><span class="sep" aria-hidden="true">|</span>'+
+    '<span class="s" style="color:'+inkOf(cc.c)+'">'+escapeHtml(cc.l)+'</span></span>'+
     (x.hasPhoto?'<span class="pi" aria-label="فيها صورة">'+I('camera','sm')+'</span>':'')+
     (note?'<span class="nt">'+escapeHtml(note)+'</span>':'')+'</div>';
 }
