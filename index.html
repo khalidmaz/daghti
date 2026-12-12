@@ -77,15 +77,32 @@ main{padding-bottom:calc(104px + var(--sab))}
 
 /* السجل */
 .rows{background:var(--card);border-radius:16px;overflow:hidden;margin-top:12px}
+.dh{display:flex;align-items:baseline;gap:8px;padding:20px 4px 8px}
+#list>.dh:first-child,.rlist>.dh:first-of-type{padding-top:12px}
+.dh b{font-size:18px;font-weight:600}
+.dh .dd{font-size:16px;color:var(--text2)}
+.dh i{font-style:normal;margin-inline-start:auto;font-size:14px;color:var(--muted)}
+.dh+.rows{margin-top:0}
+.row .p,.row .s{white-space:nowrap}
+@media (max-width:430px){.row{gap:10px;padding:8px 16px}.row .t{width:58px}.row .v{font-size:22px}.row .nt{padding-inline-start:68px}}
+.rows .row:first-child{border-top:0}
+.rlist{display:none;margin-bottom:12px}
+.rlist>h2{margin:8px 4px 0;font-size:17px;font-weight:600}
+@media (max-width:699px){.tblcard{display:none}.rlist{display:block}}
+canvas.chart.sm{height:120px}
+.dwrap{position:relative;flex:1;min-width:0;height:40px}
+.dshow{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.10);border-radius:10px;color:#fff;font-size:16px;pointer-events:none}
+.dwrap input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.dwrap:focus-within .dshow{outline:2px solid rgba(255,255,255,.55)}
 .rows .day{font-size:13px;color:var(--muted);padding:16px 20px 8px}
-.row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px;border-top:1px solid var(--line2);cursor:pointer;flex-wrap:wrap}
+.row{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 20px;border-top:1px solid var(--line2);cursor:pointer;flex-wrap:wrap}
 .row:active{background:#F4F4F7}
-.row .t{width:64px;font-size:14px;color:var(--muted);flex:none}
-.row .v{font-size:20px;font-weight:500}
-.row .p{font-size:14px;color:var(--muted);flex:1;min-width:0}
-.row .s{font-size:13px;color:var(--text2);display:flex;align-items:center;gap:6px}
+.row .t{width:66px;font-size:15px;color:var(--muted);flex:none}
+.row .v{font-size:24px;font-weight:500}
+.row .p{font-size:15px;color:var(--muted);flex:1;min-width:0}
+.row .s{font-size:15px;color:var(--text2);display:flex;align-items:center;gap:6px}
 .row .pi{color:var(--muted);display:flex}
-.row .nt{flex-basis:100%;font-size:13px;color:var(--muted);padding-inline-start:76px;margin-top:-6px;line-height:1.6}
+.row .nt{flex-basis:100%;font-size:14px;color:var(--muted);padding-inline-start:78px;margin-top:-6px;line-height:1.6}
 .empty{text-align:center;padding:32px 16px;color:var(--muted);line-height:1.8}
 .empty .i{color:#A4A4AE}
 
@@ -242,6 +259,7 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
   .stats .xv{font-size:17px}
   .row .t{width:56px}
   .row .nt{padding-inline-start:68px}
+  .row .v{font-size:22px}
 }
 @media (orientation:landscape) and (max-height:500px){
   .big{font-size:40px}
@@ -312,8 +330,8 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
         <button class="chip" data-d="0">الكل</button>
       </div>
       <div class="rdates">
-        <label>من <input type="date" id="rFrom"></label>
-        <label>إلى <input type="date" id="rTo"></label>
+        <label>من <span class="dwrap"><span class="dshow num" id="rFromTxt"></span><input type="date" id="rFrom" aria-label="من تاريخ"></span></label>
+        <label>إلى <span class="dwrap"><span class="dshow num" id="rToTxt"></span><input type="date" id="rTo" aria-label="إلى تاريخ"></span></label>
       </div>
       <div class="rcount" id="rCount"></div>
     </div></div>
@@ -432,9 +450,10 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
         <h3>تصنيف السكر</h3>
         <p>اختر وقت القياس (صائم، أو قبل الأكل، أو بعد الأكل بساعتين، أو عشوائي، أو قبل النوم)، لأن الحدود تختلف حسبه. يُصنَّف السكر حسب الجمعية الأمريكية للسكري ADA. في «مراقبة فقط» تُقارن القراءة بالحدود الطبيعية، وفي «السكري» تُقارن بأهداف مريض السكري.</p>
         <h3>القراءات</h3>
-        <p>اضغط أي قراءة في السجل لعرض تفاصيلها وصورتها، ولتعديلها أو حذفها.</p>
+        <p>القراءات مجمّعة حسب اليوم، وفوق كل مجموعة اسم اليوم وتاريخه وعدد قراءاته. اضغط أي قراءة لعرض تفاصيلها وصورتها، ولتعديلها أو حذفها.</p>
         <h3>التقرير</h3>
         <p>اختر الفترة من الأزرار أو من التاريخين، ثم صدّر تقرير PDF للطبيب أو ملف Excel. التقرير يخص التبويب المفتوح: الضغط أو السكر.</p>
+        <p>في رسم الضغط كل عمود قراءة: أسفله الانبساطي وأعلاه الانقباضي، ولونه حسب التصنيف. وإذا زادت القراءات على 60 يصير كل عمود متوسط يوم. والنبض في رسم مستقل تحته.</p>
         <h3>تنبيه</h3>
         <p>التصنيف استرشادي ولا يغني عن استشارة الطبيب.</p>
       </details>
@@ -549,7 +568,7 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
 
 <script>
 'use strict';
-const APP_VERSION = '5';
+const APP_VERSION = '5.1';
 const APP_URL = 'https://khalidmaz.github.io/daghti/';
 const LS_REC = 'daghti.records.v1';
 const LS_SUG = 'daghti.sugar.v1';
@@ -728,12 +747,8 @@ function parseLocal(dateStr, timeStr){
   return new Date(+m[1], +m[2]-1, +m[3], +tm[1], +tm[2]).getTime();
 }
 function dayStart(dateStr){return parseLocal(dateStr,'00:00');}
-function dayLabel(t){
-  const k=isoDate(t), now=Date.now();
-  if(k===isoDate(now)) return 'اليوم';
-  if(k===isoDate(now-864e5)) return 'أمس';
-  return dayName(t)+' '+fDM(t);
-}
+function dayLabel(t){ return (isoDate(t)===isoDate(Date.now())?'اليوم، ':'')+dayName(t)+' '+fDate(t); }
+function shortDay(t){ return isoDate(t)===isoDate(Date.now())?'اليوم':dayName(t)+' '+fDate(t); }
 
 /* ---------- واجهة عامة ---------- */
 let toastT=null;
@@ -774,7 +789,35 @@ function setTab(t){
 document.addEventListener('click',e=>{const b=e.target.closest('.seg button[data-t]'); if(b) setTab(b.dataset.t);});
 
 /* ---------- عرض السجل ---------- */
-function dayHead(t){const y=new Date(t).getFullYear();return '<div class="day">'+escapeHtml(dayLabel(t))+(y!==new Date().getFullYear()?' <span class="num">'+y+'</span>':'')+'</div>';}
+function dayGroups(list,rowFn){
+  let html='',cur='',buf='',n=0,t0=0;
+  const flush=()=>{ if(!buf) return; const today=isoDate(t0)===isoDate(Date.now());
+    html+='<div class="dh"><b>'+(today?'اليوم، ':'')+escapeHtml(dayName(t0))+'</b><span class="dd num">'+fDate(t0)+'</span><i>'+nRead(n)+'</i></div><div class="rows">'+buf+'</div>'; buf=''; n=0; };
+  list.forEach(x=>{ const dk=isoDate(x.t); if(dk!==cur){ flush(); cur=dk; t0=x.t; } buf+=rowFn(x); n++; });
+  flush(); return html;
+}
+function rowBP(x){
+  const cc=classify(x.sys,x.dia);
+  const note=[...(x.tags||[]), x.note||''].filter(Boolean).join(' · ');
+  return '<div class="row" role="button" tabindex="0" data-k="bp" data-id="'+escapeHtml(x.id)+'">'+
+    '<span class="t">'+fTime(x.t)+'</span>'+
+    '<span class="v num">'+x.sys+'/'+x.dia+'</span>'+
+    '<span class="p">'+(x.pulse?'نبض <span class="num">'+x.pulse+'</span>':'')+'</span>'+
+    '<span class="s"><i class="dot" style="background:'+cc.c+'"></i>'+escapeHtml(cc.l)+'</span>'+
+    (x.hasPhoto?'<span class="pi" aria-label="فيها صورة">'+I('camera','sm')+'</span>':'')+
+    (note?'<span class="nt">'+escapeHtml(note)+'</span>':'')+'</div>';
+}
+function rowSU(x){
+  const cc=classifySugar(x.mg,x.w);
+  const note=x.note||'';
+  return '<div class="row" role="button" tabindex="0" data-k="su" data-id="'+escapeHtml(x.id)+'">'+
+    '<span class="t">'+fTime(x.t)+'</span>'+
+    '<span class="v num">'+fmtSug(x.mg)+'</span>'+
+    '<span class="p">'+escapeHtml(WHEN_SHORT[x.w])+'</span>'+
+    '<span class="s"><i class="dot" style="background:'+cc.c+'"></i>'+escapeHtml(cc.l)+'</span>'+
+    (x.hasPhoto?'<span class="pi" aria-label="فيها صورة">'+I('camera','sm')+'</span>':'')+
+    (note?'<span class="nt">'+escapeHtml(note)+'</span>':'')+'</div>';
+}
 const avgOf=(arr,k)=>{const v=arr.map(x=>x[k]).filter(x=>x>0);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):null;};
 function statBox(l,x,c){return '<div><div class="l">'+l+'</div><div class="xv num">'+x+'</div><div class="c">'+c+'</div></div>';}
 const nRead=(n)=>n===1?'قراءة واحدة':n===2?'قراءتان':n+(n>=3&&n<=10?' قراءات':' قراءة');
@@ -791,28 +834,14 @@ function homeBP(){
     $('homeStats').innerHTML=''; $('list').innerHTML=''; return;
   }
   const r=records[0], c=classify(r.sys,r.dia);
-  H.innerHTML='<div class="hero"><div class="meta">آخر قراءة · '+escapeHtml(dayLabel(r.t))+' '+fTime(r.t)+'</div>'+
+  H.innerHTML='<div class="hero"><div class="meta">آخر قراءة · '+escapeHtml(shortDay(r.t))+' '+fTime(r.t)+'</div>'+
     '<div class="big"><span class="num">'+r.sys+'/'+r.dia+'</span>'+(r.pulse?'<small>نبض <span class="num">'+r.pulse+'</span></small>':'')+'</div>'+
     '<div class="scl"><div class="lab"><b><i class="dot" style="background:'+c.c+'"></i>'+escapeHtml(c.l)+'</b><span>حسب الدليل الأوروبي</span></div>'+bpScale(r.sys,r.dia)+'</div></div>';
   const wk=records.filter(x=>x.t>=Date.now()-7*864e5);
   const am=wk.filter(x=>new Date(x.t).getHours()<12), pm=wk.filter(x=>new Date(x.t).getHours()>=12);
   const bp=a=>a.length?avgOf(a,'sys')+'/'+avgOf(a,'dia'):'—';
   $('homeStats').innerHTML='<div class="stats">'+statBox('متوسط 7 أيام',bp(wk),nRead(wk.length))+statBox('الصباح',bp(am),nRead(am.length))+statBox('المساء',bp(pm),nRead(pm.length))+'</div>';
-  let html='', cur='';
-  records.forEach(x=>{
-    const dk=isoDate(x.t);
-    if(dk!==cur){cur=dk;html+=dayHead(x.t);}
-    const cc=classify(x.sys,x.dia);
-    const note=[...(x.tags||[]), x.note||''].filter(Boolean).join(' · ');
-    html+='<div class="row" role="button" tabindex="0" data-k="bp" data-id="'+escapeHtml(x.id)+'">'+
-      '<span class="t">'+fTime(x.t)+'</span>'+
-      '<span class="v num">'+x.sys+'/'+x.dia+'</span>'+
-      '<span class="p">'+(x.pulse?'نبض <span class="num">'+x.pulse+'</span>':'')+'</span>'+
-      '<span class="s"><i class="dot" style="background:'+cc.c+'"></i>'+escapeHtml(cc.l)+'</span>'+
-      (x.hasPhoto?'<span class="pi" aria-label="فيها صورة">'+I('camera','sm')+'</span>':'')+
-      (note?'<span class="nt">'+escapeHtml(note)+'</span>':'')+'</div>';
-  });
-  $('list').innerHTML='<div class="rows">'+html+'</div>';
+  $('list').innerHTML=dayGroups(records,rowBP);
 }
 function homeSugar(){
   const H=$('hero');
@@ -821,7 +850,7 @@ function homeSugar(){
     $('homeStats').innerHTML=''; $('list').innerHTML=''; return;
   }
   const r=sugars[0], c=classifySugar(r.mg,r.w);
-  H.innerHTML='<div class="hero"><div class="meta">آخر قراءة · '+escapeHtml(dayLabel(r.t))+' '+fTime(r.t)+' · '+escapeHtml(WHEN[r.w])+'</div>'+
+  H.innerHTML='<div class="hero"><div class="meta">آخر قراءة · '+escapeHtml(shortDay(r.t))+' '+fTime(r.t)+' · '+escapeHtml(WHEN[r.w])+'</div>'+
     '<div class="big"><span class="num">'+fmtSug(r.mg)+'</span><small>'+unitLbl()+'</small></div>'+
     '<div class="scl"><div class="lab"><b><i class="dot" style="background:'+c.c+'"></i>'+escapeHtml(c.l)+'</b><span>'+escapeHtml(WHEN_SHORT[r.w])+' · حسب ADA</span></div>'+sugarScale(r.mg,r.w)+'</div></div>';
   const wk=sugars.filter(x=>x.t>=Date.now()-7*864e5);
@@ -831,22 +860,9 @@ function homeSugar(){
   if(dmMode()){ const inT=wk.filter(x=>classifySugar(x.mg,x.w).k==='tgt').length; third=statBox('ضمن الهدف',wk.length?Math.round(inT/wk.length*100)+'%':'—',nRead(wk.length)); }
   else third=statBox('عدد القراءات',String(wk.length),'آخر 7 أيام');
   $('homeStats').innerHTML='<div class="stats">'+statBox('متوسط الصائم',av(fs),nRead(fs.length))+statBox('بعد الأكل',av(po),nRead(po.length))+third+'</div>';
-  let html='', cur='';
-  sugars.forEach(x=>{
-    const dk=isoDate(x.t);
-    if(dk!==cur){cur=dk;html+=dayHead(x.t);}
-    const cc=classifySugar(x.mg,x.w);
-    const note=[...(x.tags||[]), x.note||''].filter(Boolean).join(' · ');
-    html+='<div class="row" role="button" tabindex="0" data-k="su" data-id="'+escapeHtml(x.id)+'">'+
-      '<span class="t">'+fTime(x.t)+'</span>'+
-      '<span class="v num">'+fmtSug(x.mg)+'</span>'+
-      '<span class="p">'+escapeHtml(WHEN_SHORT[x.w])+'</span>'+
-      '<span class="s"><i class="dot" style="background:'+cc.c+'"></i>'+escapeHtml(cc.l)+'</span>'+
-      (x.hasPhoto?'<span class="pi" aria-label="فيها صورة">'+I('camera','sm')+'</span>':'')+
-      (note?'<span class="nt">'+escapeHtml(note)+'</span>':'')+'</div>';
-  });
-  $('list').innerHTML='<div class="rows">'+html+'</div>';
+  $('list').innerHTML=dayGroups(sugars,rowSU);
 }
+$('rBody').addEventListener('click',e=>{const el=e.target.closest('.row'); if(el) openDetail(el.dataset.k, el.dataset.id);});
 $('list').addEventListener('click',e=>{const el=e.target.closest('.row'); if(el) openDetail(el.dataset.k, el.dataset.id);});
 $('list').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ') return; const el=e.target.closest('.row'); if(el){e.preventDefault(); openDetail(el.dataset.k, el.dataset.id);}});
 /* ---------- الصور ---------- */
@@ -1308,12 +1324,12 @@ async function openDetail(kind, id){
     const c=classifySugar(r.mg,r.w);
     html='<div class="dbig"><span class="num">'+fmtSug(r.mg)+'</span><small>'+unitLbl()+'</small></div>'+
       '<div class="dcat">'+catLine(c)+'</div>'+
-      '<div class="dmeta">'+escapeHtml(WHEN[r.w])+' · الساعة '+fTime(r.t)+(r.ai?' · مقروءة من الصورة':'')+'</div>';
+      '<div class="dmeta">'+escapeHtml(dayLabel(r.t))+' · الساعة '+fTime(r.t)+' · '+escapeHtml(WHEN[r.w])+(r.ai?' · مقروءة من الصورة':'')+'</div>';
   }else{
     const c=classify(r.sys,r.dia);
     html='<div class="dbig"><span class="num">'+r.sys+'/'+r.dia+'</span>'+(r.pulse?'<small>نبض <span class="num">'+r.pulse+'</span></small>':'')+'</div>'+
       '<div class="dcat">'+catLine(c)+'</div>'+
-      '<div class="dmeta">الساعة '+fTime(r.t)+(r.ai?' · مقروءة من الصورة':'')+'</div>';
+      '<div class="dmeta">'+escapeHtml(dayLabel(r.t))+' · الساعة '+fTime(r.t)+(r.ai?' · مقروءة من الصورة':'')+'</div>';
   }
   const note=[...(r.tags||[]),r.note||''].filter(Boolean).join(' · ');
   if(note) html+='<div style="margin-top:8px;line-height:1.7">'+escapeHtml(note)+'</div>';
@@ -1412,9 +1428,14 @@ function distHTML(order, dist, count, info){
 }
 const kv=(l,v,sm)=>'<div class="kv"><span>'+l+'</span><b><bdi class="num">'+v+'</bdi>'+(sm?'<small>'+sm+'</small>':'')+'</b></div>';
 
+function showDates(){
+  const f=v=>{const t=dayStart(v); return v&&Number.isFinite(t)?fDate(t):'—';};
+  $('rFromTxt').textContent=f($('rFrom').value); $('rToTxt').textContent=f($('rTo').value);
+}
 function renderReport(){
   renderSeg('segRep');
   if(!$('rFrom').value || rDays!=null) setRange(rDays==null?30:rDays);
+  showDates();
   const B=$('rBody');
   const su=tab==='su';
   $('rNote').textContent=su?'التصنيف استرشادي حسب الجمعية الأمريكية للسكري ADA، ولا يغني عن استشارة الطبيب.':
@@ -1431,36 +1452,85 @@ function renderReport(){
       kv('متوسط الصائم',st.fast.v?fmtSug(st.fast.v):'—',st.fast.n?nRead(st.fast.n):'')+
       kv('متوسط بعد الأكل',st.post.v?fmtSug(st.post.v):'—',st.post.n?nRead(st.post.n):'')+
       kv('متوسط كل القراءات',fmtSug(st.all),nRead(st.count))+
-      kv('الأعلى',fmtSug(mx.mg),fDM(mx.t)+' · '+WHEN_SHORT[mx.w])+
-      kv('الأقل',fmtSug(mn.mg),fDM(mn.t)+' · '+WHEN_SHORT[mn.w])+
+      kv('الأعلى',fmtSug(mx.mg),fDate(mx.t)+' · '+WHEN_SHORT[mx.w])+
+      kv('الأقل',fmtSug(mn.mg),fDate(mn.t)+' · '+WHEN_SHORT[mn.w])+
       kv(dmMode()?'ضمن الهدف':'ضمن الطبيعي',st.goodPct+'%')+
       distHTML(suOrder(), st.dist, st.count, k=>SU_DEF[k])+'</div>';
-    h+='<div class="card"><h2>كل القراءات</h2><div class="tblwrap"><table class="tbl"><thead><tr><th>اليوم</th><th>التاريخ</th><th>الساعة</th><th>القراءة</th><th>وقت القياس</th><th>التصنيف</th><th>ملاحظات</th></tr></thead><tbody>'+
+    h+='<div class="rlist"><h2>كل القراءات</h2>'+dayGroups(recs.slice().reverse(),rowSU)+'</div>';
+    h+='<div class="card tblcard"><h2>كل القراءات</h2><div class="tblwrap"><table class="tbl"><thead><tr><th>اليوم</th><th>التاريخ</th><th>الساعة</th><th>القراءة</th><th>وقت القياس</th><th>التصنيف</th><th>ملاحظات</th></tr></thead><tbody>'+
       recs.slice().reverse().map(r=>{const c=classifySugar(r.mg,r.w);return '<tr><td>'+escapeHtml(dayName(r.t))+'</td><td class="num">'+fDate(r.t)+'</td><td>'+fTime(r.t)+'</td><td><b class="num" style="font-weight:500">'+fmtSug(r.mg)+'</b></td><td>'+WHEN_SHORT[r.w]+'</td><td><span class="cat"><i class="dot" style="background:'+c.c+'"></i>'+escapeHtml(c.l)+'</span></td><td class="n">'+escapeHtml(r.note||'')+'</td></tr>';}).join('')+
       '</tbody></table></div></div>';
   }else{
     const ac=classify(st.sys,st.dia);
-    h+='<div class="card"><h2>القراءات<span class="lg"><span><i style="background:#FF6B6B"></i>الانقباضي</span><span><i style="background:#8E8BB8"></i>الانبساطي</span><span><i style="background:#B4B4BE"></i>النبض</span></span></h2><canvas class="chart" id="rChart"></canvas>'+
-      '<div class="cnote">الخطان المتقطعان: حد القياس المنزلي 135/85</div></div>';
+    const cats=BP_CATS.filter(c=>st.dist[c.k]);
+    h+='<div class="card"><h2>ضغط الدم</h2><canvas class="chart" id="rChart"></canvas>'+
+      '<div class="legend" style="margin-top:8px">'+cats.map(c=>'<span><i class="dot" style="background:'+c.c+'"></i>'+escapeHtml(c.l)+'</span>').join('')+'</div>'+
+      '<div class="cnote">'+(bpDaily(recs)?'عمود لكل يوم من متوسط الانبساطي إلى متوسط الانقباضي':'عمود لكل قراءة من الانبساطي (أسفله) إلى الانقباضي (أعلاه)')+'، ولونه حسب التصنيف. الخطان المتقطعان: حد القياس المنزلي 135/85.</div></div>';
+    if(recs.some(r=>r.pulse>0)) h+='<div class="card"><h2>النبض</h2><canvas class="chart sm" id="rPulse"></canvas></div>';
     h+='<div class="card">'+
       kv('المتوسط',bpTxt(st),ac?ac.l:'')+
       kv('متوسط النبض',st.pulse||'—',st.pmin!=null?'المدى '+st.pmin+'–'+st.pmax:'')+
       kv('الصباح',bpTxt(st.am),st.am.n?nRead(st.am.n):'')+
       kv('المساء',bpTxt(st.pm),st.pm.n?nRead(st.pm.n):'')+
-      kv('الأعلى',bpTxt(st.max),fDM(st.max.t))+
-      kv('الأقل',bpTxt(st.min),fDM(st.min.t))+
+      kv('الأعلى',bpTxt(st.max),fDate(st.max.t))+
+      kv('الأقل',bpTxt(st.min),fDate(st.min.t))+
       distHTML(BP_CATS.map(c=>c.k), st.dist, st.count, k=>BP_CATS.find(c=>c.k===k))+'</div>';
-    h+='<div class="card"><h2>كل القراءات</h2><div class="tblwrap"><table class="tbl"><thead><tr><th>اليوم</th><th>التاريخ</th><th>الساعة</th><th>الضغط</th><th>النبض</th><th>التصنيف</th><th>ملاحظات</th></tr></thead><tbody>'+
+    h+='<div class="rlist"><h2>كل القراءات</h2>'+dayGroups(recs.slice().reverse(),rowBP)+'</div>';
+    h+='<div class="card tblcard"><h2>كل القراءات</h2><div class="tblwrap"><table class="tbl"><thead><tr><th>اليوم</th><th>التاريخ</th><th>الساعة</th><th>الضغط</th><th>النبض</th><th>التصنيف</th><th>ملاحظات</th></tr></thead><tbody>'+
       recs.slice().reverse().map(r=>{const c=classify(r.sys,r.dia);return '<tr><td>'+escapeHtml(dayName(r.t))+'</td><td class="num">'+fDate(r.t)+'</td><td>'+fTime(r.t)+'</td><td><b class="num" style="font-weight:500">'+r.sys+'/'+r.dia+'</b></td><td class="num">'+(r.pulse||'—')+'</td><td><span class="cat"><i class="dot" style="background:'+c.c+'"></i>'+escapeHtml(c.l)+'</span></td><td class="n">'+escapeHtml([...(r.tags||[]),r.note||''].filter(Boolean).join('، '))+'</td></tr>';}).join('')+
       '</tbody></table></div></div>';
   }
   B.innerHTML=h;
-  const cv=$('rChart'); const dpr=Math.min(window.devicePixelRatio||1,3);
-  const w=cv.clientWidth||600, hh=cv.clientHeight||240; cv.width=w*dpr; cv.height=hh*dpr;
-  const ctx=cv.getContext('2d'); ctx.scale(dpr,dpr); drawChart(ctx,0,0,w,hh,recs,chartOpts(su,12));
+  const paint=(id,fn)=>{ const cv=$(id); if(!cv) return; const dpr=Math.min(window.devicePixelRatio||1,3);
+    const w=cv.clientWidth||600, hh=cv.clientHeight||240; cv.width=w*dpr; cv.height=hh*dpr;
+    const ctx=cv.getContext('2d'); ctx.scale(dpr,dpr); fn(ctx,w,hh); };
+  if(su) paint('rChart',(c,w,hh)=>drawChart(c,0,0,w,hh,recs,chartOpts(true,12)));
+  else { paint('rChart',(c,w,hh)=>drawBP(c,0,0,w,hh,recs,12,false)); paint('rPulse',(c,w,hh)=>drawChart(c,0,0,w,hh,recs,pulseOpts(12))); }
 }
 let rzT=null; window.addEventListener('resize',()=>{clearTimeout(rzT); rzT=setTimeout(()=>{ if(curView==='report') renderReport(); },200);});
 
+const pulseOpts=(F)=>({font:F, ordinal:true, scale:1, minLo:50, minHi:100, refs:[], series:[{k:'pulse',c:'#9A9AA6'}], legend:[]});
+const bpDaily=recs=>recs.length>60;
+/* رسم الضغط: عمود لكل قراءة (أو متوسط كل يوم إذا زادت القراءات على 60) من الانبساطي إلى الانقباضي، ملوّن بالتصنيف */
+function drawBP(ctx,x,y,w,h,recs,F,legend){
+  const ff='px '+getComputedStyle(document.body).fontFamily;
+  ctx.save(); ctx.fillStyle='#fff'; ctx.fillRect(x,y,w,h);
+  if(!recs.length){ ctx.restore(); return; }
+  let items;
+  if(bpDaily(recs)){
+    const m=new Map(); recs.forEach(r=>{ const k=isoDate(r.t); if(!m.has(k)) m.set(k,[]); m.get(k).push(r); });
+    items=[...m.values()].map(a=>({t:dayStart(isoDate(a[0].t))+432e5, sys:Math.round(a.reduce((s2,r)=>s2+r.sys,0)/a.length), dia:Math.round(a.reduce((s2,r)=>s2+r.dia,0)/a.length)}));
+  } else items=recs.map(r=>({t:r.t, sys:r.sys, dia:r.dia}));
+  items.sort((p,q)=>p.t-q.t);
+  const padL=F*3, padR=F*1.2, padT=F*(legend?2.2:0.8), padB=F*2.2;
+  const px=x+padL, py=y+padT, pw=w-padL-padR, ph=h-padT-padB;
+  const lo=Math.min(60,Math.floor((Math.min(...items.map(i=>i.dia))-10)/20)*20), hi=Math.max(160,Math.ceil((Math.max(...items.map(i=>i.sys))+10)/20)*20);
+  const n=items.length, inset=Math.min(pw*0.04,F*1.2);
+  const X=k=>n===1?px+pw/2:px+inset+k/(n-1)*(pw-2*inset), Y=v=>py+ph-(v-lo)/(hi-lo)*ph;
+  ctx.font=F+ff; ctx.fillStyle='#8A8A94'; ctx.strokeStyle='#EEEEF2'; ctx.lineWidth=1; ctx.textBaseline='middle'; ctx.textAlign='right'; ctx.direction='ltr';
+  const step=(hi-lo)>150?40:20;
+  for(let v=Math.ceil(lo/step)*step; v<=hi; v+=step){ ctx.beginPath(); ctx.moveTo(px,Y(v)); ctx.lineTo(px+pw,Y(v)); ctx.stroke(); ctx.fillText(String(v),px-F*0.4,Y(v)); }
+  ctx.setLineDash([F*0.45,F*0.4]); ctx.lineWidth=Math.max(1,F/10);
+  [[135,'#FF6B6B'],[85,'#8E8BB8']].forEach(([v,c])=>{ if(v>lo&&v<hi){ ctx.strokeStyle=c+'AA'; ctx.beginPath(); ctx.moveTo(px,Y(v)); ctx.lineTo(px+pw,Y(v)); ctx.stroke(); } });
+  ctx.setLineDash([]);
+  const gap=n>1?(pw-2*inset)/(n-1):F*2;
+  const bw=Math.max(F*0.25, Math.min(F*(bpDaily(recs)?1.4:0.75), gap*0.7));
+  ctx.lineCap='round';
+  items.forEach((i,k)=>{ const c=classify(i.sys,i.dia); ctx.strokeStyle=c?c.c:'#FF6B6B'; ctx.lineWidth=bw;
+    const xx=X(k), y1=Y(i.sys), y2=Y(i.dia); ctx.beginPath(); ctx.moveTo(xx,y1+bw/2); ctx.lineTo(xx,Math.max(y1+bw/2,y2-bw/2)); ctx.stroke(); });
+  ctx.fillStyle='#8A8A94'; ctx.textBaseline='top'; ctx.font=(F*0.9)+ff;
+  const lab=t=>{ const d=new Date(t); return new Date(items[0].t).getFullYear()!==new Date(items[n-1].t).getFullYear()?fDate(t):fDM(t); };
+  if(n===1){ ctx.textAlign='center'; ctx.fillText(lab(items[0].t),px+pw/2,py+ph+F*0.5); }
+  else { ctx.textAlign='left'; ctx.fillText(lab(items[0].t),px,py+ph+F*0.5); ctx.textAlign='right'; ctx.fillText(lab(items[n-1].t),px+pw,py+ph+F*0.5);
+    if(n>4){ const m=Math.floor((n-1)/2); ctx.textAlign='center'; ctx.fillText(lab(items[m].t),X(m),py+ph+F*0.5); } }
+  if(legend){
+    ctx.direction='rtl'; ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.font=F+ff;
+    let lx=x+w-padR; const ly=y+F*0.9;
+    const t=bpDaily(recs)?'متوسط كل يوم: من الانبساطي إلى الانقباضي':'كل عمود قراءة: من الانبساطي إلى الانقباضي، ولونه حسب التصنيف';
+    ctx.fillStyle='#4A4A55'; ctx.fillText(t,lx,ly);
+  }
+  ctx.restore();
+}
 function chartOpts(su,F){
   if(su){
     const dm=dmMode(), k=settings.unit==='mg'?1:1/18;
@@ -1478,14 +1548,14 @@ function drawChart(ctx,x,y,w,h,recs,o){
   const F=o.font||12, ff='px '+getComputedStyle(document.body).fontFamily, K=o.scale||1;
   ctx.save(); ctx.fillStyle='#fff'; ctx.fillRect(x,y,w,h);
   if(!recs.length){ctx.restore();return;}
-  const padL=F*3, padR=F*1.2, padT=F*(o.inlineLegend?2.2:0.8), padB=F*2.2;
+  const padL=F*3, padR=F*1.2, padT=F*(o.inlineLegend?2.2:(o.title?1.8:0.8)), padB=F*2.2;
   const px=x+padL, py=y+padT, pw=w-padL-padR, ph=h-padT-padB;
   const vals=[]; recs.forEach(r=>o.series.forEach(s=>{if(r[s.k]>0) vals.push(r[s.k]);}));
   const stepRaw=K===1?(o.minHi>200?40:20):36;
   let lo=Math.min(o.minLo,Math.floor((Math.min(...vals)-10)/stepRaw)*stepRaw), hi=Math.max(o.minHi,Math.ceil((Math.max(...vals)+10)/stepRaw)*stepRaw);
   if(K!==1){ lo=Math.max(0,Math.floor(lo/36)*36); hi=Math.ceil(hi/36)*36; }
   const t0=recs[0].t, t1=recs[recs.length-1].t, span=Math.max(1,t1-t0);
-  const X=t=>recs.length===1?px+pw/2:px+(t-t0)/span*pw, Y=v=>py+ph-(v-lo)/(hi-lo)*ph;
+  const X=(t,r)=>recs.length===1?px+pw/2:(o.ordinal&&r?px+recs.indexOf(r)/(recs.length-1)*pw:px+(t-t0)/span*pw), Y=v=>py+ph-(v-lo)/(hi-lo)*ph;
   if(o.band){ ctx.fillStyle='rgba(22,163,74,.08)'; const b1=Math.max(lo,o.band.lo), b2=Math.min(hi,o.band.hi); if(b2>b1) ctx.fillRect(px,Y(b2),pw,Y(b1)-Y(b2)); }
   ctx.font=F+ff; ctx.fillStyle='#8A8A94'; ctx.strokeStyle='#EEEEF2'; ctx.lineWidth=1; ctx.textBaseline='middle'; ctx.textAlign='right'; ctx.direction='ltr';
   let step=K===1?((hi-lo)>150?40:20):(hi-lo>14*18?72:36);
@@ -1497,14 +1567,15 @@ function drawChart(ctx,x,y,w,h,recs,o){
   o.series.forEach(s=>{
     const pts=recs.filter(r=>r[s.k]>0); if(!pts.length) return;
     ctx.strokeStyle=s.c; ctx.lineWidth=Math.max(1.5,F/(s.dash?7:5.5)); ctx.setLineDash(s.dash?[F*0.5,F*0.35]:[]); ctx.lineJoin='round'; ctx.lineCap='round';
-    ctx.beginPath(); pts.forEach((r,i)=>{const xx=X(r.t),yy=Y(r[s.k]); i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}); ctx.stroke(); ctx.setLineDash([]);
-    if(dots||s.dot) pts.forEach(r=>{ctx.fillStyle=s.dot?s.dot(r):s.c; ctx.beginPath();ctx.arc(X(r.t),Y(r[s.k]),Math.max(2.2,F/(s.dot?3.6:4.8)),0,Math.PI*2);ctx.fill();});
+    ctx.beginPath(); pts.forEach((r,i)=>{const xx=X(r.t,r),yy=Y(r[s.k]); i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy);}); ctx.stroke(); ctx.setLineDash([]);
+    if(dots||s.dot) pts.forEach(r=>{ctx.fillStyle=s.dot?s.dot(r):s.c; ctx.beginPath();ctx.arc(X(r.t,r),Y(r[s.k]),Math.max(2.2,F/(s.dot?3.6:4.8)),0,Math.PI*2);ctx.fill();});
   });
   ctx.fillStyle='#8A8A94'; ctx.textBaseline='top'; ctx.font=(F*0.9)+ff;
   const lab=t=>fDM(t);
   if(recs.length===1){ctx.textAlign='center';ctx.fillText(lab(t0),px+pw/2,py+ph+F*0.5);}
   else{ctx.textAlign='left';ctx.fillText(lab(t0),px,py+ph+F*0.5);ctx.textAlign='right';ctx.fillText(lab(t1),px+pw,py+ph+F*0.5);
-    if(span>2*864e5){ctx.textAlign='center';ctx.fillText(lab(t0+span/2),px+pw/2,py+ph+F*0.5);}}
+    if(o.ordinal){if(recs.length>4){const m=Math.floor((recs.length-1)/2);ctx.textAlign='center';ctx.fillText(lab(recs[m].t),X(recs[m].t,recs[m]),py+ph+F*0.5);}}else if(span>2*864e5){ctx.textAlign='center';ctx.fillText(lab(t0+span/2),px+pw/2,py+ph+F*0.5);}}
+  if(o.title){ ctx.direction='rtl'; ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.font=F+ff; ctx.fillStyle='#4A4A55'; ctx.fillText(o.title,x+w-padR,y+F*0.9); }
   if(o.inlineLegend){
     ctx.direction='rtl'; ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.font=F+ff;
     let lx=x+w-padR; const ly=y+F*0.9;
@@ -1557,7 +1628,7 @@ function makeReportPdf(su){
   const title=su?'تقرير سكر الدم':'تقرير ضغط الدم والنبض';
   const foot=su?'التصنيف استرشادي حسب الجمعية الأمريكية للسكري ADA، ولا يغني عن استشارة الطبيب.'
                :'التصنيف استرشادي حسب الدليل الأوروبي ESH 2023 (القياس المنزلي مرتفع من 135/85)، ولا يغني عن الطبيب.';
-  const firstTop=430*S, otherTop=M+24*S, bottom=H-M-34*S;
+  const firstTop=(su?430:496)*S, otherTop=M+24*S, bottom=H-M-34*S;
   const perFirst=Math.max(0,Math.floor((bottom-firstTop-rowH)/rowH)), perOther=Math.floor((bottom-otherTop-rowH)/rowH);
   const pageRows=[rows.slice(0,perFirst)]; let i=perFirst; while(i<rows.length){pageRows.push(rows.slice(i,i+perOther)); i+=perOther;}
   const N=pageRows.length, gen=Date.now(), out=[];
@@ -1593,8 +1664,11 @@ function makeReportPdf(su){
       present.forEach(k=>{g.fillStyle=info(k).c; g.beginPath(); g.arc(lx-4*S,y,4*S,0,Math.PI*2); g.fill(); lx-=12*S;
         const t=info(k).l+': '+st.dist[k]; g.fillStyle='#333340'; g.fillText(t,lx,y); lx-=g.measureText(t).width+16*S;});
       y+=14*S;
-      drawChart(g,M,y,CW,150*S,recs,Object.assign(chartOpts(su,9*S),{inlineLegend:true}));
-      g.strokeStyle='#E6E6EC'; g.lineWidth=S; g.strokeRect(M,y,CW,150*S);
+      if(su){ drawChart(g,M,y,CW,150*S,recs,Object.assign(chartOpts(su,9*S),{inlineLegend:true})); g.strokeStyle='#E6E6EC'; g.lineWidth=S; g.strokeRect(M,y,CW,150*S); }
+      else{
+        drawBP(g,M,y,CW,150*S,recs,9*S,true); g.strokeStyle='#E6E6EC'; g.lineWidth=S; g.strokeRect(M,y,CW,150*S);
+        if(recs.some(r=>r.pulse>0)){ drawChart(g,M,y+156*S,CW,62*S,recs,Object.assign(pulseOpts(8*S),{title:'النبض'})); g.strokeStyle='#E6E6EC'; g.lineWidth=S; g.strokeRect(M,y+156*S,CW,62*S); }
+      }
       y=firstTop;
     } else {
       g.textAlign='right'; g.fillStyle='#231F5C'; g.font=font(12,true);
