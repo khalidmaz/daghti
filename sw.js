@@ -1,6 +1,6 @@
 // مؤشرات (daghti) - Service Worker
 // ارفع رقم الكاش مع كل تحديث
-const CACHE_NAME = 'daghti-v11';
+const CACHE_NAME = 'daghti-v12';
 const ASSETS = [
   './',
   './index.html',
