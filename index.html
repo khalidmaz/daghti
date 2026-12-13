@@ -159,6 +159,13 @@ nav.bar .cam .i{width:26px;height:26px}
 .btn.light{background:#EFEFF3;color:var(--navy)}
 .btn.ghost{background:#fff;color:var(--navy);border:1px solid rgba(22,22,29,.12)}
 .btn.danger{background:#DC2626}
+.delrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.delrow>i{width:10px;height:10px;border-radius:50%;flex:none}
+.delrow>div{flex:1;min-width:0}
+.delrow b{display:block;font-size:16px;font-weight:600}
+.delrow span{font-size:13px;color:var(--muted)}
+.delrow .btn.delb{flex:none;min-height:44px;background:#fff;color:#C81E1E;border:1.5px solid #F2C4C4}
+.delrow .btn.delb:disabled{opacity:.4}
 .btn:active{filter:brightness(.92)}
 .btn:disabled{opacity:.5}
 label.f{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
@@ -331,7 +338,7 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
 .sumc .gh+.it{border-top:0}
 .sumc .it .r1{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;line-height:1.5}
 .sumc .it .r1 .v{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;color:var(--text2);white-space:nowrap;flex:none}
-.sumc .it .st{font-size:14px;font-weight:600;white-space:nowrap;flex:none}
+.sumc .it .st{font-size:14px;font-weight:600;text-align:left;min-width:0}
 .sumc .sbar{position:relative;height:22px;margin:6px 8px 2px}
 .sumc .sbar i{position:absolute;display:block}
 .sumc .sbar .tr{top:9px;left:-8px;right:-8px;height:4px;border-radius:2px;background:#E4E4EA}
@@ -682,9 +689,11 @@ select.fin option{color:#16161D}
         <p>ما يحتاج تأكيداً يظهر أيضاً من خارج الزيارة: شريط أصفر «بحاجة تأكيد» في أعلى صفحة المختبر إذا كان في آخر زيارة، ومربع «بحاجة تأكيد» فوق «خارج النطاق» فيه كل نتيجة باسمها وتاريخ زيارتها، وأيقونة تنبيه بجانب الزيارة في قائمة «الزيارات». اضغط أي منها لفتح الزيارة، وتختفي العلامة بعد التأكيد أو الإخفاء.</p>
         <p>الصفحة الأولى للمختبر تعرض الفحوصات مجمّعة بالفئات (الدهون، والسكر، والكلى، والكبد، وغيرها)، مع آخر نتيجة وتصنيفها، والسهم يبيّن هل زادت أو نقصت عن النتيجة السابقة. وفي الأعلى مربع «خارج النطاق» للفحوصات التي تحتاج انتباهاً في آخر زيارة. وابحث عن أي فحص بالعربي أو الإنجليزي.</p>
         <p>اضغط أي فحص لعرض رسم تطوره والنطاق الطبيعي وشرح مبسط له. وعند التمرير في صفحة الفحص يبقى في الأعلى شريط صغير فيه زر الرجوع واسم الفحص وآخر نتيجة وتصنيفها.</p>
-        <p>ومن «الزيارات» تفتح أي زيارة، وفيها زر «ملخص الزيارة»: فقرة قصيرة بالذكاء الاصطناعي، ثم ما تحسّن وما ساء: لكل فحص شريط صغير، المنطقة الخضراء فيه النطاق الطبيعي، والدائرة الفارغة النتيجة السابقة، والممتلئة الحالية، وبجانب الاسم هل النتيجة داخل النطاق أو فوقه أو تحته وبكم، وتحت الشريط الرقمان وتاريخ السابقة والنطاق، ثم معنى كل نتيجة خارج النطاق وأثرها إذا استمرت، ثم أسئلة محددة للطبيب. وفي الزيارة أيضاً زر «مقارنة» يختار تلقائياً الزيارة السابقة التي تشترك معها في أكثر الفحوصات، وزر تقرير PDF للطبيب.</p>
+        <p>ومن «الزيارات» تفتح أي زيارة، وفيها زر «ملخص الزيارة»: فقرة قصيرة بالذكاء الاصطناعي، ثم ما تحسّن وما ساء: لكل فحص شريط صغير، المنطقة الخضراء فيه النطاق الطبيعي، والدائرة الفارغة النتيجة السابقة، والممتلئة الحالية، وبجانب الاسم هل النتيجة داخل النطاق أو فوقه أو تحته وبكم، وتحت الشريط الرقمان وتاريخ السابقة والنطاق والوحدة، ويراجع التطبيق الملخص مراجعة ثانية ويكتب وصف الفحص من مكتبته، وإذا عدّلت النتائج بعده يظهر تنبيه، ثم معنى كل نتيجة خارج النطاق وأثرها إذا استمرت، ثم أسئلة محددة للطبيب. وفي الزيارة أيضاً زر «مقارنة» يختار تلقائياً الزيارة السابقة التي تشترك معها في أكثر الفحوصات، وزر تقرير PDF للطبيب.</p>
         <p>في «التقرير» تبويب المختبر لفترة يعرض آخر نتيجة لكل فحص في الفترة مع تاريخها: «خارج النطاق» أولاً، ثم الفئات، ثم الزيارات. وتقرير PDF للفترة بنفس الطريقة، وفي جدوله عمود للتاريخ.</p>
         <p>التصنيف حسب النطاق المكتوب في ورقة المختبر، وإذا لم يُكتب فحسب النطاق الشائع في مكتبة التطبيق. والسكر التراكمي يُصنَّف حسب الجمعية الأمريكية للسكري ADA. وفيتامين د له درجات ثابتة: أقل من 20 نانوغرام/مل نقص، ومن 20 إلى 29 غير كافٍ، ومن 30 إلى 100 كافٍ. والنطاق يُكتب بالكلمات («أقل من 3.4» و«أكثر من 60») بدل العلامتين، لأنهما تنقلبان في السطر العربي، ويمكنك كتابته كذلك في خانة النطاق في صفحة المراجعة.</p>
+        <h3>حذف البيانات</h3>
+        <p>في آخر الإعدادات تحذف بيانات الضغط أو السكر أو المختبر كل نوع وحده، وبجانبه عدد المحفوظ، أو «حذف كل البيانات». يطلب التطبيق التأكيد مرتين، ولا يمكن الاسترجاع بعد الحذف إلا من نسخة احتياطية.</p>
         <h3>تنبيه</h3>
         <p>التصنيف والملخص استرشاديان ولا يغنيان عن استشارة الطبيب.</p>
       </details>
@@ -692,7 +701,10 @@ select.fin option{color:#16161D}
 
     <div class="card">
       <h2>حذف البيانات</h2>
-      <button class="btn danger" id="bWipe" style="width:100%"><svg class="i"><use href="#i-trash"/></svg>حذف كل البيانات</button>
+      <div class="delrow"><i style="background:#FF6B6B"></i><div><b>بيانات الضغط</b><span id="dn-bp"></span></div><button class="btn ghost delb" data-del="bp" aria-label="حذف بيانات الضغط"><svg class="i"><use href="#i-trash"/></svg>حذف</button></div>
+      <div class="delrow"><i style="background:#4DA3FF"></i><div><b>بيانات السكر</b><span id="dn-su"></span></div><button class="btn ghost delb" data-del="su" aria-label="حذف بيانات السكر"><svg class="i"><use href="#i-trash"/></svg>حذف</button></div>
+      <div class="delrow"><i style="background:#3A357D"></i><div><b>بيانات المختبر</b><span id="dn-lab"></span></div><button class="btn ghost delb" data-del="lab" aria-label="حذف بيانات المختبر"><svg class="i"><use href="#i-trash"/></svg>حذف</button></div>
+      <button class="btn danger" id="bWipe" style="width:100%;margin-top:12px"><svg class="i"><use href="#i-trash"/></svg>حذف كل البيانات</button>
     </div>
     <p class="ver">مؤشرات · الإصدار <span class="num" id="appVer"></span></p>
     </div>
@@ -834,7 +846,7 @@ select.fin option{color:#16161D}
 
 <script>
 'use strict';
-const APP_VERSION = '6.3';
+const APP_VERSION = '6.4';
 const APP_URL = 'https://khalidmaz.github.io/daghti/';
 const LS_REC = 'daghti.records.v1';
 const LS_SUG = 'daghti.sugar.v1';
@@ -2057,9 +2069,24 @@ function renderSettings(){
   $('gemModelBox').classList.toggle('hide', cl || !settings.gemKey);
   fillGemSelect();
   $('sCrop').checked=!!settings.autoCrop; $('sEnh').checked=!!settings.enhance;
-  $('bInfo').textContent='المحفوظ في هذا الجهاز: '+records.length+' قراءة ضغط، و'+sugars.length+' قراءة سكر، و'+nVisit(labs.length)+' للمختبر.';
+  const nb=n=>n?nRead(n):'لا شيء'; $('bInfo').textContent='المحفوظ في هذا الجهاز: الضغط: '+nb(records.length)+'، والسكر: '+nb(sugars.length)+'، والمختبر: '+(labs.length?nVisit(labs.length):'لا شيء')+'.';
   $('appVer').textContent=APP_VERSION;
+  const cnt={bp:records.length, su:sugars.length, lab:labs.length};
+  $('dn-bp').textContent=cnt.bp?nRead(cnt.bp):'لا توجد بيانات';
+  $('dn-su').textContent=cnt.su?nRead(cnt.su):'لا توجد بيانات';
+  $('dn-lab').textContent=cnt.lab?nVisit(cnt.lab):'لا توجد بيانات';
+  document.querySelectorAll('.delb').forEach(b=>b.disabled=!cnt[b.dataset.del]);
 }
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.delb'); if(!b||b.disabled) return;
+  const k=b.dataset.del, name=k==='bp'?'بيانات الضغط':k==='su'?'بيانات السكر':'بيانات المختبر';
+  const what=k==='lab'?nVisit(labs.length)+' مع صور الأوراق وملفاتها':nRead((k==='bp'?records:sugars).length)+' مع صورها';
+  if(!await confirmBox('حذف '+name,'سيُحذف نهائياً: '+what+'. باقي البيانات لا تتأثر. يُفضّل تصدير نسخة احتياطية قبل ذلك. هل أنت متأكد؟','حذف')) return;
+  if(!await confirmBox('تأكيد أخير','لا يمكن استرجاع '+name+' بعد الحذف. هل تريد المتابعة؟','نعم، احذف')) return;
+  if(k==='lab'){ const keys=[]; labs.forEach(v=>(v.files||[]).forEach(f=>keys.push(fileKey(v.id,f.n)))); labs=[]; saveLabs(); for(const x of keys) await PhotoDB.del(x); }
+  else{ const list=k==='bp'?records:sugars, ids=list.map(r=>r.id); if(k==='bp') records=[]; else sugars=[]; if(k==='bp') saveRecords(); else saveSugars(); for(const x of ids) await PhotoDB.del(x); }
+  renderHome(); renderSettings(); toast('تم حذف '+name);
+});
 $('sCond').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return;
   settings.cond=b.dataset.c; if(!tabs().includes(tab)){ tab=tabs()[0]; settings.tab=tab; } saveSettings(); renderSettings(); renderHome(); toast('تم حفظ الاختيار');});
 $('sUnit').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return;
@@ -2194,7 +2221,7 @@ $('bFile').addEventListener('change',async e=>{
 $('bWipe').onclick=async()=>{
   const n=records.length+sugars.length;
   if(!n && !labs.length) return toast('لا توجد بيانات');
-  if(!await confirmBox('حذف كل البيانات','ستُحذف '+n+' قراءة (ضغط وسكر)'+(labs.length?' و'+nVisit(labs.length)+' للمختبر':'')+' مع صورها نهائياً. يُفضّل تصدير نسخة احتياطية قبل ذلك. هل أنت متأكد؟','حذف الكل')) return;
+  if(!await confirmBox('حذف كل البيانات','سيُحذف نهائياً مع الصور: '+[n?nRead(n)+' (ضغط وسكر)':'', labs.length?nVisit(labs.length)+' للمختبر':''].filter(Boolean).join(' و')+'. يُفضّل تصدير نسخة احتياطية قبل ذلك. هل أنت متأكد؟','حذف الكل')) return;
   if(!await confirmBox('تأكيد أخير','لا يمكن استرجاع البيانات بعد الحذف. هل تريد المتابعة؟','نعم، احذف')) return;
   records=[]; sugars=[]; labs=[]; saveRecords(); saveSugars(); saveLabs(); await PhotoDB.clear(); renderHome(); renderSettings(); toast('تم حذف كل البيانات');
 };
@@ -2426,6 +2453,7 @@ function cleanVisit(v){
   let sum=null;
   if(v.sum&&typeof v.sum==='object'&&typeof v.sum.text==='string'){
     sum={text:v.sum.text.slice(0,1500),ask:s(v.sum.ask,600),t:Number.isFinite(v.sum.t)?v.sum.t:0,prov:s(v.sum.prov,20)};
+    if(v.sum.v===2){ sum.v=2; sum.chk=!!v.sum.chk; } if(v.sum.stale) sum.stale=true;
     if(Array.isArray(v.sum.qs)) sum.qs=v.sum.qs.filter(q=>typeof q==='string'&&q.trim()).slice(0,8).map(q=>q.trim().slice(0,300));
     if(Array.isArray(v.sum.out)) sum.out=v.sum.out.filter(o=>o&&typeof o.k==='string').slice(0,60).map(o=>({k:o.k.slice(0,90),m:s(o.m,400),e:s(o.e,400)}));
   }
@@ -2771,6 +2799,10 @@ function rangePos(t){
   }
   return {l:st.l,c:st.c};
 }
+/* الوحدة للعرض: المتر المربع بالأس */
+const unitTxt=u=>String(u||'').replace(/m\^?2(?![0-9])/g,'m²');
+/* فحص تحسّن لكنه ما زال خارج النطاق: يُقال ذلك صراحة */
+function posTxt(rp,imp){ if(!imp) return rp.l; if(rp.l.startsWith('فوق النطاق')) return 'أقرب للنطاق، وما زال '+rp.l.replace('فوق النطاق','فوقه'); if(rp.l.startsWith('تحت النطاق')) return 'أقرب للنطاق، وما زال '+rp.l.replace('تحت النطاق','تحته'); return rp.l; }
 /* مواضع شريط النطاق (بالنسبة المئوية): السابقة a، والحالية b، والنطاق من l إلى r */
 function sumBar(t,pt){
   const pv=inUnit(pt,t), cv=t.val; if(pv==null||!Number.isFinite(cv)||(t.lo==null&&t.hi==null)) return null;
@@ -2795,8 +2827,8 @@ function sumOuts(v){
 function sumHTML(v){
   if(!v.sum) return '';
   const L=sumLists(v);
-  const li=(x,col)=>{ const t=x.t, rp=rangePos(t), B=sumBar(t,x.p.t), u=t.unit?' <bdi class="num">'+escapeHtml(t.unit)+'</bdi>':'';
-    const rl=escapeHtml(rp.l).replace(/([\d.]+)$/,'<span class="num">$1</span>'), pd='<span class="num">'+fDate(x.p.v.t)+'</span>';
+  const li=(x,col)=>{ const t=x.t, rp=rangePos(t), B=sumBar(t,x.p.t), u=t.unit?' · الوحدة <bdi class="num" dir="ltr">'+escapeHtml(unitTxt(t.unit))+'</bdi>':'';
+    const rl=escapeHtml(posTxt(rp,col===ST.ok.c)).replace(/([\d.]+)$/,'<span class="num">$1</span>'), pd='<span class="num">'+fDate(x.p.v.t)+'</span>';
     if(!B) return '<div class="it"><div class="r1"><span>'+escapeHtml(tName(t))+'</span><span class="v">'+escapeHtml(pvTxt(x.p.t,t))+' → <b style="color:'+col+'">'+escapeHtml(valTxt(t))+'</b></span></div>'+
       '<div class="sl"><span>'+(rangeAr(t.lo,t.hi)?'النطاق '+rangeHTML(t.lo,t.hi)+' · ':'')+'<b style="color:'+rp.c+'">'+rl+'</b> · السابقة '+pd+'</span></div></div>';
     return '<div class="it"><div class="r1"><span>'+escapeHtml(tName(t))+'</span><span class="st" style="color:'+rp.c+'">'+rl+'</span></div>'+
@@ -2805,15 +2837,16 @@ function sumHTML(v){
       '<div class="sl"><span>السابقة <span class="num">'+escapeHtml(pvTxt(x.p.t,t))+'</span> ('+pd+')</span><span>الحالية <b class="num" style="color:'+rp.c+'">'+escapeHtml(valTxt(t))+'</b></span></div>'+
       '<div class="sl"><span>النطاق الطبيعي (الأخضر) '+rangeHTML(t.lo,t.hi)+u+'</span></div></div>'; };
   let h='<div class="card sumc"><h2>ملخص الزيارة<span class="lg">'+escapeHtml(v.sum.prov||'')+(v.sum.t?' · <span class="num">'+fDate(v.sum.t)+'</span>':'')+'</span></h2>'+
-    '<p>'+escapeHtml(v.sum.text)+'</p>';
+    (v.sum.stale?'<div class="status show err">'+I('warn')+'عُدّلت النتائج بعد كتابة هذا الملخص، فقد لا تطابقه. اضغط «ملخص جديد».</div>':'')+'<p>'+escapeHtml(v.sum.text)+'</p>';
   if(L.imp.length) h+='<div class="gh"><span class="dot" style="background:'+ST.ok.c+'"></span>تحسّن</div>'+L.imp.map(x=>li(x,ST.ok.c)).join('');
   if(L.wor.length) h+='<div class="gh"><span class="dot" style="background:'+ST.hi.c+'"></span>ساء</div>'+L.wor.map(x=>li(x,ST.hi.c)).join('');
   const O=sumOuts(v);
   if(O.length) h+='<div class="gh">معنى النتائج خارج النطاق</div>'+O.map(({t,o})=>{const st=labStatus(t);
     return '<div class="ex"><div class="t"><span>'+escapeHtml(tName(t))+'</span><span class="v" style="color:'+st.c+'"><bdi class="num">'+escapeHtml(valTxt(t))+'</bdi> '+escapeHtml(st.l)+'</span></div>'+
-      (o.m?'<p>'+escapeHtml(o.m)+'</p>':'')+(o.e?'<p><b>إذا استمرت:</b> '+escapeHtml(o.e)+'</p>':'')+'</div>';}).join('');
+      (v.sum.v===2&&LIB[t.code]&&LIB[t.code].d?'<p>'+escapeHtml(LIB[t.code].d)+'</p>':'')+(o.m?'<p>'+escapeHtml(o.m)+'</p>':'')+(o.e?'<p><b>إذا استمرت:</b> '+escapeHtml(o.e)+'</p>':'')+'</div>';}).join('');
   if(v.sum.qs&&v.sum.qs.length) h+='<div class="gh">تسأل الطبيب عن</div><ol>'+v.sum.qs.map(q=>'<li>'+escapeHtml(q)+'</li>').join('')+'</ol>';
   else if(v.sum.ask) h+='<p style="margin-top:8px"><b>تسأل الطبيب عن:</b> '+escapeHtml(v.sum.ask)+'</p>';
+  if(v.sum.v===2) h+=v.sum.chk?'<div class="fn">راجع التطبيق هذا الملخص مراجعة ثانية.</div>':'<div class="status show err">'+I('warn')+'لم تكتمل مراجعة الملخص. اضغط «ملخص جديد» لإعادة المحاولة.</div>';
   return h+'<div class="fn">ملخص استرشادي بالذكاء الاصطناعي، وليس تشخيصاً ولا وصفة علاج.</div></div>';
 }
 document.addEventListener('click',async e=>{
@@ -2840,7 +2873,7 @@ async function runSummary(){
     'Do NOT diagnose any disease, do NOT name or suggest any medicine, supplement brand or dose, and do NOT give numbers that are not in the data. '+
     (dmMode()?'The patient has diabetes. ':'')+
     'Return ONLY JSON: {"overview":"2 or 3 short Arabic sentences: the general picture of this visit, naming the most important changes with their numbers",'+
-    '"out":[{"id":"the id given below","meaning":"one or two short Arabic sentences: what this test measures and what this specific result means","effect":"one or two short Arabic sentences: how it may affect health in general if it stays like this, as general information, without diagnosis"}],'+
+    '"out":[{"id":"the id given below","meaning":"one short Arabic sentence: what THIS result means for this patient. Do not explain what the test measures or where the substance comes from, the app already shows that","effect":"one or two short Arabic sentences: the concrete way it may affect health if it stays like this (which organ or function), as general information, without diagnosis. Never just say that a doctor should follow it up"}],'+
     '"questions":["2 to 5 specific short Arabic questions for the doctor, each mentioning the test and its number, for example why a value rose from X to Y, or when to repeat a test"]}. '+
     'Write one "out" item for EVERY id in the out-of-range list.\n\n'+
     'Current visit ('+fDate(v.t)+(v.lab?', '+v.lab:'')+'):\n'+v.tests.map(labLine).join('\n')+
@@ -2854,20 +2887,28 @@ async function runSummary(){
     b.innerHTML='<div class="status show info"><span class="spin"></span>جارٍ كتابة الملخص… <span class="num">'+sec+'</span> ث'+(sec>=5?' <button class="btn ghost" id="vSumStop" style="min-height:36px;padding:0 12px;font-size:13px;margin-inline-start:8px">إيقاف</button>':'')+'</div>';
     const st=$('vSumStop'); if(st) st.onclick=()=>{ if(readAbort) readAbort.abort(); }; };
   tick(); const iv=setInterval(tick,1000);
-  let r; try{ r=await aiJSON([{text:prompt}],{timeout:60000,maxTokens:4000}); }catch(e){ r={error:'حدث خطأ غير متوقع.'}; }
+  let r; try{ r=await aiJSON([{text:prompt}],{timeout:60000,maxTokens:8000}); }catch(e){ r={error:'حدث خطأ غير متوقع.'}; }
+  const textOf=x=>x&&typeof x.overview==='string'?x.overview.trim():x&&typeof x.summary==='string'?x.summary.trim():'';
+  /* مراجعة ثانية للملخص: صحة المعلومات الطبية والأرقام */
+  let j=r.json||{}, checked=false;
+  if(!r.error&&textOf(j)&&!(readAbort&&readAbort.signal.aborted)){
+    let r2; try{ r2=await aiJSON([{text:'You are reviewing an Arabic explanation of laboratory results before the patient reads it. Check every medical statement for factual accuracy (for example uric acid comes from purine breakdown, not protein), check every number against the data, and remove any diagnosis, medicine or dose. Rewrite any wrong or empty sentence. Keep the same JSON shape, the same ids and every item, and return ONLY the corrected JSON.\n\nDATA AND INSTRUCTIONS:\n'+prompt+'\n\nDRAFT TO REVIEW:\n'+JSON.stringify(j)}],{timeout:45000,maxTokens:8000}); }catch(e){ r2={error:'x'}; }
+    if(!r2.error&&textOf(r2.json)&&Array.isArray(r2.json.out)&&r2.json.out.length>=(Array.isArray(j.out)?j.out.length:0)){ j=r2.json; checked=true; }
+  }
   clearInterval(iv); diag.sec=Math.round((Date.now()-t0)/1000); const stopped=readAbort&&readAbort.signal.aborted; readAbort=null;
   sumBusy=false;
-  if(curView!=='lab-visit'||curVisitId!==v.id) return;
-  const b2=$('vSumBox'); if($('vSum')) $('vSum').disabled=false;
-  if(stopped){ b2.innerHTML=sumHTML(v); return toast('تم الإيقاف'); }
-  if(r.error){ b2.innerHTML=sumHTML(v)+'<div class="status show err">'+I('warn')+escapeHtml(r.error)+diagLine()+'</div>'; return; }
-  const j=r.json||{}; const text=typeof j.overview==='string'?j.overview.trim():typeof j.summary==='string'?j.summary.trim():'';
-  if(!text){ b2.innerHTML=sumHTML(v)+'<div class="status show err">'+I('warn')+'لم يصل ملخص مفهوم. حاول مرة أخرى.'+diagLine()+'</div>'; return; }
+  const here=curView==='lab-visit'&&curVisitId===v.id; /* الملخص يُحفظ حتى لو غادر المستخدم الصفحة */
+  const b2=here?$('vSumBox'):null; if(here&&$('vSum')) $('vSum').disabled=false;
+  const text=textOf(j);
+  if(stopped&&!text){ if(b2){ b2.innerHTML=sumHTML(v); toast('تم الإيقاف'); } return; }
+  if(r.error){ if(b2) b2.innerHTML=sumHTML(v)+'<div class="status show err">'+I('warn')+escapeHtml(r.error)+diagLine()+'</div>'; return; }
+  if(!text){ if(b2) b2.innerHTML=sumHTML(v)+'<div class="status show err">'+I('warn')+'لم يصل ملخص مفهوم. حاول مرة أخرى.'+diagLine()+'</div>'; return; }
+  if(!labs.includes(v)) return;
   const qs=(Array.isArray(j.questions)?j.questions:[]).filter(q=>typeof q==='string'&&q.trim()).slice(0,8).map(q=>q.trim().slice(0,300));
   const so=[]; (Array.isArray(j.out)?j.out:[]).forEach(o=>{ if(!o||typeof o!=='object') return; const m=/^o?(\d+)$/i.exec(String(o.id||'').trim()); const t=m&&outs[+m[1]-1]; if(!t) return;
     so.push({k:tKey(t), m:typeof o.meaning==='string'?o.meaning.trim().slice(0,400):'', e:typeof o.effect==='string'?o.effect.trim().slice(0,400):''}); });
-  v.sum={text:text.slice(0,1500), ask:qs.join('، ').slice(0,600), qs, out:so, t:Date.now(), prov:provName()}; v.updated=Date.now(); saveLabs();
-  renderVisit(); toast('تم حفظ الملخص');
+  v.sum={text:text.slice(0,1500), ask:qs.join('، ').slice(0,600), qs, out:so, t:Date.now(), prov:provName(), v:2, chk:checked}; v.updated=Date.now(); saveLabs();
+  if(here) renderVisit(); toast('تم حفظ الملخص');
 }
 
 /* ---------- الذكاء الاصطناعي للمستندات ---------- */
@@ -3205,7 +3246,7 @@ function chkHTML(){
     '<p>راجعها مع الورقة: صحّح القيمة أو اضغط «النتيجة صحيحة».</p><ul>'+U.map(u=>'<li'+(u.k?' data-go="'+u.k+'" role="button" tabindex="0"':'')+'>'+(u.name?'<b>'+escapeHtml(u.name)+'</b> <bdi class="num">'+escapeHtml(u.val)+'</bdi>: ':'')+escapeHtml(u.why)+'</li>').join('')+'</ul></div>';
   else if(d.ai&&!d.id&&d.verified){
     const bits=[]; if(d.fixed) bits.push('صُحّح '+(d.fixed===1?'واحدة':d.fixed===2?'اثنتان':'<span class="num">'+d.fixed+'</span>')); if(d.added) bits.push('أُضيف '+(d.added===1?'واحدة':d.added===2?'اثنتان':'<span class="num">'+d.added+'</span>')); if(d.removed) bits.push('أُزيل '+(d.removed===1?'واحدة':d.removed===2?'اثنتان':'<span class="num">'+d.removed+'</span>'));
-    h+='<div class="chk good">'+I('ok','sm')+'<span>تحقق التطبيق من كل النتائج (<span class="num">'+d.tests.length+'</span>)'+(d.count&&d.count===d.tests.length+(d.dup||0)?' وعددها يطابق الورقة':'')+(bits.length?'، و'+bits.join('، و'):'')+'.</span></div>';
+    h+='<div class="chk good">'+I('ok','sm')+'<span>تحقق التطبيق من النتائج وعددها (<span class="num">'+d.tests.length+'</span>)'+(bits.length?'، و'+bits.join('، و'):'')+'.</span></div>';
   }
   return h;
 }
@@ -3275,7 +3316,7 @@ async function saveDraft(){
   const now=Date.now(); let v;
   const warn=(d.warn||[]).slice();
   if(!d.id){ (d.extraUns||[]).forEach(x=>warn.push(x)); if(d.miss>0) warn.push((d.miss===1?'نتيجة واحدة':String(d.miss)+' نتائج')+' في الورقة لم تُقرأ.'); if(d.ai&&d.vfail) warn.push('لم تكتمل مراجعة النتائج عند الحفظ.'); }
-  if(d.id){ v=labs.find(x=>x.id===d.id); if(!v){ btn.disabled=false; return alertBox('خطأ','لم تعد الزيارة موجودة.'); } v.t=t; v.lab=(d.lab||'').trim().slice(0,60); v.tests=tests; v.warn=warn; v.updated=now; }
+  if(d.id){ v=labs.find(x=>x.id===d.id); if(!v){ btn.disabled=false; return alertBox('خطأ','لم تعد الزيارة موجودة.'); } const sig=a=>JSON.stringify(a.map(x=>[tKey(x),valTxt(x),x.unit||'',x.lo,x.hi]).sort()); if(v.sum&&sig(v.tests)!==sig(tests)) v.sum.stale=true; v.t=t; v.lab=(d.lab||'').trim().slice(0,60); v.tests=tests; v.warn=warn; v.updated=now; }
   else{
     v={id:uid(), t, lab:(d.lab||'').trim().slice(0,60), tests, warn, sum:null, files:[], created:now, updated:now, ai:d.ai};
     let n=0;
@@ -3507,12 +3548,14 @@ function makeLabPdf(vs){
     const headL=(t,col)=>{ ensure(lh*2); y+=4*S; g.font=font(11,true); g.fillStyle=col||'#16161D'; g.textAlign='right'; g.fillText(t,X0,y); y+=lh; };
     ensure(60*S); g.fillStyle='#231F5C'; g.fillRect(M,y,CW,2*S); y+=14*S;
     g.font=font(12,true); g.fillStyle='#16161D'; g.textAlign='right'; g.fillText('ملخص الزيارة'+(multi?' '+fDate(sv.t):'')+' ('+(sv.sum.prov||'ذكاء اصطناعي')+')',X0,y); y+=20*S;
+    if(sv.sum.stale) para('تنبيه: عُدّلت النتائج بعد كتابة هذا الملخص، فقد لا تطابقه.',font(10,true),'#991B1B');
+    if(sv.sum.v===2&&!sv.sum.chk) para('تنبيه: لم تكتمل مراجعة هذا الملخص.',font(10,true),'#991B1B');
     para(sv.sum.text,font(10.5),'#16161D');
     const SL=sumLists(sv);
     const chg=(x,col)=>{ const t=x.t, rp=rangePos(t), B=sumBar(t,x.p.t), rA=rangeAr(t.lo,t.hi); ensure(lh*3+6*S);
-      g.font=font(10,true); const sw=g.measureText(rp.l).width;
+      const pl=posTxt(rp,col===ST.ok.c); g.font=font(10,true); const sw=g.measureText(pl).width;
       segs([{t:tName(t),f:font(10.5,true)}],X0-10*S,y,TW-24*S-sw);
-      g.font=font(10,true); g.fillStyle=rp.c; g.direction='rtl'; g.textAlign='left'; g.fillText(rp.l,M+12*S,y); g.textAlign='right';
+      g.font=font(10,true); g.fillStyle=rp.c; g.direction='rtl'; g.textAlign='left'; g.fillText(pl,M+12*S,y); g.textAlign='right';
       y+=lh;
       if(B){ const bx=M+20*S, bw=X0-10*S-8*S-bx, X=q=>bx+bw*q/100, by=y-2*S;
         g.fillStyle='#E4E4EA'; g.fillRect(bx-8*S,by-2*S,bw+16*S,4*S);
@@ -3523,14 +3566,14 @@ function makeLabPdf(vs){
         y+=lh*0.9; }
       segs([{t:'السابقة',f:font(9.5),c:'#6B6B76'},{t:pvTxt(x.p.t,t),f:font(9.5),c:'#4A4A55',d:'ltr'},{t:'('+fDate(x.p.v.t)+')',f:font(9.5),c:'#6B6B76',d:'ltr',gap:12*S},
         {t:'الحالية',f:font(9.5),c:'#6B6B76'},{t:valTxt(t),f:font(9.5,true),c:rp.c,d:'ltr',gap:12*S},
-        rA?{t:'النطاق الطبيعي',f:font(9.5),c:'#6B6B76'}:null, rA?{t:rA,f:font(9.5),c:'#4A4A55',d:hasAr(rA)?'rtl':'ltr'}:null, rA&&t.unit?{t:t.unit,f:font(9),c:'#6B6B76',d:'ltr'}:null],X0-10*S,y,TW-10*S);
+        rA?{t:'النطاق الطبيعي',f:font(9.5),c:'#6B6B76'}:null, rA?{t:rA,f:font(9.5),c:'#4A4A55',d:hasAr(rA)?'rtl':'ltr'}:null, rA&&t.unit?{t:'· الوحدة',f:font(9),c:'#6B6B76'}:null, rA&&t.unit?{t:unitTxt(t.unit),f:font(9),c:'#6B6B76',d:'ltr'}:null],X0-10*S,y,TW-10*S);
       y+=lh+4*S; };
     if(SL.imp.length){ headL('تحسّن','#166534'); SL.imp.forEach(x=>chg(x,ST.ok.c)); }
     if(SL.wor.length){ headL('ساء','#991B1B'); SL.wor.forEach(x=>chg(x,ST.hi.c)); }
     const O=sumOuts(sv);
     if(O.length){ headL('معنى النتائج خارج النطاق');
       O.forEach(({t,o})=>{ const st=labStatus(t); ensure(lh*2); segs([{t:tName(t),f:font(10.5,true)},{t:valTxt(t),f:font(10.5,true),c:st.c,d:'ltr'},{t:st.l,f:font(10.5),c:st.c}],X0-10*S,y,TW-10*S); y+=lh;
-        if(o.m) para(o.m,font(10),'#4A4A55',10*S); if(o.e) para('إذا استمرت: '+o.e,font(10),'#4A4A55',10*S); y+=3*S; }); }
+        if(sv.sum.v===2&&LIB[t.code]&&LIB[t.code].d) para(LIB[t.code].d,font(10),'#4A4A55',10*S); if(o.m) para(o.m,font(10),'#4A4A55',10*S); if(o.e) para('إذا استمرت: '+o.e,font(10),'#4A4A55',10*S); y+=3*S; }); }
     if(sv.sum.qs&&sv.sum.qs.length){ headL('تسأل الطبيب عن');
       sv.sum.qs.forEach((q,i)=>{ ensure(lh); g.font=font(10.5); g.fillStyle='#16161D'; g.textAlign='right'; g.fillText((i+1)+'.',X0,y); para(q,font(10.5),'#16161D',16*S); }); }
     else if(sv.sum.ask) para('تسأل الطبيب عن: '+sv.sum.ask,font(10.5),'#16161D');
