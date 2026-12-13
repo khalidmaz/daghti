@@ -289,6 +289,23 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
 .spark{width:56px;height:24px;flex:none}
 .att{margin-top:14px}
 .atth{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 4px}
+/* بحاجة تأكيد (البند 38) */
+.ndbar{-webkit-appearance:none;appearance:none;display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;min-height:44px;padding:8px 12px;border:0;border-radius:12px;background:#FFF1CC;color:#5C4200;font:inherit;font-size:15px;font-weight:600;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s var(--ease),background .12s}
+.ndbar:active{transform:scale(.97);background:#FBE3A6}
+.ndbar>span{flex:1;min-width:0}
+.ndbar .i,.ndbox .ndh .i{width:18px;height:18px;flex:none}
+.ndbar .chev,.ndbox .chev{transform:rotate(90deg);flex:none;opacity:.6}
+.ndbox{background:#FFF9EC;border:1px solid #F2D38A;border-radius:16px;padding:12px 14px 4px;margin-top:12px}
+.ndbox .ndh{display:flex;align-items:center;gap:6px;font-weight:600;color:#5C4200;font-size:16px}
+.ndbox .ndh i{font-style:normal;font-weight:400;color:#8A6300;font-size:13px;margin-inline-start:auto}
+.ndr{-webkit-appearance:none;appearance:none;border-radius:0;display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:10px 0;border:0;border-top:1px solid rgba(138,99,0,.15);margin-top:8px;background:none;color:var(--text);font:inherit;font-size:15px;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ndr+.ndr{margin-top:0}
+.ndr:active{background:rgba(138,99,0,.08)}
+.ndr>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.ndr small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.ndw{width:30px;height:30px;border-radius:50%;background:#FFF1CC;color:#8A6300;display:flex;align-items:center;justify-content:center;flex:none}
+.ndw .i{width:17px;height:17px}
+.ndt{font-size:14px;font-weight:600;color:#8A6300;margin-top:3px}
 .atth b{font-size:16px;font-weight:600}
 .atth i{font-style:normal;font-size:13px;color:var(--muted)}
 /* رأس الصفحات الداخلية */
@@ -341,6 +358,7 @@ body.noNav nav.bar{display:none}
 .fld{display:flex;gap:8px;margin-top:14px}
 .fld>label{flex:1;min-width:0;background:rgba(255,255,255,.10);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
 .fld .l{font-size:12px;color:rgba(255,255,255,.7)}
+.fld>label.flab{flex:1.8}
 .fld .dwrap{height:30px}
 .fld .dshow{background:none;justify-content:flex-start;font-size:16px}
 .fin{background:transparent;border:0;color:#fff;font-size:16px;height:30px;padding:0;width:100%;min-width:0;-webkit-appearance:none;appearance:none}
@@ -645,7 +663,8 @@ select.fin option{color:#16161D}
         <h3>المختبر</h3>
         <p>في تبويب «المختبر» اضغط زر الكاميرا وصوّر ورقة النتائج صفحة صفحة، أو اختر صورها من الألبوم، أو اختر ملف PDF، ثم اضغط «اقرأ النتائج». يقرأ التطبيق كل الفحوصات ويعرضها في صفحة «مراجعة النتائج» لتطابقها مع الورقة وتصحح أي خطأ قبل الحفظ. ولإدخالها بنفسك اضغط «إدخال يدوي» ثم «إضافة فحص».</p>
         <p>بعد القراءة يتحقق التطبيق بنفسه: يفحص كل نتيجة، ثم يراجع الذكاء الاصطناعي القائمة مع الورقة سطراً سطراً فيصحح الأخطاء ويضيف الناقص، ثم يبحث مرة أخيرة عن أي نتيجة لم تُقرأ. إذا اكتمل كل شيء يظهر سطر أخضر في أعلى صفحة المراجعة. وإذا بقيت نتيجة لم يتأكد منها يظهر مربع أحمر يذكرها باسمها وسبب الشك، ويُحاط سطرها بإطار أحمر. صحّح القيمة أو اضغط «النتيجة صحيحة». وإذا لم تكتمل المراجعة (مثل انقطاع الإنترنت) يظهر ذلك مع زر «إعادة التحقق».</p>
-        <p>عند الحفظ مع نتائج غير مؤكدة يسألك التطبيق أولاً، وإذا حفظت تبقى عليها علامة «غير مؤكد»، ويظهر في صفحة الزيارة مربع «نتائج غير مؤكدة» فيه زر «تأكيد» لكل نتيجة. والفحص المكتوب مرتين بوحدتين (مثل السكر التراكمي) يُحفظ مرة واحدة.</p>
+        <p>عند الحفظ مع نتائج غير مؤكدة يسألك التطبيق أولاً، وإذا حفظت تبقى عليها علامة «غير مؤكد»، ويظهر في صفحة الزيارة مربع «نتائج غير مؤكدة» فيه زر «تأكيد» لكل نتيجة، وزر «إخفاء» للتنبيه العام (مثل نتيجة لم تُقرأ). والفحص المكتوب مرتين بوحدتين (مثل السكر التراكمي) يُحفظ مرة واحدة ويُحسب نتيجة واحدة.</p>
+        <p>ما يحتاج تأكيداً يظهر أيضاً من خارج الزيارة: شريط أصفر «بحاجة تأكيد» في أعلى صفحة المختبر إذا كان في آخر زيارة، ومربع «بحاجة تأكيد» فوق «خارج النطاق» فيه كل نتيجة باسمها وتاريخ زيارتها، وأيقونة تنبيه بجانب الزيارة في قائمة «الزيارات». اضغط أي منها لفتح الزيارة، وتختفي العلامة بعد التأكيد أو الإخفاء.</p>
         <p>الصفحة الأولى للمختبر تعرض الفحوصات مجمّعة بالفئات (الدهون، والسكر، والكلى، والكبد، وغيرها)، مع آخر نتيجة وتصنيفها، والسهم يبيّن هل زادت أو نقصت عن النتيجة السابقة. وفي الأعلى مربع «خارج النطاق» للفحوصات التي تحتاج انتباهاً في آخر زيارة. وابحث عن أي فحص بالعربي أو الإنجليزي.</p>
         <p>اضغط أي فحص لعرض رسم تطوره والنطاق الطبيعي وشرح مبسط له. وعند التمرير في صفحة الفحص يبقى في الأعلى شريط صغير فيه زر الرجوع واسم الفحص وآخر نتيجة وتصنيفها.</p>
         <p>ومن «الزيارات» تفتح أي زيارة، وفيها زر «ملخص الزيارة»: فقرة قصيرة بالذكاء الاصطناعي، ثم ما تحسّن وما ساء بالرقم السابق والحالي، ثم معنى كل نتيجة خارج النطاق وأثرها إذا استمرت، ثم أسئلة محددة للطبيب. وفي الزيارة أيضاً زر «مقارنة» يختار تلقائياً الزيارة السابقة التي تشترك معها في أكثر الفحوصات، وزر تقرير PDF للطبيب.</p>
@@ -800,7 +819,7 @@ select.fin option{color:#16161D}
 
 <script>
 'use strict';
-const APP_VERSION = '6.1';
+const APP_VERSION = '6.2';
 const APP_URL = 'https://khalidmaz.github.io/daghti/';
 const LS_REC = 'daghti.records.v1';
 const LS_SUG = 'daghti.sugar.v1';
@@ -1970,7 +1989,8 @@ async function shareOrDownload(blob, name){
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000);
 }
 
-const fileStamp=()=>{const {a,b}=rangeBounds();return isoDate(a)+'_'+isoDate(b);};
+const nowStamp=()=>{const d=new Date();return pad(d.getHours())+'-'+pad(d.getMinutes());};
+const fileStamp=()=>{const {a,b}=rangeBounds();return isoDate(a)+'_'+isoDate(b)+'_'+nowStamp();};
 $('rPdf').onclick=async()=>{
   if(tab==='lab') return labPdfFor(labRange(), $('rPdf'));
   const su=tab==='su';
@@ -2114,7 +2134,7 @@ $('bExport').onclick=async()=>{
     for(const v of labs){ for(const f of v.files||[]){ const k=fileKey(v.id,f.n); const b=await PhotoDB.get(k); if(b) photos[k]=await blobToDataURL(b); } }
     const s=Object.assign({},settings); delete s.gemKey; delete s.claudeKey;
     const data={app:'daghti', version:3, exported:new Date().toISOString(), settings:s, records, sugars, labs, photos};
-    await shareOrDownload(new Blob([JSON.stringify(data)],{type:'application/json'}),'مؤشرات-نسخة-احتياطية_'+isoDate(Date.now())+'.json');
+    await shareOrDownload(new Blob([JSON.stringify(data)],{type:'application/json'}),'مؤشرات-نسخة-احتياطية_'+isoDate(Date.now())+'_'+nowStamp()+'.json');
   }catch(e){ alertBox('خطأ','تعذر تصدير النسخة.'); }
   finally{ btn.disabled=false; }
 };
@@ -2366,12 +2386,14 @@ function compareTwo(a,b){ // a السابقة، b الحالية
   return 'same';
 }
 /* التخزين */
+/* وحدة فارغة مكتوبة بكلمة (nil، N/A، -) تعني لا وحدة */
+const cleanUnit=u=>/^(nil|null|none|n\/?a|[-–—]+)$/i.test(String(u||'').trim())?'':String(u||'').trim();
 function cleanTest(x){
   if(!x||typeof x!=='object') return null;
   const s=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
   const f=v=>{const n=typeof v==='number'?v:parseFloat(v); return Number.isFinite(n)?n:null;};
   let code=typeof x.code==='string'&&LIB[x.code]?x.code:null;
-  const t={name:fixLig(s(x.name,80)), ar:s(x.ar,60), code, val:f(x.val), text:s(x.text,40), unit:s(x.unit,24), lo:f(x.lo), hi:f(x.hi), flag:x.flag==='H'||x.flag==='L'?x.flag:null, rtxt:s(x.rtxt,40)};
+  const t={name:fixLig(s(x.name,80)), ar:s(x.ar,60), code, val:f(x.val), text:fixLig(s(x.text,40)), unit:cleanUnit(s(x.unit,24)), lo:f(x.lo), hi:f(x.hi), flag:x.flag==='H'||x.flag==='L'?x.flag:null, rtxt:fixLig(s(x.rtxt,40))};
   if(s(x.uns,120)) t.uns=s(x.uns,120);
   if(!t.name&&!t.ar&&!code) return null;
   if(t.val==null&&!t.text) return null;
@@ -2408,6 +2430,24 @@ const tKey=t=>t.code||('x:'+normAr(t.name||t.ar));
 const nTest=n=>n===1?'فحص واحد':n===2?'فحصان':n+(n>=3&&n<=10?' فحوصات':' فحصاً');
 const nVisit=n=>n===1?'زيارة واحدة':n===2?'زيارتان':n+(n>=3&&n<=10?' زيارات':' زيارة');
 const visitDate=v=>dayName(v.t)+' '+fDate(v.t);
+/* عدد ما يحتاج تأكيداً في الزيارة: النتائج غير المؤكدة والتنبيهات العامة */
+const needN=v=>v.tests.filter(t=>t.uns).length+(v.warn||[]).length;
+const needTxt=n=>'<span class="num">'+n+'</span> بحاجة تأكيد';
+function visitRow(v){
+  const o=v.tests.filter(t=>isOut(labStatus(t))).length, n=needN(v);
+  return '<div class="lt vc" role="button" tabindex="0" data-vid="'+escapeHtml(v.id)+'">'+(n?'<div class="ndw">'+I('warn','sm')+'</div>':'')+'<div class="nm"><div class="a">'+escapeHtml(dayName(v.t))+' <span class="num">'+fDate(v.t)+'</span></div>'+
+    (v.lab?'<div class="e2"><bdi>'+escapeHtml(v.lab)+'</bdi></div>':'')+'<div class="e2">'+nTest(v.tests.length)+'</div></div>'+
+    '<div class="vv"><div class="s" style="color:'+(o?ST.hi.c:ST.ok.c)+'">'+(o?'<span class="num">'+o+'</span> خارج النطاق':'كلها ضمن النطاق')+'</div>'+(n?'<div class="ndt">'+needTxt(n)+'</div>':'')+'</div><svg class="i sm chev"><use href="#i-chev"/></svg></div>';
+}
+/* مربع «بحاجة تأكيد» في صفحة الفحوصات: كل نتيجة باسمها وتاريخ زيارتها */
+function needBox(){
+  const items=[]; let nv=0;
+  labs.forEach(v=>{ const a=v.tests.filter(t=>t.uns).map(t=>tName(t)).concat(v.warn||[]); if(a.length){ nv++; a.forEach(x=>items.push([x,v])); } });
+  if(!items.length) return '';
+  return '<div class="ndbox"><div class="ndh">'+I('warn','sm')+'بحاجة تأكيد<i>'+(nv===1?'في زيارة واحدة':nv===2?'في زيارتين':'في '+nVisit(nv))+'</i></div>'+
+    items.map(([x,v])=>'<button type="button" class="ndr" data-nv="'+escapeHtml(v.id)+'"><span>'+escapeHtml(x)+'<small>زيارة '+escapeHtml(visitDate(v))+'</small></span><svg class="i sm chev"><use href="#i-chev"/></svg></button>').join('')+'</div>';
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-nv]'); if(b) openVisit(b.dataset.nv); });
 /* كل نتائج فحص واحد عبر الزيارات (الأقدم أولاً) */
 function labIndex(){
   const m=new Map();
@@ -2474,7 +2514,8 @@ function homeLab(){
   const v=labs[0], out=v.tests.filter(t=>isOut(labStatus(t))).length;
   H.innerHTML='<div class="hero"><div class="meta">آخر زيارة'+(v.lab?' · '+escapeHtml(v.lab):'')+'</div>'+
     '<div class="hl">'+escapeHtml(dayName(v.t))+' <span class="num">'+fDate(v.t)+'</span></div>'+
-    '<div class="sub">'+nTest(v.tests.length)+(out?'، منها <span class="num">'+out+'</span> خارج النطاق':'، وكلها ضمن النطاق')+'</div></div>';
+    '<div class="sub">'+nTest(v.tests.length)+(out?'، منها <span class="num">'+out+'</span> خارج النطاق':'، وكلها ضمن النطاق')+'</div>'+
+    (needN(v)?'<button type="button" class="ndbar" data-nv="'+escapeHtml(v.id)+'">'+I('warn','sm')+'<span>'+needTxt(needN(v))+' في هذه الزيارة</span><svg class="i sm chev"><use href="#i-chev"/></svg></button>':'')+'</div>';
   if(!$('labQ')){
     $('homeStats').innerHTML='<div class="lsearch"><svg class="i"><use href="#i-search"/></svg><input id="labQ" type="search" placeholder="ابحث عن فحص" autocomplete="off" enterkeyhint="search" aria-label="ابحث عن فحص"><button type="button" class="clr hide" id="labQx" aria-label="مسح البحث"><svg class="i sm"><use href="#i-x"/></svg></button></div>'+
       '<div class="sw2" id="labSw"><button type="button" data-m="tests">الفحوصات</button><button type="button" data-m="visits">الزيارات</button></div>';
@@ -2494,10 +2535,7 @@ function labList(){
     const vs=labs.filter(v=>!q||normAr(v.lab).includes(q)||v.tests.some(t=>normAr(tName(t)+' '+tEn(t)+' '+t.name).includes(q)));
     let h='';
     if(labs.length>=2 && !q) h+='<button class="btn light" id="labCmpBtn" style="width:100%;margin-top:12px">'+I('cmp')+'مقارنة زيارتين</button>';
-    h+=vs.length?'<div class="rows" style="margin-top:12px">'+vs.map(v=>{const o=v.tests.filter(t=>isOut(labStatus(t))).length;
-      return '<div class="lt vc" role="button" tabindex="0" data-vid="'+escapeHtml(v.id)+'"><div class="nm"><div class="a">'+escapeHtml(dayName(v.t))+' <span class="num">'+fDate(v.t)+'</span></div>'+
-        ''+(v.lab?'<div class="e2"><bdi>'+escapeHtml(v.lab)+'</bdi></div>':'')+'<div class="e2">'+nTest(v.tests.length)+'</div></div>'+
-        '<div class="vv"><div class="s" style="color:'+(o?ST.hi.c:ST.ok.c)+'">'+(o?'<span class="num">'+o+'</span> خارج النطاق':'كلها ضمن النطاق')+'</div></div><svg class="i sm chev"><use href="#i-chev"/></svg></div>';}).join('')+'</div>'
+    h+=vs.length?'<div class="rows" style="margin-top:12px">'+vs.map(visitRow).join('')+'</div>'
       :'<div class="card empty">لا توجد نتائج مطابقة.</div>';
     L.innerHTML=h;
     if($('labCmpBtn')) $('labCmpBtn').onclick=()=>openCompare(labs[1].id,labs[0].id);
@@ -2506,6 +2544,7 @@ function labList(){
   const idx=labIndex(); const groups=[...idx.values()].filter(labMatches);
   let h='';
   const outs=groups.filter(g=>isOut(labStatus(g.last.t)) && g.last.v.id===labs[0].id);
+  if(!labQ) h+=needBox();
   if(outs.length && !labQ){
     h+='<div class="rows att"><div class="atth"><b>خارج النطاق</b><i>في آخر زيارة</i></div>'+
       outs.sort((a,b)=>CAT_ORDER[a.cat]-CAT_ORDER[b.cat]||a.ord-b.ord).map(g=>testRow(g.last.t,g.prev,{key:g.key,noPrev:true,spark:sparkSVG(g.hist,labStatus(g.last.t).c)})).join('')+'</div>';
@@ -2665,7 +2704,10 @@ function renderVisit(){
     (labs.length>=2?'<button class="btn vb2" id="vCmp">'+I('cmp')+'مقارنة</button>':'')+
     '<button class="btn vb2" id="vPdf">'+I('doc')+'PDF</button></div></div></div><div class="wrap">';
   const VU=v.tests.filter(t=>t.uns), VW=v.warn||[];
-  if(VU.length||VW.length) h+='<div class="chk bad vchk"><div class="ct1">'+I('warn','sm')+'<b>نتائج غير مؤكدة</b></div><p>لم يتأكد التطبيق منها عند القراءة. صحّحها من «تعديل الزيارة»، أو أكّدها إذا كانت مطابقة للورقة.</p>'+
+  if(VU.length||VW.length) h+='<div class="chk bad vchk" id="vChk"><div class="ct1">'+I('warn','sm')+'<b>'+(VU.length?'نتائج غير مؤكدة':'تنبيه من قراءة الورقة')+'</b></div><p>'+
+    (VU.length&&VW.length?'لم يتأكد التطبيق من بعض النتائج عند القراءة. صحّحها من «تعديل الزيارة»، أو أكّدها إذا كانت مطابقة للورقة. وبعد مراجعة التنبيه في الأسفل اضغط «إخفاء».'
+    :VU.length?'لم يتأكد التطبيق منها عند القراءة. صحّحها من «تعديل الزيارة»، أو أكّدها إذا كانت مطابقة للورقة.'
+    :'راجع الورقة، وإذا وجدت نتيجة ناقصة فأضفها من «تعديل الزيارة». وبعد المراجعة اضغط «إخفاء».')+'</p>'+
     VU.map(t=>'<div class="vu"><span><b>'+escapeHtml(tName(t))+'</b> <bdi class="num">'+escapeHtml(valTxt(t)+(t.unit?' '+t.unit:''))+'</bdi>: '+escapeHtml(t.uns)+'</span><button type="button" class="btn ghost vuOk" data-key="'+escapeHtml(tKey(t))+'">تأكيد</button></div>').join('')+
     VW.map((w,i)=>'<div class="vu"><span>'+escapeHtml(w)+'</span><button type="button" class="btn ghost vwOk" data-i="'+i+'">إخفاء</button></div>').join('')+'</div>';
   h+='<div id="vSumBox">'+sumHTML(v)+'</div>';
@@ -2833,7 +2875,7 @@ const LAB_PROMPT=()=>'This is a medical laboratory report (one or more pages or 
  'include every line of a complete blood count (each white cell type both as absolute count "#" and as percent "%", RDW-SD, RDW-CV, MPV, PDW, MCHC and similar), corrected calcium, phosphorus, and urine tests whose result is a word such as "Negative". '+
  'If the same test is printed twice in different units (for example HbA1c in % and in mmol/mol), return it once, in the % or conventional unit. '+
  'If the report has a cumulative or history section with results from earlier dates, return ONLY the results of the current report date and ignore older columns. '+
- 'Also return "date" = the sample collection date (or report date) as YYYY-MM-DD, or null, "lab" = the laboratory or hospital name, or null, and "count" = the total number of test result rows you found in the whole report (counted before writing the list). '+
+ 'Also return "date" = the sample collection date (or report date) as YYYY-MM-DD, or null, "lab" = the laboratory or hospital name, or null, and "count" = the total number of test results you found in the whole report (counted before writing the list; a test printed twice in different units counts once). '+
  'Respond ONLY with JSON: {"date":string|null,"lab":string|null,"count":number,"tests":[{"name":string,"code":string|null,"value":number|null,"text":string,"unit":string|null,"lo":number|null,"hi":number|null,"range":string|null,"flag":"H"|"L"|null}]}';
 /* القراءة الثانية: يبحث عن النتائج التي لم تُقرأ في المرة الأولى */
 const LAB_PROMPT2=names=>LAB_PROMPT()+'\n\nIMPORTANT: this is a second check. These tests were ALREADY extracted, so do NOT return them again: '+names.join(' | ')+
@@ -2941,7 +2983,7 @@ $('laRead').onclick=async()=>{
   renderLabAdd();
   const files=my.files.map(f=>({blob:f.blob,type:f.type}));
   closeLabAdd();
-  openReview(Object.assign({t:p.t, lab:p.lab, tests:p.tests, files, ai:true, pages:files.length, sec:diag.sec}, vr));
+  openReview(Object.assign({t:p.t, lab:p.lab, tests:p.tests, files, ai:true, pages:files.length, sec:diag.sec, dup:p.dup||0}, vr));
 };
 
 /* ---------- التحقق الذاتي من قراءة الورقة ---------- */
@@ -2954,15 +2996,23 @@ async function labParts(files){
   diag.kb=Math.round(kb); return parts;
 }
 /* فحص آلي داخل التطبيق لكل نتيجة */
-function localIssue(t){
+function localIssue(t,o){
   if(!Number.isFinite(t.val)&&!String(t.text||'').trim()) return 'لا توجد نتيجة مقروءة لهذا الفحص';
   const lib=LIB[t.code];
-  if(lib&&t.unit&&cvOf(lib,t.unit)==null&&!(lib.pr&&lib.u==='%')) return 'الوحدة المقروءة ('+t.unit+') لا تناسب هذا الفحص';
+  /* الوحدة: النتيجة النصية (مثل Negative) لا تحتاج وحدة، وبعد المراجعة الثانية الوحدة كما في الورقة،
+     والقيمة التي تقع في نطاق الفحص المعتاد لا يُعترض على وحدتها المطبوعة */
+  if(lib&&t.unit&&Number.isFinite(t.val)&&!(o&&o.paper)&&cvOf(lib,t.unit)==null&&!(lib.pr&&lib.u==='%')&&!fitsLib(t)) return 'الوحدة المقروءة ('+t.unit+') لا تناسب هذا الفحص';
   if(Number.isFinite(t.val)){
     if(t.hi!=null&&t.hi>0&&t.val>t.hi*10) return 'القيمة بعيدة جداً عن النطاق، وقد تكون قُرئت خطأً';
     if(t.lo!=null&&t.lo>0&&t.val>=0&&t.val<t.lo/10) return 'القيمة بعيدة جداً عن النطاق، وقد تكون قُرئت خطأً';
   }
   return '';
+}
+function fitsLib(t){
+  const lib=LIB[t.code]; if(!lib||!Number.isFinite(t.val)) return false;
+  const r=libRange(t.code,lib.u); if(r.lo==null&&r.hi==null) return false;
+  const lo=r.lo!=null?r.lo*0.5:0, hi=r.hi!=null?r.hi*1.5:(r.lo*4);
+  return t.val>=lo&&t.val<=hi;
 }
 /* خلايا الدم البيضاء: وُجد العدد ونقصت النسبة أو العكس */
 function pairGaps(tests){
@@ -2973,7 +3023,7 @@ function pairGaps(tests){
 const LAB_VERIFY=(tests,hints)=>'You are checking a list of results that was extracted from the attached medical laboratory report. Accuracy is critical: this is a person\'s health data. '+
  'Compare EVERY item with the report line by line: the test name, the result value (every digit and the decimal point), the unit and the reference range. Then read every page again for results that are missing from the list. '+
  'Only results of the current report date count; ignore cumulative or history columns from older dates. '+
- 'Return ONLY JSON: {"count":number of test result rows in the report, '+
+ 'Return ONLY JSON: {"count":number of test results in the report (a test printed twice in different units counts once), '+
  '"fixes":[{"id":"item id","value":number|null,"text":"result as printed","unit":string|null,"lo":number|null,"hi":number|null}] (only items whose value, unit or range is wrong), '+
  '"remove":["ids of items that are not results in this report"], '+
  '"missing":[{"name":string,"code":string|null,"value":number|null,"text":string,"unit":string|null,"lo":number|null,"hi":number|null,"range":string|null,"flag":"H"|"L"|null}], '+
@@ -2990,7 +3040,7 @@ function applyVerify(tests, j){
       const text=typeof f.text==='string'&&f.text.trim()?f.text.trim().slice(0,40):(val!=null?String(val):'');
       if(val==null&&text&&/^[<>≤≥]?\s*-?\d/.test(text)) val=parseVal(text).val;
       if((val!=null||text)&&(val!==t.val||text!==t.text)){ t.val=val; t.text=text; ch=true; } }
-    if(typeof f.unit==='string'&&f.unit.trim()&&f.unit.trim()!==t.unit){ t.unit=f.unit.trim().slice(0,24); ch=true; }
+    if(typeof f.unit==='string'&&cleanUnit(f.unit)&&cleanUnit(f.unit)!==t.unit){ t.unit=cleanUnit(f.unit).slice(0,24); ch=true; }
     const lo=Number.isFinite(f.lo)?f.lo:null, hi=Number.isFinite(f.hi)?f.hi:null;
     if((lo!=null||hi!=null)&&(lo!==t.lo||hi!==t.hi)){ t.lo=lo; t.hi=hi; t.src='paper'; ch=true; }
     if(ch){ t.code=resolveCode(t.name,t.unit,t.code)||t.code; delete t.uns; res.fixed++; } });
@@ -3019,21 +3069,22 @@ async function verifyLab(p, parts, setPhase){
   else if(r.error||!r.json) out.vfail=(r.error||'رد غير مفهوم أثناء التحقق.');
   else { const a=applyVerify(p.tests,r.json); out.verified=true; out.fixed=a.fixed; out.added=a.added; out.removed=a.removed; out.extraUns=a.extraUns; if(a.count) out.count=a.count; }
   /* محاولة أخيرة للناقص */
-  if(!out.vfail && out.count && out.count>p.tests.length){
+  const dup=p.dup||0; /* فحوصات مكررة في الورقة دُمجت (مثل التراكمي بوحدتين) */
+  if(!out.vfail && out.count && out.count>p.tests.length+dup){
     setPhase(3);
     let r2; try{ parts[0]={text:LAB_PROMPT2(p.tests.map(t=>t.name||tName(t)))}; r2=await aiJSON(parts,{timeout:45000,maxTokens:16000}); }catch(e){ r2={error:'x'}; }
     if(!r2.error&&r2.json){ const p2=parseLabJSON(r2.json); const have=new Set(p.tests.map(tKey));
       p2.tests.forEach(t=>{ const k=tKey(t); if(!have.has(k)){ have.add(k); t.uns='أُضيفت في القراءة الأخيرة ولم تُراجع مرة ثانية'; p.tests.push(t); out.added++; } }); }
   }
-  if(out.count&&out.count>p.tests.length) out.miss=out.count-p.tests.length;
-  p.tests.forEach(t=>{ if(!t.uns){ const w=localIssue(t); if(w) t.uns=w; } });
+  if(out.count&&out.count>p.tests.length+dup) out.miss=out.count-p.tests.length-dup;
+  p.tests.forEach(t=>{ if(!t.uns){ const w=localIssue(t,{paper:out.verified}); if(w) t.uns=w; } });
   return out;
 }
 
 /* ---------- المراجعة قبل الحفظ ---------- */
 let draft=null, draftDirty=false;
 function openReview(o){
-  draft={id:o.id||null, t:o.t||null, lab:o.lab||'', files:o.files||[], ai:!!o.ai, pages:o.pages||0, sec:o.sec, count:o.count||null,
+  draft={id:o.id||null, t:o.t||null, lab:o.lab||'', files:o.files||[], ai:!!o.ai, pages:o.pages||0, sec:o.sec, count:o.count||null, dup:o.dup||0,
     verified:!!o.verified, vfail:o.vfail||'', miss:o.miss||0, fixed:o.fixed||0, added:o.added||0, removed:o.removed||0, extraUns:o.extraUns||[], warn:o.warn||[],
     tests:(o.tests||[]).map(t=>Object.assign({_k:uid()},t))};
   if(!draft.id) draft.tests.forEach(t=>{ if(t.code && t.lo==null && t.hi==null){ const r=libRange(t.code,t.unit||LIB[t.code].u); t.lo=r.lo; t.hi=r.hi; if(!t.unit) t.unit=LIB[t.code].u; t.src='lib'; } });
@@ -3066,7 +3117,7 @@ function renderReview(){
   let h='<div class="top"><div class="wrap">'+subBar(d.id?'تعديل الزيارة':'مراجعة النتائج','')+
     (d.ai?'<div class="meta">قرأ '+provName()+' '+(d.pages===1?'ملفاً واحداً':(d.pages+' ملفات'))+' · '+nTest(d.tests.length)+(d.sec?' · <span class="num">'+d.sec+'</span> ث':'')+'</div>':'')+
     '<div class="fld"><label><span class="l">تاريخ الفحص</span><span class="dwrap"><span class="dshow num" id="rvDateTxt"></span><input type="date" id="rvDate" aria-label="تاريخ الفحص"></span></label>'+
-    '<label><span class="l">المختبر</span><input id="rvLab" class="fin" maxlength="60" placeholder="اختياري" value="'+escapeHtml(d.lab||'')+'"></label></div>'+
+    '<label class="flab"><span class="l">المختبر</span><input id="rvLab" class="fin" dir="auto" maxlength="60" placeholder="اختياري" value="'+escapeHtml(d.lab||'')+'"></label></div>'+
     '</div></div><div class="wrap">';
   h+='<div id="rvChk">'+chkHTML()+'</div>';
   if(d.tests.length) h+='<div class="tip">'+(d.ai?'يمكنك تصحيح أي نتيجة قبل الحفظ. ':'')+'التصنيف يتغير وأنت تكتب'+(d.tests.some(t=>!LIB[t.code])?'، والسطر الأصفر يحتاج انتباهك':'')+'.</div>';
@@ -3115,7 +3166,7 @@ async function reVerify(){
   const btn=$('rvVerify'); btn.disabled=true; const t0=Date.now(); diag={}; readAbort=new AbortController();
   let ph=2; const tick=()=>{ const b=$('rvVerify'); if(b) b.textContent=(ph===3?'جارٍ البحث عن نتائج ناقصة… ':'جارٍ التحقق… ')+Math.round((Date.now()-t0)/1000)+' ث'; };
   tick(); const iv=setInterval(tick,1000);
-  let vr; try{ const parts=await labParts(d.files); const p={tests:d.tests, count:d.count}; vr=await verifyLab(p,parts,x=>{ph=x;tick();}); }catch(e){ vr={vfail:'حدث خطأ أثناء التحقق.'}; }
+  let vr; try{ const parts=await labParts(d.files); const p={tests:d.tests, count:d.count, dup:d.dup||0}; vr=await verifyLab(p,parts,x=>{ph=x;tick();}); }catch(e){ vr={vfail:'حدث خطأ أثناء التحقق.'}; }
   clearInterval(iv); readAbort=null;
   if(draft!==d) return;
   d.tests.forEach(t=>{ if(!t._k) t._k=uid(); });
@@ -3283,16 +3334,14 @@ function labReport(){
   h+=outs.length?'<div class="rows">'+outs.map(row).join('')+'</div>':'<div class="card" style="color:'+ST.ok.c+'">آخر نتيجة لكل فحص في هذه الفترة ضمن النطاق.</div>';
   const byCat={}; L.forEach(x=>{(byCat[tCat(x.t)]=byCat[tCat(x.t)]||[]).push(x);});
   LAB_CATS.forEach(([k,nm])=>{ const a=byCat[k]; if(!a) return; h+='<div class="lch"><b>'+nm+'</b><i>'+nTest(a.length)+'</i></div><div class="rows">'+a.map(row).join('')+'</div>'; });
-  h+='<div class="lch"><b>الزيارات في الفترة</b><i>'+nVisit(vs.length)+'</i></div><div class="rows">'+vs.map(x=>{const o=x.tests.filter(t=>isOut(labStatus(t))).length;
-    return '<div class="lt vc" role="button" tabindex="0" data-vid="'+escapeHtml(x.id)+'"><div class="nm"><div class="a">'+escapeHtml(dayName(x.t))+' <span class="num">'+fDate(x.t)+'</span></div>'+(x.lab?'<div class="e2"><bdi>'+escapeHtml(x.lab)+'</bdi></div>':'')+'<div class="e2">'+nTest(x.tests.length)+'</div></div>'+
-      '<div class="vv"><div class="s" style="color:'+(o?ST.hi.c:ST.ok.c)+'">'+(o?'<span class="num">'+o+'</span> خارج النطاق':'كلها ضمن النطاق')+'</div></div><svg class="i sm chev"><use href="#i-chev"/></svg></div>';}).join('')+'</div>';
+  h+='<div class="lch"><b>الزيارات في الفترة</b><i>'+nVisit(vs.length)+'</i></div><div class="rows">'+vs.map(visitRow).join('')+'</div>';
   B.innerHTML=h;
 }
 $('rBody').addEventListener('click',e=>{ if(tab!=='lab') return; const el=e.target.closest('.lt'); if(!el) return; if(el.classList.contains('vc')) openVisit(el.dataset.vid); else openTest(el.dataset.key); });
 async function labPdfFor(vs, btn){
   if(!vs.length) return alertBox('التقرير','لا توجد نتائج مختبر في الفترة المختارة.');
   const old=btn.innerHTML; btn.disabled=true; btn.textContent='جارٍ التجهيز…';
-  try{ await new Promise(r=>setTimeout(r,30)); const b=makeLabPdf(vs); await shareOrDownload(b,'تقرير-المختبر_'+(vs.length===1?isoDate(vs[0].t):fileStamp())+'.pdf'); }
+  try{ await new Promise(r=>setTimeout(r,30)); const b=makeLabPdf(vs); await shareOrDownload(b,'تقرير-المختبر_'+(vs.length===1?isoDate(vs[0].t)+'_'+nowStamp():fileStamp())+'.pdf'); }
   catch(e){ alertBox('خطأ','تعذر إنشاء ملف PDF.'); }
   finally{ btn.disabled=false; btn.innerHTML=old; }
 }
@@ -3369,7 +3418,16 @@ function makeLabPdf(vs){
       cells.push(p?(pvTxt(p.t,t)+'  ('+fDM(p.v.t)+'/'+String(new Date(p.v.t).getFullYear()).slice(2)+')'):'—');
       const last=cells.length-1;
       cells.forEach((tx,k2)=>{ const cw=cols[k2][1]*S;
-        if(k2===4){ g.fillStyle=st.c; g.beginPath(); g.arc(cx-8*S,y+rowH/2,3.5*S,0,Math.PI*2); g.fill(); const tt=cellText(tx,cw-20*S,9.5,true); g.fillStyle=st.c; g.textAlign='right'; g.fillText(tt,cx-15*S,y+rowH/2); }
+        if(k2===0){ /* الاسم العربي كاملاً أولاً، ثم الاسم الإنجليزي باتجاهه إذا بقي له مكان (حتى لا ينقلب «Neutrophils #») */
+          const ar=tName(t), en=tEn(t), maxW=cw-10*S; let z=9.5; g.font=font(z);
+          while(g.measureText(ar).width>maxW&&z>7.5){ z-=0.5; g.font=font(z); }
+          const arT=fit(ar,maxW), aw=g.measureText(arT).width;
+          g.fillStyle='#16161D'; g.textAlign='right'; g.direction='rtl'; g.fillText(arT,cx-5*S,y+rowH/2);
+          const room=maxW-aw-6*S;
+          if(en&&arT===ar){ g.font=font(Math.min(z,8.5)); const ew=g.measureText(en).width;
+            if(ew<=room){ g.fillStyle='#6B6B76'; g.direction='ltr'; g.textAlign='left'; g.fillText(en,cx-5*S-aw-6*S-ew,y+rowH/2); g.direction='rtl'; g.textAlign='right'; } }
+        }
+        else if(k2===4){ g.fillStyle=st.c; g.beginPath(); g.arc(cx-8*S,y+rowH/2,3.5*S,0,Math.PI*2); g.fill(); const tt=cellText(tx,cw-20*S,9.5,true); g.fillStyle=st.c; g.textAlign='right'; g.fillText(tt,cx-15*S,y+rowH/2); }
         else{ const b=k2===1; const tt=cellText(tx,cw-10*S,b?10:9.5,b); g.fillStyle=k2===last?'#6B6B76':b?st.c:'#16161D'; g.textAlign='right'; g.direction=k2===0?'rtl':'ltr'; g.fillText(tt,cx-5*S,y+rowH/2); g.direction='rtl'; }
         cx-=cw; });
       g.strokeStyle='#EEEEF2'; g.lineWidth=1; g.beginPath(); g.moveTo(M,y+rowH); g.lineTo(W-M,y+rowH); g.stroke(); y+=rowH;
