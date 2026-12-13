@@ -298,6 +298,26 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
 .bk{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
 .bk .i{transform:rotate(-90deg)}
 .tst{font-size:15px;font-weight:500;margin-top:4px;line-height:1.6}
+.cbar{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--navy);color:#fff;border-radius:0 0 18px 18px;padding-top:var(--sat);box-shadow:0 2px 10px rgba(10,10,30,.16);transform:translateY(-110%);visibility:hidden;transition:transform .18s var(--ease),visibility 0s linear .18s}
+.cbar.show{transform:none;visibility:visible;transition:transform .18s var(--ease)}
+.cbar .sh{padding:8px 0 10px}
+.cbar .sh h2{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal}
+.cbar .cv{flex:none;text-align:left;line-height:1.2;max-width:40%}
+.cbar .cv b{display:block;font-size:20px;font-weight:500;direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbar .cv span{font-size:12px;font-weight:500}
+/* ملخص الزيارة */
+.sumc .gh{font-size:15px;font-weight:600;margin:16px 0 4px;display:flex;align-items:center;gap:8px;color:var(--text)}
+.sumc .li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--line2);font-size:15px;line-height:1.5}
+.sumc .gh+.li{border-top:0}
+.sumc .li .v{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-size:15px;color:var(--text2);white-space:nowrap;flex:none}
+.sumc .li .v b{font-weight:600}
+.sumc .ex{padding:10px 0;border-top:1px solid var(--line2)}
+.sumc .gh+.ex{border-top:0}
+.sumc .ex .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;font-weight:600;color:var(--text)}
+.sumc .ex .t .v{flex:none;font-weight:600;white-space:nowrap}
+.sumc .ex p{margin:4px 0 0;font-size:15px;line-height:1.8}
+.sumc ol{margin:4px 0 0;padding-inline-start:22px;font-size:15px;line-height:1.8;color:var(--text2)}
+.sumc ol li{margin-bottom:4px}
 .nb{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.16);margin-top:16px}
 .nb .n{position:absolute;top:0;bottom:0;background:rgba(120,225,165,.6);border-radius:4px}
 .nb .m{position:absolute;top:-5px;width:4px;height:18px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px var(--navy)}
@@ -328,6 +348,35 @@ body.noNav nav.bar{display:none}
 .fin::placeholder{color:rgba(255,255,255,.5)}
 select.fin option{color:#16161D}
 .tip{font-size:14px;color:var(--text2);background:#FFF6E5;border-radius:12px;padding:10px 14px;margin-top:14px;line-height:1.7}
+.chk{border-radius:14px;padding:12px 14px;margin-top:14px;line-height:1.7;font-size:14px}
+.chk.bad{background:#FDECEC;color:#7F1D1D;border:1.5px solid #F3B4B4}
+.chk.good{background:#EAF6EE;color:#14532D;display:flex;gap:8px;align-items:flex-start}
+.chk .i{flex:none;margin-top:4px}
+.chk.good .i{color:#15803D}
+.chk .ct1{display:flex;gap:8px;align-items:center;font-size:16px}
+.chk .ct1 .i{color:#C81E1E;margin-top:0}
+.chk .ct1 b{font-weight:600}
+.chk p{margin:4px 0 0}
+.chk ul{margin:8px 0 0;padding-inline-start:20px}
+.chk li{margin-bottom:4px}
+.chk li[data-go]{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(127,29,29,.35);text-underline-offset:3px}
+.chk .btn{margin-top:10px;width:100%;color:#7F1D1D;border-color:#F3B4B4}
+.chk b{font-weight:600}
+.vchk{margin-top:16px}
+.vu{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(127,29,29,.15);margin-top:8px}
+.vu>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.vu .btn{width:auto;margin-top:0;min-height:44px;padding:0 14px;flex:none;font-size:15px}
+.er.uns{background:#FFF5F5;box-shadow:inset 0 0 0 2px #E5484D;border-radius:12px}
+.unsT{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:#991B1B;line-height:1.6;flex-wrap:wrap}
+.unsT>span{flex:1;min-width:160px}
+.unsT .i{color:#C81E1E;flex:none}
+.unsOk{min-height:44px;padding:0 12px;border-radius:10px;background:#fff;border:1px solid #F3B4B4;color:#7F1D1D;font-size:14px;font-weight:500}
+.unsB{font-size:11px;font-weight:600;color:#991B1B;background:#FDECEC;border-radius:6px;padding:1px 6px}
+.warnTip,.okTip{display:flex;gap:8px;align-items:flex-start}
+.warnTip{background:#FDECEC;color:#7F1D1D}
+.warnTip .i{color:#C81E1E;margin-top:4px}
+.okTip{background:#EAF6EE;color:#14532D}
+.okTip .i{color:#15803D;margin-top:4px}
 .er{padding:12px 14px;border-top:1px solid var(--line2)}
 .erows .er:first-child{border-top:0}
 .er.warn{background:#FFF9EE}
@@ -421,6 +470,7 @@ select.fin option{color:#16161D}
   <symbol id="i-heartpulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.2 12h5.3l1.5-3 2 6 1.5-3h7.3"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
   <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
@@ -594,9 +644,13 @@ select.fin option{color:#16161D}
         <p>في رسم الضغط كل عمود قراءة: أسفله الانبساطي وأعلاه الانقباضي، ولونه حسب التصنيف. وإذا زادت القراءات على 60 يصير كل عمود متوسط يوم. والنبض في رسم مستقل تحته.</p>
         <h3>المختبر</h3>
         <p>في تبويب «المختبر» اضغط زر الكاميرا وصوّر ورقة النتائج صفحة صفحة، أو اختر صورها من الألبوم، أو اختر ملف PDF، ثم اضغط «اقرأ النتائج». يقرأ التطبيق كل الفحوصات ويعرضها في صفحة «مراجعة النتائج» لتطابقها مع الورقة وتصحح أي خطأ قبل الحفظ. ولإدخالها بنفسك اضغط «إدخال يدوي» ثم «إضافة فحص».</p>
+        <p>بعد القراءة يتحقق التطبيق بنفسه: يفحص كل نتيجة، ثم يراجع الذكاء الاصطناعي القائمة مع الورقة سطراً سطراً فيصحح الأخطاء ويضيف الناقص، ثم يبحث مرة أخيرة عن أي نتيجة لم تُقرأ. إذا اكتمل كل شيء يظهر سطر أخضر في أعلى صفحة المراجعة. وإذا بقيت نتيجة لم يتأكد منها يظهر مربع أحمر يذكرها باسمها وسبب الشك، ويُحاط سطرها بإطار أحمر. صحّح القيمة أو اضغط «النتيجة صحيحة». وإذا لم تكتمل المراجعة (مثل انقطاع الإنترنت) يظهر ذلك مع زر «إعادة التحقق».</p>
+        <p>عند الحفظ مع نتائج غير مؤكدة يسألك التطبيق أولاً، وإذا حفظت تبقى عليها علامة «غير مؤكد»، ويظهر في صفحة الزيارة مربع «نتائج غير مؤكدة» فيه زر «تأكيد» لكل نتيجة. والفحص المكتوب مرتين بوحدتين (مثل السكر التراكمي) يُحفظ مرة واحدة.</p>
         <p>الصفحة الأولى للمختبر تعرض الفحوصات مجمّعة بالفئات (الدهون، والسكر، والكلى، والكبد، وغيرها)، مع آخر نتيجة وتصنيفها، والسهم يبيّن هل زادت أو نقصت عن النتيجة السابقة. وفي الأعلى مربع «خارج النطاق» للفحوصات التي تحتاج انتباهاً في آخر زيارة. وابحث عن أي فحص بالعربي أو الإنجليزي.</p>
-        <p>اضغط أي فحص لعرض رسم تطوره والنطاق الطبيعي وشرح مبسط له. ومن «الزيارات» تفتح أي زيارة، وفيها زر «ملخص الزيارة» الذي يكتب بالذكاء الاصطناعي ما تحسّن وما ساء وما تسأل عنه الطبيب، وزر «مقارنة» بين زيارتين، وزر تقرير PDF للطبيب.</p>
-        <p>التصنيف حسب النطاق المكتوب في ورقة المختبر، وإذا لم يُكتب فحسب النطاق الشائع في مكتبة التطبيق. والسكر التراكمي يُصنَّف حسب الجمعية الأمريكية للسكري ADA.</p>
+        <p>اضغط أي فحص لعرض رسم تطوره والنطاق الطبيعي وشرح مبسط له. وعند التمرير في صفحة الفحص يبقى في الأعلى شريط صغير فيه زر الرجوع واسم الفحص وآخر نتيجة وتصنيفها.</p>
+        <p>ومن «الزيارات» تفتح أي زيارة، وفيها زر «ملخص الزيارة»: فقرة قصيرة بالذكاء الاصطناعي، ثم ما تحسّن وما ساء بالرقم السابق والحالي، ثم معنى كل نتيجة خارج النطاق وأثرها إذا استمرت، ثم أسئلة محددة للطبيب. وفي الزيارة أيضاً زر «مقارنة» يختار تلقائياً الزيارة السابقة التي تشترك معها في أكثر الفحوصات، وزر تقرير PDF للطبيب.</p>
+        <p>في «التقرير» تبويب المختبر لفترة يعرض آخر نتيجة لكل فحص في الفترة مع تاريخها: «خارج النطاق» أولاً، ثم الفئات، ثم الزيارات. وتقرير PDF للفترة بنفس الطريقة، وفي جدوله عمود للتاريخ.</p>
+        <p>التصنيف حسب النطاق المكتوب في ورقة المختبر، وإذا لم يُكتب فحسب النطاق الشائع في مكتبة التطبيق. والسكر التراكمي يُصنَّف حسب الجمعية الأمريكية للسكري ADA. وفيتامين د له درجات ثابتة: أقل من 20 نانوغرام/مل نقص، ومن 20 إلى 29 غير كافٍ، ومن 30 إلى 100 كافٍ.</p>
         <h3>تنبيه</h3>
         <p>التصنيف والملخص استرشاديان ولا يغنيان عن استشارة الطبيب.</p>
       </details>
@@ -746,7 +800,7 @@ select.fin option{color:#16161D}
 
 <script>
 'use strict';
-const APP_VERSION = '6.0';
+const APP_VERSION = '6.1';
 const APP_URL = 'https://khalidmaz.github.io/daghti/';
 const LS_REC = 'daghti.records.v1';
 const LS_SUG = 'daghti.sugar.v1';
@@ -953,6 +1007,7 @@ function showView(v){
   if(v==='report') renderReport();
   if(v==='settings') renderSettings();
   window.scrollTo(0,0);
+  if(typeof updateCbar==='function') updateCbar();
 }
 document.querySelectorAll('nav.bar button[data-v]').forEach(b=>b.addEventListener('click',()=>{ navStack=[]; showView(b.dataset.v); }));
 
@@ -2122,12 +2177,12 @@ const LIB_LIST=[
  {c:'ldl',ar:'الكوليسترول الضار',en:'LDL',k:'lip',al:['ldl','ldl cholesterol','ldl-c','ldl-cholesterol','ldl cholesterol direct','low density lipoprotein','ldl (calculated)','ldl calculated'],u:'mmol/L',cv:CHOL,hi:3.4,d:'يترسب في جدران الشرايين، وارتفاعه يزيد خطر أمراض القلب. يتأثر بالأكل والحركة والوزن، والهدف المناسب لك يحدده الطبيب.'},
  {c:'hdl',ar:'الكوليسترول النافع',en:'HDL',k:'lip',al:['hdl','hdl cholesterol','hdl-c','hdl-cholesterol','high density lipoprotein'],u:'mmol/L',cv:CHOL,lo:1.0,d:'ينقل الكوليسترول الزائد من الشرايين إلى الكبد، وارتفاعه جيد. يرفعه النشاط البدني وترك التدخين.'},
  {c:'tg',ar:'الدهون الثلاثية',en:'Triglycerides',k:'lip',al:['triglycerides','triglyceride','tg','trig','trigs'],u:'mmol/L',cv:{'mmol/l':1,'mg/dl':0.01129},hi:1.7,d:'دهون مصدرها الأكل، وترتفع مع السكريات والنشويات والوزن الزائد. يُفضّل قياسها صائماً.'},
- {c:'nhdl',ar:'الكوليسترول غير النافع',en:'Non-HDL',k:'lip',al:['non-hdl','non hdl','non-hdl cholesterol','non hdl cholesterol','non-hdl-c'],u:'mmol/L',cv:CHOL,hi:4.1,d:'الكوليسترول الكلي بعد طرح النافع، ويمثل كل الأنواع التي قد تترسب في الشرايين.'},
- {c:'a1c',ar:'السكر التراكمي',en:'HbA1c',k:'sug',al:['hba1c','a1c','hb a1c','glycated hemoglobin','glycated haemoglobin','glycosylated hemoglobin','hemoglobin a1c','haemoglobin a1c','glycohemoglobin'],u:'%',cv:{'%':1,'mmol/mol':[0.09148,2.152]},lo:4,hi:5.6,sp:'a1c',d:'متوسط السكر في الدم خلال آخر ثلاثة أشهر تقريباً. من 5.7 إلى 6.4 ما قبل السكري، ومن 6.5 فأكثر في نطاق السكري.'},
+ {c:'nhdl',ar:'الكوليسترول غير النافع',en:'Non-HDL',k:'lip',al:['non-hdl','non hdl','non-hdl cholesterol','non hdl cholesterol','non-hdl-c','non-hdl cholestrol','non hdl cholestrol','non-hdl cholesterol (calculated)'],u:'mmol/L',cv:CHOL,hi:4.1,d:'الكوليسترول الكلي بعد طرح النافع، ويمثل كل الأنواع التي قد تترسب في الشرايين.'},
+ {c:'a1c',ar:'السكر التراكمي',en:'HbA1c',k:'sug',al:['hba1c','a1c','hb a1c','glycated hemoglobin','glycated haemoglobin','glycosylated hemoglobin','hemoglobin a1c','haemoglobin a1c','glycohemoglobin','hba1c (ngsp) %','hba1c (ngsp)','hba1c ngsp','hba1c %','hba1c (ifcc)','hba1c ifcc','hba1c (ifcc) mmol/mol','hemoglobin a1c (ngsp)'],u:'%',cv:{'%':1,'mmol/mol':[0.09148,2.152]},lo:4,hi:5.6,sp:'a1c',d:'متوسط السكر في الدم خلال آخر ثلاثة أشهر تقريباً. من 5.7 إلى 6.4 ما قبل السكري، ومن 6.5 فأكثر في نطاق السكري.'},
  {c:'fbg',ar:'سكر الصائم',en:'Fasting Glucose',k:'sug',al:['fasting glucose','fasting blood glucose','fasting blood sugar','fasting plasma glucose','glucose fasting','glucose (fasting)','fbs','fbg','fpg'],u:'mmol/L',cv:{'mmol/l':1,'mg/dl':1/18},lo:3.9,hi:5.5,sp:'fbg',d:'السكر بعد صيام 8 ساعات على الأقل. من 5.6 إلى 6.9 ملمول/لتر ما قبل السكري، ومن 7.0 فأكثر في نطاق السكري.'},
  {c:'glu',ar:'سكر الدم',en:'Glucose',k:'sug',al:['glucose','blood glucose','random glucose','random blood sugar','glucose random','rbs','blood sugar','plasma glucose'],u:'mmol/L',cv:{'mmol/l':1,'mg/dl':1/18},lo:3.9,hi:7.7,d:'السكر في الدم وقت أخذ العينة. يُقرأ حسب وقت آخر وجبة.'},
  {c:'ins',ar:'الإنسولين',en:'Insulin',k:'sug',al:['insulin','fasting insulin','insulin fasting'],u:'µIU/mL',cv:{'uiu/ml':1,'miu/l':1,'mu/l':1,'pmol/l':1/6},lo:2,hi:25,d:'الهرمون الذي يُدخل السكر إلى الخلايا. ارتفاعه مع سكر طبيعي قد يدل على مقاومة الإنسولين.'},
- {c:'cr',ar:'الكرياتينين',en:'Creatinine',k:'kid',al:['creatinine','creat','serum creatinine','s.creatinine','s creatinine','creatinine serum','creatinine (serum)'],u:'µmol/L',cv:{'umol/l':1,'mg/dl':88.4},lo:62,hi:106,d:'فضلة من العضلات تتخلص منها الكلى. ارتفاعه قد يدل على ضعف في تصفية الكلى، ويتأثر بكتلة العضلات وشرب الماء.'},
+ {c:'cr',ar:'الكرياتينين',en:'Creatinine',k:'kid',al:['creatinine','creat','serum creatinine','s.creatinine','s creatinine','creatinine serum','creatinine (serum)','creatinine-s','creatinine - s','s-creatinine','creatinine s'],u:'µmol/L',cv:{'umol/l':1,'mg/dl':88.4},lo:62,hi:106,d:'فضلة من العضلات تتخلص منها الكلى. ارتفاعه قد يدل على ضعف في تصفية الكلى، ويتأثر بكتلة العضلات وشرب الماء.'},
  {c:'egfr',ar:'معدل تصفية الكلى',en:'eGFR',k:'kid',al:['egfr','gfr','estimated gfr','e-gfr','egfr (ckd-epi)','ckd-epi'],u:'mL/min/1.73m²',cv:{'ml/min/1.73m2':1,'ml/min/1.73m^2':1,'ml/min':1},lo:60,d:'تقدير لقدرة الكلى على التصفية، ويُحسب من الكرياتينين والعمر. كلما كان أعلى كان أفضل، وأقل من 60 يستحق المتابعة مع الطبيب.'},
  {c:'urea',ar:'اليوريا',en:'Urea',k:'kid',al:['urea','serum urea','blood urea','urea (serum)'],u:'mmol/L',cv:{'mmol/l':1,'mg/dl':0.1665},lo:2.5,hi:7.8,d:'فضلة من تكسير البروتين تتخلص منها الكلى. ترتفع مع قلة شرب الماء أو كثرة البروتين أو ضعف الكلى.'},
  {c:'bun',ar:'نيتروجين اليوريا',en:'BUN',k:'kid',al:['bun','blood urea nitrogen','urea nitrogen'],u:'mg/dL',cv:{'mg/dl':1,'mmol/l':2.8},lo:7,hi:20,d:'مقياس آخر لليوريا في الدم، ويُقرأ مع الكرياتينين لتقييم الكلى.'},
@@ -2136,7 +2191,10 @@ const LIB_LIST=[
  {c:'k',ar:'البوتاسيوم',en:'Potassium',k:'kid',al:['potassium','k','k+','serum potassium'],u:'mmol/L',cv:{'mmol/l':1,'meq/l':1},lo:3.5,hi:5.1,d:'مهم لعمل القلب والعضلات. ارتفاعه أو انخفاضه الواضح يحتاج مراجعة الطبيب.'},
  {c:'cl',ar:'الكلورايد',en:'Chloride',k:'kid',al:['chloride','cl','cl-','serum chloride'],u:'mmol/L',cv:{'mmol/l':1,'meq/l':1},lo:98,hi:107,d:'ملح يعمل مع الصوديوم في توازن السوائل والحموضة في الجسم.'},
  {c:'ca',ar:'الكالسيوم',en:'Calcium',k:'kid',al:['calcium','ca','total calcium','serum calcium','calcium total'],u:'mmol/L',cv:{'mmol/l':1,'mg/dl':0.2495},lo:2.15,hi:2.55,d:'مهم للعظام والأعصاب والعضلات، ويتأثر بفيتامين د والغدة الجاردرقية.'},
+ {c:'cca',ar:'الكالسيوم المصحح',en:'Corrected Calcium',k:'kid',al:['corca','cor ca','corr ca','corr. ca','corrected calcium','calcium corrected','calcium (corrected)','ca corrected','corrected ca','adjusted calcium','albumin adjusted calcium','albumin corrected calcium'],u:'mmol/L',cv:{'mmol/l':1,'mg/dl':0.2495},lo:2.15,hi:2.55,d:'الكالسيوم بعد تصحيحه حسب الألبومين، لأن جزءاً من الكالسيوم يرتبط بالألبومين. يُقرأ بدل الكالسيوم الكلي إذا كان الألبومين منخفضاً أو مرتفعاً.'},
+ {c:'phos',ar:'الفوسفور',en:'Phosphorus',k:'kid',al:['phosphorus','phosphate','phos','po4','inorganic phosphorus','inorganic phosphate','serum phosphorus','serum phosphate','phosphorus inorganic'],u:'mmol/L',cv:{'mmol/l':1,'mg/dl':0.3229},lo:0.81,hi:1.45,d:'معدن يعمل مع الكالسيوم في بناء العظام. تنظّمه الكلى، فقد يرتفع مع ضعفها.'},
  {c:'acr',ar:'الألبومين في البول',en:'Urine ACR',k:'kid',al:['acr','uacr','albumin/creatinine ratio','albumin creatinine ratio','urine albumin creatinine ratio','microalbumin/creatinine ratio','urine acr'],u:'mg/mmol',cv:{'mg/mmol':1,'mg/g':0.113},hi:3,d:'يكشف تسرب البروتين في البول، وهو من أول علامات تأثر الكلى بالسكري والضغط.'},
+ {c:'malb',ar:'الألبومين الدقيق في البول',en:'Urine Microalbumin',k:'kid',al:['microalbumin','micro albumin','microalbumin - random urine','microalbumin random urine','microalbumin (random urine)','microalbumin urine','urine microalbumin','random urine microalbumin','microalbumin, urine','urine albumin'],u:'mg/L',cv:{'mg/l':1,'ug/ml':1,'mg/dl':10},hi:20,d:'كمية صغيرة من الألبومين في البول. ظهوره من أول علامات تأثر الكلى بالسكري والضغط، والنتيجة «سلبي» تعني أنه لم يظهر.'},
  {c:'alt',ar:'إنزيم الكبد ALT',en:'ALT',k:'liv',al:['alt','sgpt','alt (sgpt)','sgpt (alt)','alanine aminotransferase','alanine transaminase','gpt'],u:'U/L',cv:{'u/l':1,'iu/l':1},hi:41,d:'إنزيم داخل خلايا الكبد يرتفع في الدم عند تهيجها، مثل الكبد الدهني أو بعض الأدوية.'},
  {c:'ast',ar:'إنزيم الكبد AST',en:'AST',k:'liv',al:['ast','sgot','ast (sgot)','sgot (ast)','aspartate aminotransferase','aspartate transaminase','got'],u:'U/L',cv:{'u/l':1,'iu/l':1},hi:40,d:'إنزيم في الكبد والعضلات، ويرتفع مع تهيج الكبد أو بعد مجهود عضلي شديد.'},
  {c:'alp',ar:'الفوسفاتاز القلوي',en:'ALP',k:'liv',al:['alp','alkaline phosphatase','alk phos','alk. phosphatase'],u:'U/L',cv:{'u/l':1,'iu/l':1},lo:40,hi:129,d:'إنزيم في الكبد والقنوات الصفراوية والعظام.'},
@@ -2144,10 +2202,10 @@ const LIB_LIST=[
  {c:'tbil',ar:'البيليروبين الكلي',en:'Total Bilirubin',k:'liv',al:['total bilirubin','bilirubin total','bilirubin','t.bil','tbil','t. bilirubin','bilirubin (total)'],u:'µmol/L',cv:{'umol/l':1,'mg/dl':17.1},hi:21,d:'صبغة صفراء من تكسير كريات الدم الحمراء يتخلص منها الكبد. ارتفاعه البسيط شائع وغالباً غير مقلق.'},
  {c:'alb',ar:'الألبومين',en:'Albumin',k:'liv',al:['albumin','serum albumin','albumin (serum)'],u:'g/L',cv:{'g/l':1,'g/dl':10},lo:35,hi:52,d:'بروتين يصنعه الكبد، ويعكس التغذية ووظيفة الكبد والكلى.'},
  {c:'tp',ar:'البروتين الكلي',en:'Total Protein',k:'liv',al:['total protein','protein total','serum total protein','total proteins'],u:'g/L',cv:{'g/l':1,'g/dl':10},lo:64,hi:83,d:'مجموع البروتينات في الدم، ومنها الألبومين والأجسام المضادة.'},
- {c:'tsh',ar:'هرمون TSH',en:'TSH',k:'thy',al:['tsh','thyroid stimulating hormone','thyrotropin','tsh (3rd generation)','s.tsh'],u:'mIU/L',cv:{'miu/l':1,'uiu/ml':1,'mu/l':1,'uiu/l':0.001},lo:0.27,hi:4.2,d:'هرمون من الغدة النخامية يحفّز الغدة الدرقية. ارتفاعه يشير غالباً إلى خمول الغدة، وانخفاضه إلى نشاطها الزائد.'},
+ {c:'tsh',ar:'هرمون TSH',en:'TSH',k:'thy',al:['tsh','thyroid stimulating hormone','thyrotropin','tsh (3rd generation)','s.tsh','tsh3','tsh 3','tsh-3','tsh 3rd generation','3rd generation tsh','tsh (3rd gen)','tsh ultrasensitive','ultrasensitive tsh'],u:'mIU/L',cv:{'miu/l':1,'uiu/ml':1,'mu/l':1,'uiu/l':0.001},lo:0.27,hi:4.2,d:'هرمون من الغدة النخامية يحفّز الغدة الدرقية. ارتفاعه يشير غالباً إلى خمول الغدة، وانخفاضه إلى نشاطها الزائد.'},
  {c:'ft4',ar:'هرمون T4 الحر',en:'Free T4',k:'thy',al:['free t4','ft4','free thyroxine','t4 free','f t4','fti4'],u:'pmol/L',cv:{'pmol/l':1,'ng/dl':12.87},lo:12,hi:22,d:'هرمون الغدة الدرقية الأساسي، ويُقرأ مع TSH.'},
  {c:'ft3',ar:'هرمون T3 الحر',en:'Free T3',k:'thy',al:['free t3','ft3','free triiodothyronine','t3 free','f t3'],u:'pmol/L',cv:{'pmol/l':1,'pg/ml':1.536},lo:3.1,hi:6.8,d:'الصورة النشطة من هرمون الغدة الدرقية.'},
- {c:'vd',ar:'فيتامين د',en:'Vitamin D',k:'vit',al:['vitamin d','vit d','vitamin d total','vitamin d3','25-oh vitamin d','25(oh)d','25(oh) vitamin d','25-hydroxy vitamin d','25-hydroxyvitamin d','25 oh vit d','25-oh vit d','vitamin d (25-oh)'],u:'ng/mL',cv:{'ng/ml':1,'ug/l':1,'nmol/l':0.4006},lo:30,hi:100,d:'مهم للعظام والعضلات والمناعة. نقصه شائع في المنطقة لقلة التعرض للشمس.'},
+ {c:'vd',ar:'فيتامين د',en:'Vitamin D',k:'vit',al:['vitamin d','vit d','vitamin d total','vitamin d3','25-oh vitamin d','25(oh)d','25(oh) vitamin d','25-hydroxy vitamin d','25-hydroxyvitamin d','25 oh vit d','25-oh vit d','vitamin d (25-oh)','25 vit d total','25 vit d','25-oh vit d total','25 oh vitamin d total','vit d total','25-oh vitamin d total','vitamin d 25-oh total'],u:'ng/mL',cv:{'ng/ml':1,'ug/l':1,'nmol/l':0.4006},lo:30,hi:100,sp:'vd',d:'مهم للعظام والعضلات والمناعة. أقل من 20 نانوغرام/مل نقص، ومن 20 إلى 29 غير كافٍ، ومن 30 إلى 100 كافٍ. نقصه شائع في المنطقة لقلة التعرض للشمس.'},
  {c:'b12',ar:'فيتامين ب12',en:'Vitamin B12',k:'vit',al:['vitamin b12','vit b12','b12','cobalamin','vitamin b-12'],u:'pg/mL',cv:{'pg/ml':1,'ng/l':1,'pmol/l':1.355},lo:197,hi:771,d:'مهم للأعصاب وتكوين الدم. ينقص مع بعض أدوية السكري والمعدة ومع التقدم في العمر.'},
  {c:'fol',ar:'حمض الفوليك',en:'Folate',k:'vit',al:['folate','folic acid','serum folate','folate (serum)'],u:'ng/mL',cv:{'ng/ml':1,'ug/l':1,'nmol/l':0.4413},lo:3.9,d:'فيتامين مهم لتكوين خلايا الدم.'},
  {c:'fer',ar:'مخزون الحديد (الفيريتين)',en:'Ferritin',k:'vit',al:['ferritin','serum ferritin','ferritin (serum)'],u:'ng/mL',cv:{'ng/ml':1,'ug/l':1,'pmol/l':0.445},lo:30,hi:400,d:'يعكس مخزون الحديد في الجسم. انخفاضه أوضح علامة لنقص الحديد، ويرتفع أحياناً مع الالتهاب.'},
@@ -2159,7 +2217,22 @@ const LIB_LIST=[
  {c:'hct',ar:'الهيماتوكريت',en:'Hematocrit',k:'cbc',al:['hematocrit','haematocrit','hct','pcv','packed cell volume'],u:'%',cv:{'%':1,'l/l':100},lo:36,hi:52,d:'نسبة حجم كريات الدم الحمراء في الدم.'},
  {c:'mcv',ar:'حجم الكرية الحمراء',en:'MCV',k:'cbc',al:['mcv','mean corpuscular volume','mean cell volume'],u:'fL',cv:{'fl':1},lo:80,hi:100,d:'متوسط حجم كرية الدم الحمراء. صغرها يرتبط غالباً بنقص الحديد، وكبرها بنقص ب12 أو الفوليك.'},
  {c:'mch',ar:'هيموجلوبين الكرية',en:'MCH',k:'cbc',al:['mch','mean corpuscular hemoglobin','mean cell hemoglobin'],u:'pg',cv:{'pg':1},lo:27,hi:33,d:'متوسط الهيموجلوبين في كل كرية حمراء.'},
+ {c:'mchc',ar:'تركيز هيموجلوبين الكرية',en:'MCHC',k:'cbc',al:['mchc','mean corpuscular hemoglobin concentration','mean cell hemoglobin concentration'],u:'g/dL',cv:{'g/dl':1,'g/l':0.1},lo:32,hi:36,d:'متوسط تركيز الهيموجلوبين داخل كريات الدم الحمراء، ويُقرأ مع MCV وMCH.'},
+ {c:'rdwcv',ar:'تفاوت حجم الكريات RDW-CV',en:'RDW-CV',k:'cbc',al:['rdw-cv','rdw cv','rdw','rdw (cv)','red cell distribution width','red cell distribution width cv'],u:'%',cv:{'%':1},lo:11.5,hi:14.5,d:'يقيس اختلاف أحجام كريات الدم الحمراء عن بعضها. ارتفاعه قد يظهر مع نقص الحديد أو ب12.'},
+ {c:'rdwsd',ar:'تفاوت حجم الكريات RDW-SD',en:'RDW-SD',k:'cbc',al:['rdw-sd','rdw sd','rdw (sd)','red cell distribution width sd'],u:'fL',cv:{'fl':1},lo:39,hi:46,d:'مقياس آخر لاختلاف أحجام كريات الدم الحمراء، بوحدة الحجم.'},
  {c:'plt',ar:'الصفائح الدموية',en:'Platelets',k:'cbc',al:['platelets','platelet count','plt','platelet','thrombocytes'],u:'10^9/L',cv:CNT9,lo:150,hi:400,d:'خلايا تساعد على تجلط الدم ووقف النزيف.'},
+ {c:'mpv',ar:'متوسط حجم الصفيحة',en:'MPV',k:'cbc',al:['mpv','mean platelet volume'],u:'fL',cv:{'fl':1},lo:7.5,hi:12.5,d:'متوسط حجم الصفائح الدموية. يُقرأ مع عدد الصفائح، والصفائح الجديدة أكبر حجماً.'},
+ {c:'pdw',ar:'تفاوت حجم الصفائح',en:'PDW',k:'cbc',al:['pdw','platelet distribution width'],u:'fL',cv:{'fl':1},lo:9,hi:17,d:'يقيس اختلاف أحجام الصفائح الدموية عن بعضها.'},
+ {c:'neuA',ar:'العدلات (عدد)',en:'Neutrophils #',k:'cbc',pr:'neu',al:['neutrophils #','neutrophil #','neut #','neut#','neutrophils abs','neutrophils absolute','neutrophils (absolute)','absolute neutrophil count','absolute neutrophils','anc','neutrophil count'],u:'10^9/L',cv:CNT9,lo:2,hi:7,d:'أكثر خلايا الدم البيضاء، وتحارب البكتيريا. ترتفع غالباً مع الالتهابات البكتيرية.'},
+ {c:'neuP',ar:'العدلات (نسبة)',en:'Neutrophils %',k:'cbc',pr:'neu',al:['neutrophils %','neutrophil %','neut %','neut%','neutrophils','neutrophil','neutrophils (%)','polymorphs','segmented neutrophils'],u:'%',cv:{'%':1},lo:40,hi:75,d:'نسبة العدلات من مجموع خلايا الدم البيضاء.'},
+ {c:'lymA',ar:'الخلايا اللمفاوية (عدد)',en:'Lymphocytes #',k:'cbc',pr:'lym',al:['lymphocytes #','lymphocyte #','lymph #','lym #','lymph#','lymphocytes abs','lymphocytes absolute','lymphocytes (absolute)','absolute lymphocyte count','absolute lymphocytes','lymphocyte count'],u:'10^9/L',cv:CNT9,lo:1,hi:4.8,d:'خلايا مناعة تحارب الفيروسات وتصنع الأجسام المضادة.'},
+ {c:'lymP',ar:'الخلايا اللمفاوية (نسبة)',en:'Lymphocytes %',k:'cbc',pr:'lym',al:['lymphocytes %','lymphocyte %','lymph %','lym %','lymph%','lymphocytes','lymphocyte','lymphocytes (%)'],u:'%',cv:{'%':1},lo:20,hi:45,d:'نسبة الخلايا اللمفاوية من مجموع خلايا الدم البيضاء.'},
+ {c:'monA',ar:'الخلايا الوحيدة (عدد)',en:'Monocytes #',k:'cbc',pr:'mon',al:['monocytes #','monocyte #','mono #','mon #','mono#','monocytes abs','monocytes absolute','monocytes (absolute)','absolute monocyte count','absolute monocytes','monocyte count'],u:'10^9/L',cv:CNT9,lo:0.2,hi:1,d:'خلايا مناعة تبتلع الجراثيم والخلايا التالفة.'},
+ {c:'monP',ar:'الخلايا الوحيدة (نسبة)',en:'Monocytes %',k:'cbc',pr:'mon',al:['monocytes %','monocyte %','mono %','mon %','mono%','monocytes','monocyte','monocytes (%)'],u:'%',cv:{'%':1},lo:2,hi:10,d:'نسبة الخلايا الوحيدة من مجموع خلايا الدم البيضاء.'},
+ {c:'eosA',ar:'الخلايا الحمضية (عدد)',en:'Eosinophils #',k:'cbc',pr:'eos',al:['eosinophils #','eosinophil #','eos #','eos#','eosinophils abs','eosinophils absolute','eosinophils (absolute)','absolute eosinophil count','absolute eosinophils','eosinophil count','aec'],u:'10^9/L',cv:CNT9,lo:0.02,hi:0.5,d:'خلايا مناعة ترتفع مع الحساسية والطفيليات.'},
+ {c:'eosP',ar:'الخلايا الحمضية (نسبة)',en:'Eosinophils %',k:'cbc',pr:'eos',al:['eosinophils %','eosinophil %','eos %','eos%','eosinophils','eosinophil','eosinophils (%)'],u:'%',cv:{'%':1},lo:1,hi:6,d:'نسبة الخلايا الحمضية من مجموع خلايا الدم البيضاء.'},
+ {c:'basA',ar:'الخلايا القاعدية (عدد)',en:'Basophils #',k:'cbc',pr:'bas',al:['basophils #','basophil #','baso #','bas #','baso#','basophils abs','basophils absolute','basophils (absolute)','absolute basophil count','absolute basophils','basophil count'],u:'10^9/L',cv:CNT9,hi:0.1,d:'أقل خلايا الدم البيضاء عدداً، ولها دور في الحساسية.'},
+ {c:'basP',ar:'الخلايا القاعدية (نسبة)',en:'Basophils %',k:'cbc',pr:'bas',al:['basophils %','basophil %','baso %','bas %','baso%','basophils','basophil','basophils (%)'],u:'%',cv:{'%':1},hi:1,d:'نسبة الخلايا القاعدية من مجموع خلايا الدم البيضاء.'},
  {c:'crp',ar:'بروتين الالتهاب CRP',en:'CRP',k:'oth',al:['crp','c-reactive protein','c reactive protein','hs-crp','hscrp','hs crp','high sensitivity crp'],u:'mg/L',cv:{'mg/l':1,'mg/dl':10},hi:5,d:'يرتفع مع الالتهابات والعدوى. النوع عالي الحساسية يُستخدم أيضاً لتقدير خطر القلب.'},
  {c:'esr',ar:'سرعة الترسيب',en:'ESR',k:'oth',al:['esr','erythrocyte sedimentation rate','sed rate','sedimentation rate'],u:'mm/hr',cv:{'mm/hr':1,'mm/h':1,'mm/1sthr':1},hi:20,d:'علامة عامة للالتهاب، وتزيد قليلاً مع العمر.'},
  {c:'psa',ar:'مستضد البروستاتا PSA',en:'PSA',k:'oth',al:['psa','total psa','psa total','prostate specific antigen','tpsa'],u:'ng/mL',cv:{'ng/ml':1,'ug/l':1},hi:4,d:'بروتين تفرزه البروستاتا. يرتفع مع تضخمها أو التهابها، ويقرّر الطبيب معناه حسب العمر.'}
@@ -2168,12 +2241,33 @@ const LIB=Object.fromEntries(LIB_LIST.map((x,i)=>[x.c,Object.assign(x,{i})]));
 const normAr=s=>String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ً-ْـ]/g,'').replace(/\s+/g,' ').trim();
 const normName=s=>String(s||'').toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^a-z0-9؀-ۿ%()+./\- ]/g,' ').replace(/\s+/g,' ').trim();
 const ALIAS=(()=>{const m={}; LIB_LIST.forEach(x=>{[x.en,...x.al].forEach(a=>{m[normName(a)]=x.c;});}); return m;})();
+/* مطابقة أوسع: بدون الأقواس والشرطات والرموز وكلمات مثل serum وtotal */
+const loose=s=>normName(s).replace(/\([^)]*\)/g,' ').replace(/[%#]/g,' ').replace(/[-_/.,:]+/g,' ').replace(/\b(serum|plasma|blood|level|s|total|random|calculated|direct)\b/g,' ').replace(/\s+/g,' ').trim();
+const LOOSE=(()=>{const m={}; LIB_LIST.forEach(x=>{[x.en,...x.al].forEach(a=>{const k=loose(a); if(k&&!(k in m)) m[k]=x.c;});}); return m;})();
+/* أحرف مركبة من ملفات PDF (مثل Ɵ بدل ti) */
+const fixLig=s=>String(s||'').replace(/Ɵ/g,'ti').replace(/ﬁ/g,'fi').replace(/ﬂ/g,'fl').replace(/ﬀ/g,'ff').replace(/ﬃ/g,'ffi').replace(/ﬄ/g,'ffl').replace(/[\u200b\u00ad]/g,'');
 function matchLib(name){
-  const n=normName(name); if(!n) return null;
+  name=fixLig(name); const n=normName(name); if(!n) return null;
   if(ALIAS[n]) return ALIAS[n];
   const n2=n.replace(/\([^)]*\)/g,' ').replace(/\b(serum|plasma|blood|level|s\.)\b/g,' ').replace(/[\s\-.]+$/,'').replace(/\s+/g,' ').trim();
   if(ALIAS[n2]) return ALIAS[n2];
+  const n3=loose(name); if(n3&&LOOSE[n3]) return LOOSE[n3];
   const a=normAr(name); const ar=LIB_LIST.find(x=>normAr(x.ar)===a); return ar?ar.c:null;
+}
+/* خلايا الدم البيضاء: العدد أو النسبة حسب الاسم ثم الوحدة */
+function pairFix(code, name, unit){
+  const lib=LIB[code]; if(!lib||!lib.pr) return code;
+  const n=String(name||''); let pct=null;
+  if(/%/.test(n)) pct=true;
+  else if(/#|\babs|absolute|count\b/i.test(n)) pct=false;
+  else if(nu(unit)==='%') pct=true;
+  else if(unit&&String(unit).trim()) pct=false;
+  if(pct==null) return code;
+  const sib=LIB_LIST.find(x=>x.pr===lib.pr&&(x.u==='%')===pct); return sib?sib.c:code;
+}
+function resolveCode(name, unit, code){
+  let c=matchLib(name)||(code&&LIB[code]?code:null);
+  return c?pairFix(c,name,unit):null;
 }
 function nu(u){
   let s=String(u||'').toLowerCase().replace(/\s+/g,'').replace(/[µμ]/g,'u').replace(/[×]/g,'').replace(/\*/g,'^').replace(/²/g,'2').replace(/litre|liter/g,'l');
@@ -2203,8 +2297,11 @@ const valTxt=t=>t.text||(Number.isFinite(t.val)?String(t.val):'—');
 function fmtRange(lo,hi){ if(lo!=null&&hi!=null) return lo+' – '+hi; if(hi!=null) return '< '+hi; if(lo!=null) return '> '+lo; return ''; }
 function parseRange(s){
   s=String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/,(?=\d{1,3}\b)/g,'.');
+  s=s.replace(/\/?\s*1\.73\s*m\s*\^?2|\/?\s*1\.73\s*m²/gi,' ').replace(/x?\s*10\s*[\^*]\s*\d+/gi,' ');
   const nums=(s.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
   if(!nums.length) return {lo:null,hi:null};
+  /* نطاق بعدة درجات (نقص، غير كافٍ، كافٍ...) لا يُستخرج منه حد واحد */
+  if(nums.length>2 || /defici|insuffic|suffic|optimal|toxic|diabet|desirable|borderline|نقص|كاف/i.test(s)) return {lo:null,hi:null};
   if(/[<≤]|up\s*to|less|below|أقل|حتى/i.test(s)) return {lo:null,hi:nums[nums.length-1]};
   if(/[>≥]|more|above|greater|أكثر|أعلى/i.test(s)) return {lo:nums[0],hi:null};
   if(nums.length>=2) return {lo:Math.min(nums[0],nums[1]),hi:Math.max(nums[0],nums[1])};
@@ -2221,6 +2318,7 @@ const ST={
 };
 const stx=(base,l)=>Object.assign({},ST[base],{l});
 function special(sp,v){
+  if(sp==='vd') return v<20?stx('lo','نقص'):v<30?stx('bd','غير كافٍ'):v<=100?stx('ok','كافٍ'):ST.hi;
   const dm=dmMode();
   if(sp==='a1c'){
     if(dm) return v<7?stx('ok','ضمن الهدف'):stx('hi','أعلى من الهدف');
@@ -2234,7 +2332,9 @@ function special(sp,v){
   return null;
 }
 function labStatus(t){
-  if(!Number.isFinite(t.val)){ if(t.flag==='H') return ST.hi; if(t.flag==='L') return ST.lo; return ST.na; }
+  if(!Number.isFinite(t.val)){ if(t.flag==='H') return ST.hi; if(t.flag==='L') return ST.lo;
+    if(/^\s*(neg(ative)?|nil|not detected|absent|سلبي)\b/i.test(t.text||'')) return stx('ok','سلبي');
+    return ST.na; }
   const lib=LIB[t.code];
   if(lib&&lib.sp){ const v=canonVal(t); if(v!=null){ const r=special(lib.sp,v); if(r) return r; } }
   if(t.lo==null&&t.hi==null){ if(t.flag==='H') return ST.hi; if(t.flag==='L') return ST.lo; return ST.na; }
@@ -2270,23 +2370,35 @@ function cleanTest(x){
   if(!x||typeof x!=='object') return null;
   const s=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
   const f=v=>{const n=typeof v==='number'?v:parseFloat(v); return Number.isFinite(n)?n:null;};
-  const code=typeof x.code==='string'&&LIB[x.code]?x.code:null;
-  const t={name:s(x.name,80), ar:s(x.ar,60), code, val:f(x.val), text:s(x.text,40), unit:s(x.unit,24), lo:f(x.lo), hi:f(x.hi), flag:x.flag==='H'||x.flag==='L'?x.flag:null, rtxt:s(x.rtxt,40)};
+  let code=typeof x.code==='string'&&LIB[x.code]?x.code:null;
+  const t={name:fixLig(s(x.name,80)), ar:s(x.ar,60), code, val:f(x.val), text:s(x.text,40), unit:s(x.unit,24), lo:f(x.lo), hi:f(x.hi), flag:x.flag==='H'||x.flag==='L'?x.flag:null, rtxt:s(x.rtxt,40)};
+  if(s(x.uns,120)) t.uns=s(x.uns,120);
   if(!t.name&&!t.ar&&!code) return null;
   if(t.val==null&&!t.text) return null;
+  /* ربط فحص محفوظ سابقاً بالمكتبة إذا أصبح موجوداً فيها */
+  if(!code&&t.name){ const c=resolveCode(t.name,t.unit,null); if(c){ t.code=c; if(t.lo==null&&t.hi==null){ const r=libRange(c,t.unit||LIB[c].u); t.lo=r.lo; t.hi=r.hi; } if(!t.unit) t.unit=LIB[c].u; } }
+  if(t.code&&LIB[t.code].u==='%'&&LIB[t.code].pr&&/%/.test(t.name)&&nu(t.unit)!=='%') t.unit='%';
   return t;
 }
 function cleanVisit(v){
   const s=(x,n)=>typeof x==='string'?x.trim().slice(0,n):'';
-  const sum=v.sum&&typeof v.sum==='object'&&typeof v.sum.text==='string'?{text:v.sum.text.slice(0,1500),ask:s(v.sum.ask,600),t:Number.isFinite(v.sum.t)?v.sum.t:0,prov:s(v.sum.prov,20)}:null;
+  let sum=null;
+  if(v.sum&&typeof v.sum==='object'&&typeof v.sum.text==='string'){
+    sum={text:v.sum.text.slice(0,1500),ask:s(v.sum.ask,600),t:Number.isFinite(v.sum.t)?v.sum.t:0,prov:s(v.sum.prov,20)};
+    if(Array.isArray(v.sum.qs)) sum.qs=v.sum.qs.filter(q=>typeof q==='string'&&q.trim()).slice(0,8).map(q=>q.trim().slice(0,300));
+    if(Array.isArray(v.sum.out)) sum.out=v.sum.out.filter(o=>o&&typeof o.k==='string').slice(0,60).map(o=>({k:o.k.slice(0,90),m:s(o.m,400),e:s(o.e,400)}));
+  }
   const files=Array.isArray(v.files)?v.files.filter(f=>f&&(f.k==='img'||f.k==='pdf')&&Number.isFinite(f.n)).slice(0,20).map(f=>({k:f.k,n:f.n})):[];
-  return {id:v.id, t:v.t, lab:s(v.lab,60), tests:v.tests.map(cleanTest).filter(Boolean), sum, files, created:Number.isFinite(v.created)?v.created:v.t, updated:Number.isFinite(v.updated)?v.updated:v.t, ai:!!v.ai};
+  const warn=Array.isArray(v.warn)?v.warn.filter(x=>typeof x==='string'&&x.trim()).slice(0,12).map(x=>x.trim().slice(0,200)):[];
+  return {id:v.id, t:v.t, lab:s(v.lab,60), tests:v.tests.map(cleanTest).filter(Boolean), warn, sum, files, created:Number.isFinite(v.created)?v.created:v.t, updated:Number.isFinite(v.updated)?v.updated:v.t, ai:!!v.ai};
 }
 let labs=loadJSON(LS_LAB,[]);
 if(!Array.isArray(labs)) labs=[];
+const labsRaw=JSON.stringify(labs);
 labs=labs.filter(v=>v&&typeof v==='object'&&typeof v.id==='string'&&Number.isFinite(v.t)&&Array.isArray(v.tests)).map(cleanVisit);
 function saveLabs(){ labs.sort((a,b)=>b.t-a.t); return saveJSON(LS_LAB, labs); }
 labs.sort((a,b)=>b.t-a.t);
+try{ if(labs.length&&JSON.stringify(labs)!==labsRaw) saveLabs(); }catch(e){}
 const fileKey=(vid,n)=>'lab:'+vid+':'+n;
 
 const tName=t=>LIB[t.code]?LIB[t.code].ar:(t.ar||t.name);
@@ -2311,12 +2423,21 @@ function prevOf(v,t){
   labs.forEach(o=>{ if(o.t<v.t||(o.t===v.t&&o.id<v.id)){ const x=o.tests.find(y=>tKey(y)===k); if(x&&(!best||o.t>best.v.t)) best={v:o,t:x}; } });
   return best;
 }
+/* القيمة السابقة كما كُتبت في الورقة إذا كانت بنفس الوحدة، وإلا محوّلة لوحدة النتيجة الحالية */
+function pvTxt(pt,t){
+  if(!Number.isFinite(pt.val)) return valTxt(pt);
+  if(nu(pt.unit)===nu(t.unit)) return valTxt(pt);
+  const x=inUnit(pt,t); return x==null?valTxt(pt):String(+x.toPrecision(3));
+}
+const decOf=s=>{ const m=/\d+(?:\.(\d+))?/.exec(String(s||'')); return m&&m[1]?m[1].length:0; };
+/* الفرق بدقة الأرقام المكتوبة (0.439 و0.44 يعطي 0.001 لا 0) */
+function diffTxt(d,a,b){ const k=Math.min(4,Math.max(decOf(a),decOf(b))); const r=+Math.abs(d).toFixed(k); return String(r===0?+Math.abs(d).toPrecision(2):r); }
 function arrowHTML(t,p,col){
   if(!p) return '';
   const pv=inUnit(p.t,t); if(pv==null||!Number.isFinite(t.val)) return '';
   const d=t.val-pv, rel=Math.abs(d)/Math.max(Math.abs(pv),1e-9);
   const ic=rel<0.01?'':(d>0?I('aup','xs'):I('adn','xs'));
-  return '<span class="pv">'+ic+'<span class="num">'+fmtN(pv)+'</span></span>';
+  return '<span class="pv">'+ic+'<span class="num">'+escapeHtml(pvTxt(p.t,t))+'</span></span>';
 }
 function sparkSVG(hist,col){
   const ref=hist[hist.length-1].t; const vs=hist.slice(-4).map(h=>inUnit(h.t,ref)).filter(v=>v!=null);
@@ -2329,10 +2450,10 @@ function testRow(t, prev, opts){
   opts=opts||{};
   const st=labStatus(t), en=tEn(t);
   return '<div class="lt" role="button" tabindex="0" data-key="'+escapeHtml(opts.key||tKey(t))+'"'+(opts.vid?' data-vid="'+escapeHtml(opts.vid)+'"':'')+'>'+
-    '<div class="nm"><div class="a">'+escapeHtml(tName(t))+'</div>'+(en?'<div class="e" dir="ltr">'+escapeHtml(en)+'</div>':'')+'</div>'+
+    '<div class="nm"><div class="a">'+escapeHtml(tName(t))+'</div>'+(opts.date?'<div class="e2">'+escapeHtml(dayName(opts.date))+' <span class="num">'+fDate(opts.date)+'</span></div>':(en?'<div class="e" dir="ltr">'+escapeHtml(en)+'</div>':''))+'</div>'+
     (opts.spark||'')+
     '<div class="vv"><div class="lv"><bdi class="num">'+escapeHtml(valTxt(t))+'</bdi>'+(t.unit?'<small dir="ltr">'+escapeHtml(t.unit)+'</small>':'')+'</div>'+
-    '<div class="s" style="color:'+st.c+'">'+escapeHtml(st.l)+(opts.noPrev?'':arrowHTML(t,prev,st.c))+'</div></div>'+
+    '<div class="s" style="color:'+st.c+'">'+(t.uns?'<span class="unsB">غير مؤكد</span>':'')+escapeHtml(st.l)+(opts.noPrev?'':arrowHTML(t,prev,st.c))+'</div></div>'+
     (opts.noChev?'':'<svg class="i sm chev"><use href="#i-chev"/></svg>')+'</div>';
 }
 
@@ -2375,7 +2496,7 @@ function labList(){
     if(labs.length>=2 && !q) h+='<button class="btn light" id="labCmpBtn" style="width:100%;margin-top:12px">'+I('cmp')+'مقارنة زيارتين</button>';
     h+=vs.length?'<div class="rows" style="margin-top:12px">'+vs.map(v=>{const o=v.tests.filter(t=>isOut(labStatus(t))).length;
       return '<div class="lt vc" role="button" tabindex="0" data-vid="'+escapeHtml(v.id)+'"><div class="nm"><div class="a">'+escapeHtml(dayName(v.t))+' <span class="num">'+fDate(v.t)+'</span></div>'+
-        '<div class="e2">'+(v.lab?escapeHtml(v.lab)+' · ':'')+nTest(v.tests.length)+'</div></div>'+
+        ''+(v.lab?'<div class="e2"><bdi>'+escapeHtml(v.lab)+'</bdi></div>':'')+'<div class="e2">'+nTest(v.tests.length)+'</div></div>'+
         '<div class="vv"><div class="s" style="color:'+(o?ST.hi.c:ST.ok.c)+'">'+(o?'<span class="num">'+o+'</span> خارج النطاق':'كلها ضمن النطاق')+'</div></div><svg class="i sm chev"><use href="#i-chev"/></svg></div>';}).join('')+'</div>'
       :'<div class="card empty">لا توجد نتائج مطابقة.</div>';
     L.innerHTML=h;
@@ -2440,17 +2561,18 @@ function rangeBar(t){
 }
 function renderTest(){
   const g=labIndex().get(curTestKey); const P=$('v-lab-test');
-  if(!g){ P.innerHTML=subHead('الفحص','')+'<div class="wrap"><div class="card empty">لم يعد هذا الفحص موجوداً.</div></div>'; return; }
+  if(!g){ setCbar('الفحص'); P.innerHTML=subHead('الفحص','')+'<div class="wrap"><div class="card empty">لم يعد هذا الفحص موجوداً.</div></div>'; return; }
   const t=g.last.t, st=labStatus(t), lib=LIB[t.code];
-  const rs=rangeSentence(t);
+  const rs=rangeSentence(t), stc=topCol(st);
+  setCbar(g.name,'<div class="cv"><b class="num">'+escapeHtml(valTxt(t))+'</b><span style="color:'+stc+'">'+escapeHtml(st.l)+'</span></div>');
   let h='<div class="top"><div class="wrap">'+subBar(g.name, g.en)+
-    '<div class="meta" style="margin-top:12px">آخر نتيجة · <span class="num">'+fDate(g.last.v.t)+'</span>'+(g.last.v.lab?' · '+escapeHtml(g.last.v.lab):'')+'</div>'+
-    '<div class="big"><span class="num">'+escapeHtml(valTxt(t))+'</span>'+(t.unit?'<small dir="ltr">'+escapeHtml(t.unit)+'</small>':'')+'</div>'+
-    '<div class="tst" style="color:'+(st.k==='ok'?'#8FE3B5':st.k==='na'?'rgba(255,255,255,.75)':st.k==='bd'?'#F5D37A':'#FFA3A3')+'">'+escapeHtml(st.l)+(rs?'، '+escapeHtml(rs):'')+'</div>'+
+    '<div class="meta" style="margin-top:12px">آخر نتيجة · '+escapeHtml(dayName(g.last.v.t))+' <span class="num">'+fDate(g.last.v.t)+'</span>'+(g.last.v.lab?' · <bdi>'+escapeHtml(g.last.v.lab)+'</bdi>':'')+'</div>'+
+    '<div class="big" data-cbt><span class="num">'+escapeHtml(valTxt(t))+'</span>'+(t.unit?'<small dir="ltr">'+escapeHtml(t.unit)+'</small>':'')+'</div>'+
+    '<div class="tst" style="color:'+stc+'">'+escapeHtml(st.l)+(rs?'، '+escapeHtml(rs):'')+'</div>'+
     rangeBar(t)+'</div></div><div class="wrap">';
-  if(g.hist.length>=2) h+='<div class="card"><h2>التطور<span class="lg">'+(g.hist.length>8?'آخر 8 نتائج':g.hist.length===2?'نتيجتان':g.hist.length+' نتائج')+'</span></h2><canvas class="chart" id="ltChart" style="height:190px"></canvas><div class="cnote">المنطقة الخضراء: النطاق الطبيعي حسب آخر نتيجة، ولون النقطة حسب التصنيف.</div></div>';
+  if(g.hist.length>=2) h+='<div class="card"><h2>التطور<span class="lg">'+(g.hist.length>8?'آخر 8 نتائج':g.hist.length===2?'نتيجتان':g.hist.length+' نتائج')+'</span></h2><canvas class="chart" id="ltChart" style="height:220px"></canvas><div class="cnote">المنطقة الخضراء: النطاق الطبيعي حسب آخر نتيجة، ولون النقطة حسب التصنيف.</div></div>';
   h+='<div class="card"><h2>النتائج</h2>'+g.hist.slice().reverse().map(x=>{const s2=labStatus(x.t);
-    return '<div class="kv hr" role="button" tabindex="0" data-vid="'+escapeHtml(x.v.id)+'"><span class="num">'+fDate(x.v.t)+'</span><b><bdi class="num">'+escapeHtml(valTxt(x.t))+'</bdi><small dir="ltr">'+escapeHtml(x.t.unit||'')+'</small><small style="color:'+s2.c+';font-weight:500">'+escapeHtml(s2.l)+'</small></b></div>';}).join('')+'</div>';
+    return '<div class="kv hr" role="button" tabindex="0" data-vid="'+escapeHtml(x.v.id)+'"><span>'+escapeHtml(dayName(x.v.t))+' <span class="num">'+fDate(x.v.t)+'</span></span><b><bdi class="num">'+escapeHtml(valTxt(x.t))+'</bdi><small dir="ltr">'+escapeHtml(x.t.unit||'')+'</small><small style="color:'+s2.c+';font-weight:500">'+escapeHtml(s2.l)+'</small></b></div>';}).join('')+'</div>';
   h+='<div class="card"><h2>ما هذا الفحص؟</h2><p class="ptxt" style="margin:0;font-size:15px;color:var(--text2)">'+escapeHtml(lib?lib.d:'لا يوجد شرح لهذا الفحص في التطبيق. اسأل الطبيب عن معناه.')+'</p>'+
     (t.name&&lib&&normName(t.name)!==normName(lib.en)?'<p class="ptxt" style="margin:8px 0 0">الاسم في الورقة: <span dir="ltr">'+escapeHtml(t.name)+'</span></p>':'')+'</div>';
   h+='<p class="note">التصنيف حسب النطاق المكتوب في ورقة المختبر، أو حسب النطاق الشائع إذا لم يُكتب. استرشادي ولا يغني عن الطبيب.</p></div>';
@@ -2462,23 +2584,34 @@ function paintLab(id,g){
   const w=cv.clientWidth||600, hh=cv.clientHeight||190; cv.width=w*dpr; cv.height=hh*dpr;
   const ctx=cv.getContext('2d'); ctx.scale(dpr,dpr); drawLabChart(ctx,0,0,w,hh,g,12);
 }
+/* أرقام محور مقربة: 150، 350، 550 */
+function niceTicks(lo,hi){
+  const raw=(hi-lo)/2||Math.abs(hi)||1, p=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/p;
+  const step=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;
+  const a=Math.floor(lo/step+1e-9)*step, b=Math.ceil(hi/step-1e-9)*step; const out=[];
+  for(let v=a; v<=b+step*1e-6 && out.length<8; v+=step) out.push(+v.toPrecision(12));
+  if(out.length<2) out.push(+(a+step).toPrecision(12));
+  return out;
+}
+const tickTxt=v=>String(+v.toPrecision(6));
 /* رسم تطور فحص: نقطة لكل نتيجة (بالترتيب)، والنطاق الطبيعي مظلل */
 function drawLabChart(ctx,x,y,w,h,g,F,title){
   const ff='px '+getComputedStyle(document.body).fontFamily;
   const ref=g.last.t; const pts=g.hist.slice(-8).map(x2=>({t:x2.v.t, v:inUnit(x2.t,ref), s:labStatus(x2.t)})).filter(p=>p.v!=null);
   ctx.save(); ctx.fillStyle='#fff'; ctx.fillRect(x,y,w,h);
   if(!pts.length){ ctx.restore(); return; }
-  const padL=F*3.2, padR=F*1.4, padT=F*(title?2:0.9), padB=F*2.1;
+  const padL=F*3.2, padR=F*1.4, padT=F*(title?2:0.9), padB=F*3.4;
   const px=x+padL, py=y+padT, pw=w-padL-padR, ph=h-padT-padB;
   const vals=pts.map(p=>p.v).concat([ref.lo,ref.hi].filter(v=>v!=null));
   let lo=Math.min(...vals), hi=Math.max(...vals); const sp=(hi-lo)||Math.abs(hi)||1; lo-=sp*0.25; hi+=sp*0.25; if(Math.min(...vals)>=0) lo=Math.max(0,lo);
+  const tk=niceTicks(lo,hi); lo=tk[0]; hi=tk[tk.length-1];
   const Y=v=>py+ph-(v-lo)/(hi-lo)*ph, n=pts.length, ins=Math.min(pw*0.06,F*1.5);
   const X=i=>n===1?px+pw/2:px+ins+i/(n-1)*(pw-2*ins);
   const b1=ref.lo!=null?Math.max(lo,ref.lo):lo, b2=ref.hi!=null?Math.min(hi,ref.hi):hi;
   if((ref.lo!=null||ref.hi!=null)&&b2>b1){ ctx.fillStyle='rgba(21,128,61,.09)'; ctx.fillRect(px,Y(b2),pw,Y(b1)-Y(b2)); }
   ctx.font=(F*0.92)+ff; ctx.textBaseline='middle'; ctx.textAlign='right'; ctx.direction='ltr';
-  const ticks=[lo,(lo+hi)/2,hi]; ctx.strokeStyle='#EEEEF2'; ctx.lineWidth=1; ctx.fillStyle='#8A8A94';
-  ticks.forEach(v=>{ ctx.beginPath(); ctx.moveTo(px,Y(v)); ctx.lineTo(px+pw,Y(v)); ctx.stroke(); ctx.fillText(fmtN(v),px-F*0.4,Y(v)); });
+  ctx.strokeStyle='#EEEEF2'; ctx.lineWidth=1; ctx.fillStyle='#8A8A94';
+  tk.forEach(v=>{ ctx.beginPath(); ctx.moveTo(px,Y(v)); ctx.lineTo(px+pw,Y(v)); ctx.stroke(); ctx.fillText(tickTxt(v),px-F*0.4,Y(v)); });
   ctx.setLineDash([F*0.4,F*0.35]); ctx.strokeStyle='rgba(21,128,61,.6)';
   [ref.lo,ref.hi].forEach(v=>{ if(v!=null&&v>lo&&v<hi){ ctx.beginPath(); ctx.moveTo(px,Y(v)); ctx.lineTo(px+pw,Y(v)); ctx.stroke(); } });
   ctx.setLineDash([]);
@@ -2486,13 +2619,32 @@ function drawLabChart(ctx,x,y,w,h,g,F,title){
   ctx.beginPath(); pts.forEach((p,i)=>{ i?ctx.lineTo(X(i),Y(p.v)):ctx.moveTo(X(i),Y(p.v)); }); ctx.stroke();
   pts.forEach((p,i)=>{ ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(X(i),Y(p.v),F*0.42,0,Math.PI*2); ctx.fill(); ctx.strokeStyle=p.s.k==='na'?'#8E8BB8':p.s.c; ctx.lineWidth=Math.max(1.6,F/6); ctx.stroke(); });
   ctx.fillStyle='#8A8A94'; ctx.textBaseline='top'; ctx.font=(F*0.85)+ff;
-  const lab=t=>{const d=new Date(t); return pad(d.getMonth()+1)+'/'+d.getFullYear();};
-  if(n===1){ ctx.textAlign='center'; ctx.fillText(lab(pts[0].t),px+pw/2,py+ph+F*0.5); }
-  else { ctx.textAlign='left'; ctx.fillText(lab(pts[0].t),Math.max(x+2,X(0)-F*1.6),py+ph+F*0.5); ctx.textAlign='right'; ctx.fillText(lab(pts[n-1].t),Math.min(x+w-2,X(n-1)+F*1.6),py+ph+F*0.5);
-    if(n>=3){ const m=Math.floor((n-1)/2); ctx.textAlign='center'; ctx.fillText(lab(pts[m].t),X(m),py+ph+F*0.5); } }
+  /* التاريخ كاملاً باليوم، واسم اليوم تحته */
+  const yy=py+ph+F*0.5;
+  const lab=(t,cx,al)=>{ ctx.textAlign=al; ctx.direction='ltr'; ctx.fillText(fDate(t),cx,yy); ctx.direction='rtl'; ctx.fillText(dayName(t),cx,yy+F*1.15); ctx.direction='ltr'; };
+  const half=ctx.measureText('00/00/0000').width/2;
+  if(n===1) lab(pts[0].t,px+pw/2,'center');
+  else { lab(pts[0].t,Math.max(x+2+half,X(0)),'center'); lab(pts[n-1].t,Math.min(x+w-2-half,X(n-1)),'center');
+    if(n>=3){ const m=Math.floor((n-1)/2); if(X(m)-X(0)>half*2.4&&X(n-1)-X(m)>half*2.4) lab(pts[m].t,X(m),'center'); } }
   if(title){ ctx.direction='rtl'; ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.font=(F)+ff; ctx.fillStyle='#16161D'; ctx.fillText(title,x+w-F*0.6,y+F*1.0); }
   ctx.restore();
 }
+const topCol=st=>st.k==='ok'?'#8FE3B5':st.k==='na'?'rgba(255,255,255,.75)':st.k==='bd'?'#F5D37A':st.k==='lo'?'#A9C4FF':'#FFA3A3';
+/* الشريط المصغّر الذي يظهر أعلى الصفحات الداخلية عند التمرير */
+const cbar=document.createElement('div'); cbar.className='cbar'; cbar.setAttribute('aria-hidden','true'); document.body.appendChild(cbar);
+function setCbar(title, side){
+  cbar.innerHTML='<div class="wrap"><div class="sh"><button type="button" class="bk" data-back aria-label="رجوع" tabindex="-1"><svg class="i"><use href="#i-chev"/></svg></button><h2>'+escapeHtml(title)+'</h2>'+(side||'')+'</div></div>';
+  cbar.classList.remove('show'); cbar.setAttribute('aria-hidden','true');
+}
+function updateCbar(){
+  let on=false;
+  if(/^lab-/.test(curView)){ const v=$('v-'+curView); const big=v&&v.querySelector('[data-cbt]'), tg=big||(v&&v.querySelector('.top .sh'));
+    /* صفحة الفحص: يظهر لما يدخل الرقم الكبير تحت الشريط. الباقي: لما يختفي العنوان */
+    if(tg&&cbar.innerHTML){ on=tg.getBoundingClientRect().bottom < (big?cbar.offsetHeight:0); } }
+  if(on!==cbar.classList.contains('show')){ cbar.classList.toggle('show',on); cbar.setAttribute('aria-hidden',on?'false':'true'); const b=cbar.querySelector('.bk'); if(b) b.tabIndex=on?0:-1; }
+}
+window.addEventListener('scroll',updateCbar,{passive:true});
+window.addEventListener('resize',updateCbar);
 function subBar(title, en){
   return '<div class="sh"><button type="button" class="bk" data-back aria-label="رجوع"><svg class="i"><use href="#i-chev"/></svg></button><h2>'+escapeHtml(title)+'</h2>'+(en?'<span class="e2" dir="ltr">'+escapeHtml(en)+'</span>':'')+'</div>';
 }
@@ -2503,13 +2655,19 @@ let curVisitId=null, sumBusy=false;
 function openVisit(id){ curVisitId=id; goSub('lab-visit'); }
 function renderVisit(){
   const v=labs.find(x=>x.id===curVisitId), P=$('v-lab-visit');
-  if(!v){ P.innerHTML=subHead('الزيارة','')+'<div class="wrap"><div class="card empty">لم تعد هذه الزيارة موجودة.</div></div>'; return; }
+  if(!v){ setCbar('الزيارة'); P.innerHTML=subHead('الزيارة','')+'<div class="wrap"><div class="card empty">لم تعد هذه الزيارة موجودة.</div></div>'; return; }
   const out=v.tests.filter(t=>isOut(labStatus(t))).length;
-  let h='<div class="top"><div class="wrap">'+subBar('زيارة '+fDate(v.t),'')+
-    '<div class="sub" style="margin-top:4px">'+(v.lab?escapeHtml(v.lab)+' · ':'')+nTest(v.tests.length)+(out?'، منها <span class="num">'+out+'</span> خارج النطاق':'')+'</div>'+
+  setCbar('زيارة '+visitDate(v));
+  let h='<div class="top"><div class="wrap">'+subBar('زيارة '+visitDate(v),'')+
+    (v.lab?'<div class="sub" style="margin-top:4px"><bdi>'+escapeHtml(v.lab)+'</bdi></div>':'')+
+    '<div class="sub"'+(v.lab?'':' style="margin-top:4px"')+'>'+nTest(v.tests.length)+(out?'، منها <span class="num">'+out+'</span> خارج النطاق':'')+'</div>'+
     '<div class="vbtns"><button class="btn vb1" id="vSum">'+I('spark')+(v.sum?'ملخص جديد':'ملخص الزيارة')+'</button>'+
     (labs.length>=2?'<button class="btn vb2" id="vCmp">'+I('cmp')+'مقارنة</button>':'')+
     '<button class="btn vb2" id="vPdf">'+I('doc')+'PDF</button></div></div></div><div class="wrap">';
+  const VU=v.tests.filter(t=>t.uns), VW=v.warn||[];
+  if(VU.length||VW.length) h+='<div class="chk bad vchk"><div class="ct1">'+I('warn','sm')+'<b>نتائج غير مؤكدة</b></div><p>لم يتأكد التطبيق منها عند القراءة. صحّحها من «تعديل الزيارة»، أو أكّدها إذا كانت مطابقة للورقة.</p>'+
+    VU.map(t=>'<div class="vu"><span><b>'+escapeHtml(tName(t))+'</b> <bdi class="num">'+escapeHtml(valTxt(t)+(t.unit?' '+t.unit:''))+'</bdi>: '+escapeHtml(t.uns)+'</span><button type="button" class="btn ghost vuOk" data-key="'+escapeHtml(tKey(t))+'">تأكيد</button></div>').join('')+
+    VW.map((w,i)=>'<div class="vu"><span>'+escapeHtml(w)+'</span><button type="button" class="btn ghost vwOk" data-i="'+i+'">إخفاء</button></div>').join('')+'</div>';
   h+='<div id="vSumBox">'+sumHTML(v)+'</div>';
   const byCat={}; v.tests.forEach((t,i)=>{(byCat[tCat(t)]=byCat[tCat(t)]||[]).push(t);});
   LAB_CATS.forEach(([k,nm])=>{ const a=byCat[k]; if(!a) return; a.sort((x,y)=>(LIB[x.code]?LIB[x.code].i:999)-(LIB[y.code]?LIB[y.code].i:999));
@@ -2523,20 +2681,52 @@ function renderVisit(){
   P.innerHTML=h;
   P.querySelectorAll('img[data-img]').forEach(async im=>{ const b=await PhotoDB.get(im.dataset.img); if(b&&im.isConnected){ const u=URL.createObjectURL(b); im.onload=()=>setTimeout(()=>URL.revokeObjectURL(u),1000); im.src=u; } });
   $('vSum').onclick=runSummary;
-  if($('vCmp')) $('vCmp').onclick=()=>{ const i=labs.findIndex(x=>x.id===v.id); const other=labs[i+1]||labs[i-1]; if(other) openCompare(other.t<v.t?other.id:v.id, other.t<v.t?v.id:other.id); };
+  P.querySelectorAll('.vuOk').forEach(b=>b.onclick=()=>{ const t=v.tests.find(x=>tKey(x)===b.dataset.key); if(!t) return; delete t.uns; v.updated=Date.now(); saveLabs(); renderVisit(); toast('تم تأكيد «'+tName(t)+'»'); });
+  P.querySelectorAll('.vwOk').forEach(b=>b.onclick=()=>{ (v.warn||[]).splice(+b.dataset.i,1); v.updated=Date.now(); saveLabs(); renderVisit(); toast('تم إخفاء التنبيه'); });
+  if($('vCmp')) $('vCmp').onclick=()=>{ const other=bestCompare(v); if(other) openCompare(other.t<v.t?other.id:v.id, other.t<v.t?v.id:other.id); };
   $('vPdf').onclick=()=>labPdfFor([v],$('vPdf'));
-  $('vEdit').onclick=()=>openReview({id:v.id, t:v.t, lab:v.lab, tests:v.tests.map(t=>Object.assign({},t))});
+  $('vEdit').onclick=()=>openReview({id:v.id, t:v.t, lab:v.lab, warn:(v.warn||[]).slice(), tests:v.tests.map(t=>Object.assign({},t))});
   $('vDel').onclick=async()=>{
     if(!await confirmBox('حذف الزيارة','ستُحذف نتائج هذه الزيارة ('+nTest(v.tests.length)+') وصور الورقة. لا يمكن استرجاعها بعد الحذف.','حذف')) return;
     labs=labs.filter(x=>x.id!==v.id); saveLabs(); for(const f of v.files||[]) await PhotoDB.del(fileKey(v.id,f.n));
     toast('تم حذف الزيارة'); goBack();
   };
 }
+/* أنسب زيارة للمقارنة: السابقة التي تشترك معها في أكثر الفحوصات، ثم الأقرب */
+function bestCompare(v){
+  const keys=new Set(v.tests.map(tKey)); const score=o=>o.tests.filter(t=>keys.has(tKey(t))).length;
+  const pick=arr=>arr.map(o=>({o,n:score(o)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||Math.abs(a.o.t-v.t)-Math.abs(b.o.t-v.t))[0];
+  const before=pick(labs.filter(o=>o.id!==v.id&&o.t<=v.t)), after=pick(labs.filter(o=>o.id!==v.id&&o.t>v.t));
+  const b=before||after; if(b) return b.o;
+  return labs.filter(o=>o.id!==v.id).sort((a,b2)=>Math.abs(a.t-v.t)-Math.abs(b2.t-v.t))[0]||null;
+}
+/* ما تحسّن وما ساء مقارنة بالنتيجة السابقة لكل فحص (يُحسب من البيانات نفسها) */
+function sumLists(v){
+  const r={imp:[],wor:[]};
+  v.tests.forEach(t=>{ const p=prevOf(v,t); if(!p) return; const c=compareTwo(p.t,t); if(c==='imp'||c==='wor') r[c].push({t,p}); });
+  const ord=x=>CAT_ORDER[tCat(x.t)]*1000+(LIB[x.t.code]?LIB[x.t.code].i:999);
+  r.imp.sort((a,b)=>ord(a)-ord(b)); r.wor.sort((a,b)=>ord(a)-ord(b)); return r;
+}
+function sumOuts(v){
+  if(!v.sum||!Array.isArray(v.sum.out)) return [];
+  const m=new Map(v.sum.out.map(o=>[o.k,o]));
+  return v.tests.filter(t=>isOut(labStatus(t))&&m.has(tKey(t))).map(t=>({t,o:m.get(tKey(t))}));
+}
 function sumHTML(v){
   if(!v.sum) return '';
-  return '<div class="card sumc"><h2>ملخص الزيارة<span class="lg">'+escapeHtml(v.sum.prov||'')+(v.sum.t?' · <span class="num">'+fDate(v.sum.t)+'</span>':'')+'</span></h2>'+
-    '<p>'+escapeHtml(v.sum.text)+'</p>'+(v.sum.ask?'<p style="margin-top:8px"><b>تسأل الطبيب عن:</b> '+escapeHtml(v.sum.ask)+'</p>':'')+
-    '<div class="fn">ملخص استرشادي بالذكاء الاصطناعي، وليس تشخيصاً ولا وصفة علاج.</div></div>';
+  const L=sumLists(v);
+  const li=(x,col)=>'<div class="li"><span>'+escapeHtml(tName(x.t))+'</span><span class="v">'+escapeHtml(pvTxt(x.p.t,x.t))+' → <b style="color:'+col+'">'+escapeHtml(valTxt(x.t))+'</b></span></div>';
+  let h='<div class="card sumc"><h2>ملخص الزيارة<span class="lg">'+escapeHtml(v.sum.prov||'')+(v.sum.t?' · <span class="num">'+fDate(v.sum.t)+'</span>':'')+'</span></h2>'+
+    '<p>'+escapeHtml(v.sum.text)+'</p>';
+  if(L.imp.length) h+='<div class="gh"><span class="dot" style="background:'+ST.ok.c+'"></span>تحسّن</div>'+L.imp.map(x=>li(x,ST.ok.c)).join('');
+  if(L.wor.length) h+='<div class="gh"><span class="dot" style="background:'+ST.hi.c+'"></span>ساء</div>'+L.wor.map(x=>li(x,ST.hi.c)).join('');
+  const O=sumOuts(v);
+  if(O.length) h+='<div class="gh">معنى النتائج خارج النطاق</div>'+O.map(({t,o})=>{const st=labStatus(t);
+    return '<div class="ex"><div class="t"><span>'+escapeHtml(tName(t))+'</span><span class="v" style="color:'+st.c+'"><bdi class="num">'+escapeHtml(valTxt(t))+'</bdi> '+escapeHtml(st.l)+'</span></div>'+
+      (o.m?'<p>'+escapeHtml(o.m)+'</p>':'')+(o.e?'<p><b>إذا استمرت:</b> '+escapeHtml(o.e)+'</p>':'')+'</div>';}).join('');
+  if(v.sum.qs&&v.sum.qs.length) h+='<div class="gh">تسأل الطبيب عن</div><ol>'+v.sum.qs.map(q=>'<li>'+escapeHtml(q)+'</li>').join('')+'</ol>';
+  else if(v.sum.ask) h+='<p style="margin-top:8px"><b>تسأل الطبيب عن:</b> '+escapeHtml(v.sum.ask)+'</p>';
+  return h+'<div class="fn">ملخص استرشادي بالذكاء الاصطناعي، وليس تشخيصاً ولا وصفة علاج.</div></div>';
 }
 document.addEventListener('click',async e=>{
   const b=e.target.closest('.vf'); if(!b||curView!=='lab-visit') return;
@@ -2556,12 +2746,19 @@ async function runSummary(){
   if(!curKey()) return alertBox('ملخص الزيارة','يحتاج الملخص مفتاح '+provName()+'. أضفه من الإعدادات في «القراءة التلقائية للأرقام».');
   if(v.sum && !await confirmBox('ملخص جديد','سيُستبدل الملخص الحالي بملخص جديد. هل تريد المتابعة؟','متابعة','')) return;
   const prevLines=[]; v.tests.forEach(t=>{ const p=prevOf(v,t); if(p){ const p2=prevOf(p.v,p.t); prevLines.push(tName(t)+': '+fDate(p.v.t)+' '+valTxt(p.t)+(p.t.unit?' '+p.t.unit:'')+(p2?' ; '+fDate(p2.v.t)+' '+valTxt(p2.t)+(p2.t.unit?' '+p2.t.unit:''):'')); } });
+  const L=sumLists(v), outs=v.tests.filter(t=>isOut(labStatus(t)));
+  const chg=(x)=>tName(x.t)+': '+pvTxt(x.p.t,x.t)+' -> '+valTxt(x.t)+(x.t.unit?' '+x.t.unit:'');
   const prompt='You help a patient understand their own laboratory results. Write in simple Modern Standard Arabic (فصحى بسيطة), warm and calm, no emoji. '+
-    'Compare the current visit with previous results when available: say what improved, what got worse, and what is outside the reference range. '+
     'Do NOT diagnose any disease, do NOT name or suggest any medicine, supplement brand or dose, and do NOT give numbers that are not in the data. '+
     (dmMode()?'The patient has diabetes. ':'')+
-    'Return ONLY JSON: {"summary":"3 to 5 short sentences in Arabic","ask":"one short Arabic sentence listing what to ask the doctor about"}.\n\n'+
+    'Return ONLY JSON: {"overview":"2 or 3 short Arabic sentences: the general picture of this visit, naming the most important changes with their numbers",'+
+    '"out":[{"id":"the id given below","meaning":"one or two short Arabic sentences: what this test measures and what this specific result means","effect":"one or two short Arabic sentences: how it may affect health in general if it stays like this, as general information, without diagnosis"}],'+
+    '"questions":["2 to 5 specific short Arabic questions for the doctor, each mentioning the test and its number, for example why a value rose from X to Y, or when to repeat a test"]}. '+
+    'Write one "out" item for EVERY id in the out-of-range list.\n\n'+
     'Current visit ('+fDate(v.t)+(v.lab?', '+v.lab:'')+'):\n'+v.tests.map(labLine).join('\n')+
+    '\n\nOut-of-range results (id: line):\n'+(outs.length?outs.map((t,i)=>'o'+(i+1)+': '+labLine(t)).join('\n'):'none')+
+    '\n\nImproved since the previous result:\n'+(L.imp.length?L.imp.map(chg).join('\n'):'none')+
+    '\n\nGot worse since the previous result:\n'+(L.wor.length?L.wor.map(chg).join('\n'):'none')+
     (prevLines.length?'\n\nPrevious results (date value):\n'+prevLines.join('\n'):'\n\nNo previous results.');
   sumBusy=true; const btn=$('vSum'); if(btn) btn.disabled=true;
   const box=$('vSumBox'); const t0=Date.now(); diag={}; readAbort=new AbortController();
@@ -2569,16 +2766,19 @@ async function runSummary(){
     b.innerHTML='<div class="status show info"><span class="spin"></span>جارٍ كتابة الملخص… <span class="num">'+sec+'</span> ث'+(sec>=5?' <button class="btn ghost" id="vSumStop" style="min-height:36px;padding:0 12px;font-size:13px;margin-inline-start:8px">إيقاف</button>':'')+'</div>';
     const st=$('vSumStop'); if(st) st.onclick=()=>{ if(readAbort) readAbort.abort(); }; };
   tick(); const iv=setInterval(tick,1000);
-  let r; try{ r=await aiJSON([{text:prompt}],{timeout:45000,maxTokens:1200}); }catch(e){ r={error:'حدث خطأ غير متوقع.'}; }
+  let r; try{ r=await aiJSON([{text:prompt}],{timeout:60000,maxTokens:4000}); }catch(e){ r={error:'حدث خطأ غير متوقع.'}; }
   clearInterval(iv); diag.sec=Math.round((Date.now()-t0)/1000); const stopped=readAbort&&readAbort.signal.aborted; readAbort=null;
   sumBusy=false;
   if(curView!=='lab-visit'||curVisitId!==v.id) return;
   const b2=$('vSumBox'); if($('vSum')) $('vSum').disabled=false;
   if(stopped){ b2.innerHTML=sumHTML(v); return toast('تم الإيقاف'); }
   if(r.error){ b2.innerHTML=sumHTML(v)+'<div class="status show err">'+I('warn')+escapeHtml(r.error)+diagLine()+'</div>'; return; }
-  const j=r.json||{}; const text=typeof j.summary==='string'?j.summary.trim():'';
+  const j=r.json||{}; const text=typeof j.overview==='string'?j.overview.trim():typeof j.summary==='string'?j.summary.trim():'';
   if(!text){ b2.innerHTML=sumHTML(v)+'<div class="status show err">'+I('warn')+'لم يصل ملخص مفهوم. حاول مرة أخرى.'+diagLine()+'</div>'; return; }
-  v.sum={text:text.slice(0,1500), ask:typeof j.ask==='string'?j.ask.trim().slice(0,600):'', t:Date.now(), prov:provName()}; v.updated=Date.now(); saveLabs();
+  const qs=(Array.isArray(j.questions)?j.questions:[]).filter(q=>typeof q==='string'&&q.trim()).slice(0,8).map(q=>q.trim().slice(0,300));
+  const so=[]; (Array.isArray(j.out)?j.out:[]).forEach(o=>{ if(!o||typeof o!=='object') return; const m=/^o?(\d+)$/i.exec(String(o.id||'').trim()); const t=m&&outs[+m[1]-1]; if(!t) return;
+    so.push({k:tKey(t), m:typeof o.meaning==='string'?o.meaning.trim().slice(0,400):'', e:typeof o.effect==='string'?o.effect.trim().slice(0,400):''}); });
+  v.sum={text:text.slice(0,1500), ask:qs.join('، ').slice(0,600), qs, out:so, t:Date.now(), prov:provName()}; v.updated=Date.now(); saveLabs();
   renderVisit(); toast('تم حفظ الملخص');
 }
 
@@ -2627,16 +2827,24 @@ const LAB_PROMPT=()=>'This is a medical laboratory report (one or more pages or 
  '"value" = the numeric result as a number (null if the result is not a number), "text" = the result exactly as printed (for example "5.9", "<0.5", "Negative"), '+
  '"unit" = the unit as printed or null, "lo" and "hi" = the numeric limits of the reference range printed for this test (null if absent; for "< 3.4" lo=null and hi=3.4; for "> 1.0" lo=1.0 and hi=null; if the range depends on sex or age, use the line that the report applies or the first adult range), '+
  '"range" = the reference range text as printed, "flag" = "H" or "L" if the report marks the result as high or low, otherwise null. '+
+ 'If the reference range has several tiers (for example deficient / insufficient / sufficient, or normal / prediabetes / diabetes), set lo and hi to null and put the full text in "range". '+
  'Convert Arabic-Indic digits and decimal commas to normal numbers. Do not invent tests or values. Skip section headers, comments, and the patient\'s personal data. '+
- 'Also return "date" = the sample collection date (or report date) as YYYY-MM-DD, or null, and "lab" = the laboratory or hospital name, or null. '+
- 'Respond ONLY with JSON: {"date":string|null,"lab":string|null,"tests":[{"name":string,"code":string|null,"value":number|null,"text":string,"unit":string|null,"lo":number|null,"hi":number|null,"range":string|null,"flag":"H"|"L"|null}]}';
+ 'Read EVERY page from top to bottom and EVERY row of every table. Long reports are often cut short by mistake, so do not stop early and do not summarise: '+
+ 'include every line of a complete blood count (each white cell type both as absolute count "#" and as percent "%", RDW-SD, RDW-CV, MPV, PDW, MCHC and similar), corrected calcium, phosphorus, and urine tests whose result is a word such as "Negative". '+
+ 'If the same test is printed twice in different units (for example HbA1c in % and in mmol/mol), return it once, in the % or conventional unit. '+
+ 'If the report has a cumulative or history section with results from earlier dates, return ONLY the results of the current report date and ignore older columns. '+
+ 'Also return "date" = the sample collection date (or report date) as YYYY-MM-DD, or null, "lab" = the laboratory or hospital name, or null, and "count" = the total number of test result rows you found in the whole report (counted before writing the list). '+
+ 'Respond ONLY with JSON: {"date":string|null,"lab":string|null,"count":number,"tests":[{"name":string,"code":string|null,"value":number|null,"text":string,"unit":string|null,"lo":number|null,"hi":number|null,"range":string|null,"flag":"H"|"L"|null}]}';
+/* القراءة الثانية: يبحث عن النتائج التي لم تُقرأ في المرة الأولى */
+const LAB_PROMPT2=names=>LAB_PROMPT()+'\n\nIMPORTANT: this is a second check. These tests were ALREADY extracted, so do NOT return them again: '+names.join(' | ')+
+ '. Look again carefully at every page and return in "tests" ONLY the results that are missing from that list (an empty list if nothing is missing).';
 function parseLabJSON(j){
   const tests=[];
   (Array.isArray(j.tests)?j.tests:[]).slice(0,150).forEach(x=>{
     if(!x||typeof x!=='object') return;
     const name=typeof x.name==='string'?x.name.trim().slice(0,80):'';
-    let code=typeof x.code==='string'&&LIB[x.code]?x.code:null;
-    const local=matchLib(name); if(local) code=local;
+    const unit0=typeof x.unit==='string'?x.unit:'';
+    const code=resolveCode(name, unit0, typeof x.code==='string'?x.code:null);
     let val=typeof x.value==='number'&&Number.isFinite(x.value)?x.value:null;
     const text=typeof x.text==='string'?x.text.trim().slice(0,40):(val!=null?String(val):'');
     if(val==null&&text){ const p=parseVal(text); if(/^[<>≤≥]?\s*-?\d/.test(text)) val=p.val; }
@@ -2644,11 +2852,26 @@ function parseLabJSON(j){
     const rtxt=typeof x.range==='string'?x.range.trim().slice(0,40):'';
     if(lo==null&&hi==null&&rtxt){ const r=parseRange(rtxt); lo=r.lo; hi=r.hi; }
     if(lo!=null&&hi!=null&&lo>hi){ const tt=lo; lo=hi; hi=tt; }
-    const t=cleanTest({name, code, val, text, unit:typeof x.unit==='string'?x.unit:'', lo, hi, flag:x.flag, rtxt});
+    const t=cleanTest({name, code, val, text, unit:unit0, lo, hi, flag:x.flag, rtxt});
     if(t){ t.src=(lo!=null||hi!=null)?'paper':''; tests.push(t); }
   });
+  const n0=tests.length; dedupeTests(tests);
   let t=null; if(typeof j.date==='string'){ const ts=parseLocal(j.date.slice(0,10),'12:00'); if(Number.isFinite(ts)&&ts<Date.now()+864e5&&ts>Date.now()-30*365*864e5) t=ts; }
-  return {t, lab:typeof j.lab==='string'?j.lab.trim().slice(0,60):'', tests};
+  const count=Number.isFinite(+j.count)&&+j.count>0?Math.round(+j.count):null;
+  return {t, lab:typeof j.lab==='string'?j.lab.trim().slice(0,60):'', tests, count, dup:n0-tests.length};
+}
+/* فحص مكرر في نفس الورقة (مثل التراكمي بوحدتين، أو صفحة النتائج التراكمية): يبقى واحد */
+function dedupeTests(tests){
+  const keep=new Map();
+  tests.forEach((t,i)=>{
+    const k=tKey(t), o=keep.get(k);
+    if(!o){ keep.set(k,{t,i}); return; }
+    const lib=LIB[t.code];
+    const better=lib&&nu(t.unit)===nu(lib.u)&&nu(o.t.unit)!==nu(lib.u);
+    if(better) keep.set(k,{t,i:o.i});
+  });
+  const out=[...keep.values()].sort((a,b)=>a.i-b.i).map(x=>x.t);
+  tests.length=0; out.forEach(t=>tests.push(t)); return tests;
 }
 
 /* ---------- إضافة نتائج (تصوير أو PDF) ---------- */
@@ -2686,21 +2909,21 @@ $('laRead').onclick=async()=>{
   if(!labAdd.files.length||labAdd.busy) return;
   if(!curKey()){ setStatus($('laStatus'),'info','لقراءة النتائج تلقائياً أضف مفتاح '+provName()+' من <b>الإعدادات</b>. أو اضغط «إدخال النتائج بنفسي».'); return; }
   labAdd.busy=true; renderLabAdd(); diag={}; readAbort=new AbortController();
-  const t0=Date.now(), my=labAdd;
+  const t0=Date.now(), my=labAdd; let phase=1;
   const tick=()=>{ if(labAdd!==my) return; const sec=Math.round((Date.now()-t0)/1000);
-    setStatus($('laStatus'),'info','<span class="spin"></span>جارٍ قراءة النتائج… <span class="num">'+sec+'</span> ث'+(sec>=5?' <button class="btn ghost" id="laStop" style="min-height:36px;padding:0 12px;font-size:13px;margin-inline-start:8px">إيقاف</button>':'')+
+    setStatus($('laStatus'),'info','<span class="spin"></span>'+(phase===2?'جارٍ التحقق من النتائج…':phase===3?'جارٍ البحث عن نتائج ناقصة…':'جارٍ قراءة النتائج…')+' <span class="num">'+sec+'</span> ث'+(sec>=5?' <button class="btn ghost" id="laStop" style="min-height:36px;padding:0 12px;font-size:13px;margin-inline-start:8px">إيقاف</button>':'')+
       (sec>=20?'<div class="small" style="margin-top:4px">الورقة الكاملة تأخذ وقتاً أطول من شاشة الجهاز.</div>':''));
     const st=$('laStop'); if(st) st.onclick=()=>{ if(readAbort) readAbort.abort(); }; };
   tick(); const iv=setInterval(tick,1000);
-  let r;
+  let r, parts;
   try{
-    const parts=[{text:LAB_PROMPT()}]; let kb=0;
+    parts=[{text:LAB_PROMPT()}]; let kb=0;
     for(const f of my.files){
       if(f.type==='pdf'){ parts.push({mime:'application/pdf', b64:await blobToBase64(f.blob)}); kb+=f.blob.size/1024; }
       else { const s=await resizeToBlob(f.blob,1600,0.82); kb+=s.size/1024; parts.push({mime:'image/jpeg', b64:await blobToBase64(s)}); }
     }
     diag.kb=Math.round(kb);
-    r=await aiJSON(parts,{timeout:45000,maxTokens:8000});
+    r=await aiJSON(parts,{timeout:45000,maxTokens:16000});
   }catch(e){ r={error:'حدث خطأ في تجهيز الملفات. حاول مرة أخرى أو أدخل النتائج يدوياً.'}; }
   clearInterval(iv); diag.sec=Math.round((Date.now()-t0)/1000);
   const stopped=readAbort&&readAbort.signal.aborted; readAbort=null; my.busy=false;
@@ -2710,15 +2933,108 @@ $('laRead').onclick=async()=>{
   if(r.error){ setStatus($('laStatus'),'err',escapeHtml(r.error)+diagLine()); return; }
   const p=parseLabJSON(r.json||{});
   if(!p.tests.length){ setStatus($('laStatus'),'err','لم أجد نتائج في الملفات. تأكد أن الصورة واضحة وتظهر فيها الأرقام، أو أدخل النتائج بنفسك.'+diagLine()); return; }
+  /* التحقق الذاتي: مراجعة ثانية ثم بحث عن الناقص */
+  my.busy=true; renderLabAdd(); readAbort=new AbortController(); tick(); const iv2=setInterval(tick,1000);
+  let vr; try{ vr=await verifyLab(p, parts, ph=>{ phase=ph; tick(); }); }catch(e){ vr={verified:false, vfail:'حدث خطأ أثناء التحقق.', count:p.count, miss:0, fixed:0, added:0, removed:0, extraUns:[]}; }
+  clearInterval(iv2); my.busy=false; readAbort=null; diag.sec=Math.round((Date.now()-t0)/1000);
+  if(labAdd!==my) return;
+  renderLabAdd();
   const files=my.files.map(f=>({blob:f.blob,type:f.type}));
   closeLabAdd();
-  openReview({t:p.t, lab:p.lab, tests:p.tests, files, ai:true, pages:files.length, sec:diag.sec});
+  openReview(Object.assign({t:p.t, lab:p.lab, tests:p.tests, files, ai:true, pages:files.length, sec:diag.sec}, vr));
 };
+
+/* ---------- التحقق الذاتي من قراءة الورقة ---------- */
+async function labParts(files){
+  const parts=[{text:''}]; let kb=0;
+  for(const f of files){
+    if(f.type==='pdf'){ parts.push({mime:'application/pdf', b64:await blobToBase64(f.blob)}); kb+=f.blob.size/1024; }
+    else { const s=await resizeToBlob(f.blob,1600,0.82); kb+=s.size/1024; parts.push({mime:'image/jpeg', b64:await blobToBase64(s)}); }
+  }
+  diag.kb=Math.round(kb); return parts;
+}
+/* فحص آلي داخل التطبيق لكل نتيجة */
+function localIssue(t){
+  if(!Number.isFinite(t.val)&&!String(t.text||'').trim()) return 'لا توجد نتيجة مقروءة لهذا الفحص';
+  const lib=LIB[t.code];
+  if(lib&&t.unit&&cvOf(lib,t.unit)==null&&!(lib.pr&&lib.u==='%')) return 'الوحدة المقروءة ('+t.unit+') لا تناسب هذا الفحص';
+  if(Number.isFinite(t.val)){
+    if(t.hi!=null&&t.hi>0&&t.val>t.hi*10) return 'القيمة بعيدة جداً عن النطاق، وقد تكون قُرئت خطأً';
+    if(t.lo!=null&&t.lo>0&&t.val>=0&&t.val<t.lo/10) return 'القيمة بعيدة جداً عن النطاق، وقد تكون قُرئت خطأً';
+  }
+  return '';
+}
+/* خلايا الدم البيضاء: وُجد العدد ونقصت النسبة أو العكس */
+function pairGaps(tests){
+  const have=new Set(tests.map(t=>t.code)); const out=[];
+  LIB_LIST.filter(x=>x.pr&&have.has(x.c)).forEach(x=>{ const sib=LIB_LIST.find(y=>y.pr===x.pr&&y.c!==x.c); if(sib&&!have.has(sib.c)&&!out.includes(sib.en)) out.push(sib.en); });
+  return out;
+}
+const LAB_VERIFY=(tests,hints)=>'You are checking a list of results that was extracted from the attached medical laboratory report. Accuracy is critical: this is a person\'s health data. '+
+ 'Compare EVERY item with the report line by line: the test name, the result value (every digit and the decimal point), the unit and the reference range. Then read every page again for results that are missing from the list. '+
+ 'Only results of the current report date count; ignore cumulative or history columns from older dates. '+
+ 'Return ONLY JSON: {"count":number of test result rows in the report, '+
+ '"fixes":[{"id":"item id","value":number|null,"text":"result as printed","unit":string|null,"lo":number|null,"hi":number|null}] (only items whose value, unit or range is wrong), '+
+ '"remove":["ids of items that are not results in this report"], '+
+ '"missing":[{"name":string,"code":string|null,"value":number|null,"text":string,"unit":string|null,"lo":number|null,"hi":number|null,"range":string|null,"flag":"H"|"L"|null}], '+
+ '"unsure":[{"id":"item id, or the printed test name if it is not in the list","reason":"short reason in simple Modern Standard Arabic, for example: الرقم غير واضح في الصورة"}] (anything you cannot confirm with certainty after checking)}. '+
+ 'Use empty lists when nothing applies. Codes for "code": '+LIB_LIST.map(x=>x.c+'='+x.en).join('; ')+'.'+
+ (hints.length?'\n\nAutomatic checks flagged these, look at them carefully:\n'+hints.join('\n'):'')+
+ '\n\nExtracted items:\n'+tests.map((t,i)=>'i'+(i+1)+': '+(t.name||tName(t))+' = '+valTxt(t)+(t.unit?' '+t.unit:'')+(fmtRange(t.lo,t.hi)?' [range '+fmtRange(t.lo,t.hi)+']':'')).join('\n');
+function applyVerify(tests, j){
+  const res={fixed:0, added:0, removed:0, extraUns:[]};
+  const byId=i=>{ const m=/^i?(\d+)$/i.exec(String(i==null?'':i).trim()); return m?tests[+m[1]-1]||null:null; };
+  (Array.isArray(j.fixes)?j.fixes:[]).forEach(f=>{ if(!f||typeof f!=='object') return; const t=byId(f.id); if(!t) return; let ch=false;
+    if(('value' in f)||('text' in f)){
+      let val=typeof f.value==='number'&&Number.isFinite(f.value)?f.value:null;
+      const text=typeof f.text==='string'&&f.text.trim()?f.text.trim().slice(0,40):(val!=null?String(val):'');
+      if(val==null&&text&&/^[<>≤≥]?\s*-?\d/.test(text)) val=parseVal(text).val;
+      if((val!=null||text)&&(val!==t.val||text!==t.text)){ t.val=val; t.text=text; ch=true; } }
+    if(typeof f.unit==='string'&&f.unit.trim()&&f.unit.trim()!==t.unit){ t.unit=f.unit.trim().slice(0,24); ch=true; }
+    const lo=Number.isFinite(f.lo)?f.lo:null, hi=Number.isFinite(f.hi)?f.hi:null;
+    if((lo!=null||hi!=null)&&(lo!==t.lo||hi!==t.hi)){ t.lo=lo; t.hi=hi; t.src='paper'; ch=true; }
+    if(ch){ t.code=resolveCode(t.name,t.unit,t.code)||t.code; delete t.uns; res.fixed++; } });
+  let rm=(Array.isArray(j.remove)?j.remove:[]).map(byId).filter(Boolean);
+  if(rm.length>Math.max(2,tests.length*0.3)) rm=[]; /* حذف كثير غير منطقي، فلا يُطبّق */
+  const rmS=new Set(rm);
+  (Array.isArray(j.unsure)?j.unsure:[]).forEach(u=>{ if(!u||typeof u!=='object') return;
+    const reason=typeof u.reason==='string'&&u.reason.trim()?u.reason.trim().slice(0,120):'لم يتأكد التطبيق من هذه النتيجة';
+    const t=byId(u.id); if(t){ if(!rmS.has(t)) t.uns=reason; }
+    else if(typeof u.id==='string'&&u.id.trim()) res.extraUns.push(u.id.trim().slice(0,60)+': '+reason); });
+  for(let i=tests.length-1;i>=0;i--) if(rmS.has(tests[i])){ tests.splice(i,1); res.removed++; }
+  if(Array.isArray(j.missing)&&j.missing.length){ const p2=parseLabJSON({tests:j.missing}); const have=new Set(tests.map(tKey));
+    p2.tests.forEach(t=>{ const k=tKey(t); if(!have.has(k)){ have.add(k); tests.push(t); res.added++; } }); }
+  res.count=Number.isFinite(+j.count)&&+j.count>0?Math.round(+j.count):null;
+  return res;
+}
+/* يرجع حالة التحقق: verified، وvfail (سبب الفشل)، وmiss (عدد النتائج التي لم تُقرأ) */
+async function verifyLab(p, parts, setPhase){
+  const out={verified:false, vfail:'', count:p.count||null, miss:0, fixed:0, added:0, removed:0, extraUns:[]};
+  p.tests.forEach(t=>{ delete t.uns; }); /* كل تحقق يبدأ من جديد */
+  const hints=[]; p.tests.forEach((t,i)=>{ const w=localIssue(t); if(w) hints.push('i'+(i+1)+': '+w); });
+  const gaps=pairGaps(p.tests); if(gaps.length) hints.push('These partner rows (absolute count or percent) may be missing: '+gaps.join(', '));
+  setPhase(2);
+  let r; try{ parts[0]={text:LAB_VERIFY(p.tests,hints)}; r=await aiJSON(parts,{timeout:60000,maxTokens:16000}); }catch(e){ r={error:'حدث خطأ أثناء التحقق.'}; }
+  if(userStopped()) out.vfail='أوقفتَ التحقق قبل أن يكتمل.';
+  else if(r.error||!r.json) out.vfail=(r.error||'رد غير مفهوم أثناء التحقق.');
+  else { const a=applyVerify(p.tests,r.json); out.verified=true; out.fixed=a.fixed; out.added=a.added; out.removed=a.removed; out.extraUns=a.extraUns; if(a.count) out.count=a.count; }
+  /* محاولة أخيرة للناقص */
+  if(!out.vfail && out.count && out.count>p.tests.length){
+    setPhase(3);
+    let r2; try{ parts[0]={text:LAB_PROMPT2(p.tests.map(t=>t.name||tName(t)))}; r2=await aiJSON(parts,{timeout:45000,maxTokens:16000}); }catch(e){ r2={error:'x'}; }
+    if(!r2.error&&r2.json){ const p2=parseLabJSON(r2.json); const have=new Set(p.tests.map(tKey));
+      p2.tests.forEach(t=>{ const k=tKey(t); if(!have.has(k)){ have.add(k); t.uns='أُضيفت في القراءة الأخيرة ولم تُراجع مرة ثانية'; p.tests.push(t); out.added++; } }); }
+  }
+  if(out.count&&out.count>p.tests.length) out.miss=out.count-p.tests.length;
+  p.tests.forEach(t=>{ if(!t.uns){ const w=localIssue(t); if(w) t.uns=w; } });
+  return out;
+}
 
 /* ---------- المراجعة قبل الحفظ ---------- */
 let draft=null, draftDirty=false;
 function openReview(o){
-  draft={id:o.id||null, t:o.t||null, lab:o.lab||'', files:o.files||[], ai:!!o.ai, pages:o.pages||0, sec:o.sec,
+  draft={id:o.id||null, t:o.t||null, lab:o.lab||'', files:o.files||[], ai:!!o.ai, pages:o.pages||0, sec:o.sec, count:o.count||null,
+    verified:!!o.verified, vfail:o.vfail||'', miss:o.miss||0, fixed:o.fixed||0, added:o.added||0, removed:o.removed||0, extraUns:o.extraUns||[], warn:o.warn||[],
     tests:(o.tests||[]).map(t=>Object.assign({_k:uid()},t))};
   if(!draft.id) draft.tests.forEach(t=>{ if(t.code && t.lo==null && t.hi==null){ const r=libRange(t.code,t.unit||LIB[t.code].u); t.lo=r.lo; t.hi=r.hi; if(!t.unit) t.unit=LIB[t.code].u; t.src='lib'; } });
   draftDirty=!draft.id && (draft.tests.length>0||draft.files.length>0);
@@ -2730,7 +3046,7 @@ function libOptions(sel){
 }
 function reviewRow(t){
   const st=labStatus(t), lib=LIB[t.code], unk=!lib;
-  return '<div class="er'+(unk?' warn':'')+'" data-k="'+t._k+'">'+
+  return '<div class="er'+(unk?' warn':'')+(t.uns?' uns':'')+'" data-k="'+t._k+'">'+
     '<div class="r1"><div class="nm">'+(unk?'<input class="inp ernm" data-f="ar" value="'+escapeHtml(t.ar||'')+'" placeholder="الاسم بالعربي (اختياري)" maxlength="60" aria-label="الاسم بالعربي"><div class="e" dir="ltr">'+escapeHtml(t.name||'')+'</div>'
       :'<div class="a">'+escapeHtml(lib.ar)+'</div><div class="e" dir="ltr">'+escapeHtml(lib.en)+(t.name&&normName(t.name)!==normName(lib.en)?' · '+escapeHtml(t.name):'')+'</div>')+'</div>'+
     '<input class="inp vin" data-f="val" value="'+escapeHtml(t.text||(t.val!=null?String(t.val):''))+'" inputmode="decimal" autocomplete="off" aria-label="النتيجة">'+
@@ -2738,6 +3054,7 @@ function reviewRow(t){
     '<div class="r2"><label>الوحدة<input class="inp" data-f="unit" value="'+escapeHtml(t.unit||'')+'" dir="ltr" autocomplete="off" autocapitalize="off" maxlength="24"></label>'+
     '<label>النطاق<input class="inp" data-f="range" value="'+escapeHtml(fmtRange(t.lo,t.hi))+'" dir="ltr" autocomplete="off" placeholder="'+(unk?'غير مكتوب':'مثال: 3.5 – 5.0')+'" maxlength="30"></label>'+
     '<span class="ers" style="color:'+st.c+'">'+escapeHtml(st.l)+'</span></div>'+
+    (t.uns?'<div class="unsT">'+I('warn','sm')+'<span>لم يتأكد التطبيق: '+escapeHtml(t.uns)+'</span><button type="button" class="unsOk">النتيجة صحيحة</button></div>':'')+
     (t.src==='lib'?'<div class="erh">النطاق من مكتبة التطبيق لأنه غير مكتوب في الورقة.</div>':'')+
     (unk?'<select class="inp ersel" aria-label="ربط بفحص من المكتبة">'+libOptions('')+'</select><div class="erh warnT">فحص لم يتعرف عليه التطبيق. اكتب اسمه بالعربي، أو اختره من المكتبة إن وُجد فيها.</div>':'')+
     '</div>';
@@ -2745,12 +3062,14 @@ function reviewRow(t){
 function renderReview(){
   const P=$('v-lab-review'); if(!draft){ P.innerHTML=''; return; }
   const d=draft;
+  setCbar(d.id?'تعديل الزيارة':'مراجعة النتائج');
   let h='<div class="top"><div class="wrap">'+subBar(d.id?'تعديل الزيارة':'مراجعة النتائج','')+
     (d.ai?'<div class="meta">قرأ '+provName()+' '+(d.pages===1?'ملفاً واحداً':(d.pages+' ملفات'))+' · '+nTest(d.tests.length)+(d.sec?' · <span class="num">'+d.sec+'</span> ث':'')+'</div>':'')+
     '<div class="fld"><label><span class="l">تاريخ الفحص</span><span class="dwrap"><span class="dshow num" id="rvDateTxt"></span><input type="date" id="rvDate" aria-label="تاريخ الفحص"></span></label>'+
     '<label><span class="l">المختبر</span><input id="rvLab" class="fin" maxlength="60" placeholder="اختياري" value="'+escapeHtml(d.lab||'')+'"></label></div>'+
     '</div></div><div class="wrap">';
-  if(d.tests.length) h+='<div class="tip">'+(d.ai?'راجع الأرقام مع الورقة، وصحّح أي خطأ قبل الحفظ. ':'')+'التصنيف يتغير وأنت تكتب'+(d.tests.some(t=>!LIB[t.code])?'، والسطر الأصفر يحتاج انتباهك':'')+'.</div>';
+  h+='<div id="rvChk">'+chkHTML()+'</div>';
+  if(d.tests.length) h+='<div class="tip">'+(d.ai?'يمكنك تصحيح أي نتيجة قبل الحفظ. ':'')+'التصنيف يتغير وأنت تكتب'+(d.tests.some(t=>!LIB[t.code])?'، والسطر الأصفر يحتاج انتباهك':'')+'.</div>';
   else h+='<div class="tip">أضف الفحوصات من زر «إضافة فحص» في الأسفل، واكتب النتيجة والنطاق كما في الورقة.</div>';
   const byCat={}; d.tests.forEach(t=>{(byCat[tCat(t)]=byCat[tCat(t)]||[]).push(t);});
   LAB_CATS.forEach(([k,nm])=>{ const a=byCat[k]; if(!a) return;
@@ -2762,15 +3081,59 @@ function renderReview(){
   $('rvDate').value=isoDate(d.t||Date.now()); showRvDate();
   $('rvDate').addEventListener('change',()=>{showRvDate(); draftDirty=true;});
   $('rvLab').addEventListener('input',()=>{draft.lab=$('rvLab').value; draftDirty=true;});
-  $('rvAdd').onclick=openPicker; $('rvSave').onclick=saveDraft;
+  $('rvAdd').onclick=openPicker; $('rvSave').onclick=saveDraft; bindChk();
   if(curView==='lab-review') window.scrollTo(0,y);
 }
+/* قائمة ما لم يتأكد منه التطبيق */
+function unresolved(d){
+  const a=d.tests.filter(t=>t.uns).map(t=>({k:t._k, name:tName(t), val:valTxt(t)+(t.unit?' '+t.unit:''), why:t.uns}));
+  (d.extraUns||[]).forEach(x=>a.push({name:'', why:x}));
+  if(d.miss>0) a.push({name:'', why:(d.miss===1?'نتيجة واحدة':nTest(d.miss).replace('فحوصات','نتائج').replace('فحصاً','نتيجة').replace('فحصان','نتيجتان'))+' في الورقة لم تُقرأ بعد التحقق. أضفها من «إضافة فحص».'});
+  (d.warn||[]).forEach(x=>a.push({name:'', why:x, w:1}));
+  return a;
+}
+function chkHTML(){
+  const d=draft; if(!d) return '';
+  let h='';
+  if(d.ai&&!d.id&&d.vfail) h+='<div class="chk bad"><div class="ct1">'+I('warn','sm')+'<b>لم تكتمل مراجعة النتائج</b></div><p>'+escapeHtml(d.vfail)+' النتائج المعروضة من القراءة الأولى فقط ولم يتحقق منها التطبيق.</p><button type="button" class="btn ghost" id="rvVerify">'+I('refresh','sm')+'إعادة التحقق</button></div>';
+  const U=unresolved(d);
+  if(U.length) h+='<div class="chk bad"><div class="ct1">'+I('warn','sm')+'<b>لم يتأكد التطبيق من '+(U.length===1?'نتيجة واحدة':U.length===2?'نتيجتين':'<span class="num">'+U.length+'</span> نتائج')+'</b></div>'+
+    '<p>راجعها مع الورقة: صحّح القيمة أو اضغط «النتيجة صحيحة».</p><ul>'+U.map(u=>'<li'+(u.k?' data-go="'+u.k+'" role="button" tabindex="0"':'')+'>'+(u.name?'<b>'+escapeHtml(u.name)+'</b> <bdi class="num">'+escapeHtml(u.val)+'</bdi>: ':'')+escapeHtml(u.why)+'</li>').join('')+'</ul></div>';
+  else if(d.ai&&!d.id&&d.verified){
+    const bits=[]; if(d.fixed) bits.push('صُحّح '+(d.fixed===1?'واحدة':d.fixed===2?'اثنتان':'<span class="num">'+d.fixed+'</span>')); if(d.added) bits.push('أُضيف '+(d.added===1?'واحدة':d.added===2?'اثنتان':'<span class="num">'+d.added+'</span>')); if(d.removed) bits.push('أُزيل '+(d.removed===1?'واحدة':d.removed===2?'اثنتان':'<span class="num">'+d.removed+'</span>'));
+    h+='<div class="chk good">'+I('ok','sm')+'<span>تحقق التطبيق من كل النتائج (<span class="num">'+d.tests.length+'</span>)'+(d.count&&d.count===d.tests.length?' وعددها يطابق الورقة':'')+(bits.length?'، و'+bits.join('، و'):'')+'.</span></div>';
+  }
+  return h;
+}
+function refreshChk(){ const b=$('rvChk'); if(b){ b.innerHTML=chkHTML(); bindChk(); } }
+function bindChk(){
+  const v=$('rvVerify'); if(v) v.onclick=reVerify;
+}
+async function reVerify(){
+  const d=draft; if(!d||!d.files.length) return;
+  if(!curKey()) return alertBox('التحقق','يحتاج التحقق مفتاح '+provName()+'. أضفه من الإعدادات.');
+  const btn=$('rvVerify'); btn.disabled=true; const t0=Date.now(); diag={}; readAbort=new AbortController();
+  let ph=2; const tick=()=>{ const b=$('rvVerify'); if(b) b.textContent=(ph===3?'جارٍ البحث عن نتائج ناقصة… ':'جارٍ التحقق… ')+Math.round((Date.now()-t0)/1000)+' ث'; };
+  tick(); const iv=setInterval(tick,1000);
+  let vr; try{ const parts=await labParts(d.files); const p={tests:d.tests, count:d.count}; vr=await verifyLab(p,parts,x=>{ph=x;tick();}); }catch(e){ vr={vfail:'حدث خطأ أثناء التحقق.'}; }
+  clearInterval(iv); readAbort=null;
+  if(draft!==d) return;
+  d.tests.forEach(t=>{ if(!t._k) t._k=uid(); });
+  Object.assign(d,{verified:!!vr.verified, vfail:vr.vfail||'', miss:vr.miss||0, fixed:vr.fixed||0, added:vr.added||0, removed:vr.removed||0, extraUns:vr.extraUns||[]}); if(vr.count) d.count=vr.count;
+  draftDirty=true; renderReview(); toast(vr.vfail?'لم يكتمل التحقق':'اكتمل التحقق');
+}
+document.addEventListener('click',e=>{
+  if(curView!=='lab-review'||!draft) return;
+  const g=e.target.closest('#rvChk li[data-go]'); if(g){ const el=document.querySelector('.er[data-k="'+g.dataset.go+'"]'); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); const vi=el.querySelector('.vin'); if(vi) setTimeout(()=>vi.focus({preventScroll:true}),350); } return; }
+  const ok=e.target.closest('.unsOk'); if(ok){ const {r,t}=rowOf(ok); if(!t) return; delete t.uns; draftDirty=true; r.classList.remove('uns'); const l=r.querySelector('.unsT'); if(l) l.remove(); refreshChk(); toast('تم تأكيد «'+tName(t)+'»'); }
+});
 function showRvDate(){ const t=dayStart($('rvDate').value); $('rvDateTxt').textContent=Number.isFinite(t)?fDate(t):'—'; }
 function rowOf(el){ const r=el.closest('.er'); return r?{r, t:draft.tests.find(x=>x._k===r.dataset.k)}:{}; }
 document.addEventListener('input',e=>{
   if(curView!=='lab-review'||!draft) return;
   const inp=e.target.closest('.er [data-f]'); if(!inp) return; const {r,t}=rowOf(inp); if(!t) return;
   draftDirty=true;
+  if(t.uns&&inp.dataset.f!=='ar'){ delete t.uns; r.classList.remove('uns'); const l=r.querySelector('.unsT'); if(l) l.remove(); refreshChk(); }
   const f=inp.dataset.f, v=inp.value;
   if(f==='val'){ const p=parseVal(v); t.val=p.val; t.text=p.text; }
   else if(f==='unit') t.unit=v.trim();
@@ -2797,12 +3160,20 @@ async function saveDraft(){
   const tests=d.tests.map(x=>cleanTest(x)).filter(Boolean);
   const empty=d.tests.length-tests.length;
   if(!tests.length) return alertBox('لا توجد نتائج','أضف فحصاً واحداً على الأقل واكتب نتيجته.');
+  const U=unresolved(d).filter(u=>!u.w);
+  if(U.length||(d.ai&&!d.id&&d.vfail)){
+    const msg=(d.vfail&&d.ai&&!d.id?'لم تكتمل مراجعة النتائج، فلم يتحقق التطبيق منها.\n':'')+(U.length?'لم يتأكد التطبيق من:\n'+U.map(u=>'- '+(u.name?u.name+' \u2066'+u.val+'\u2069: ':'')+u.why).join('\n')+'\n':'')+'\nإذا حفظت الآن تبقى علامة «غير مؤكد» على هذه النتائج حتى تصححها أو تؤكدها.';
+    const go=await dialog('نتائج غير مؤكدة',msg,[{text:'الرجوع للتصحيح',cls:'',value:false},{text:'حفظ مع التنبيه',cls:'ghost',value:true}],true);
+    if(!go) return;
+  }
   if(empty && !await confirmBox('فحوصات بدون نتيجة',(empty===1?'فحص واحد بدون نتيجة':nTest(empty)+' بدون نتيجة')+' لن '+(empty===1?'يُحفظ':'تُحفظ')+'. هل تريد المتابعة؟','حفظ','')) return;
   const btn=$('rvSave'); btn.disabled=true; btn.textContent='جارٍ الحفظ…';
   const now=Date.now(); let v;
-  if(d.id){ v=labs.find(x=>x.id===d.id); if(!v){ btn.disabled=false; return alertBox('خطأ','لم تعد الزيارة موجودة.'); } v.t=t; v.lab=(d.lab||'').trim().slice(0,60); v.tests=tests; v.updated=now; }
+  const warn=(d.warn||[]).slice();
+  if(!d.id){ (d.extraUns||[]).forEach(x=>warn.push(x)); if(d.miss>0) warn.push((d.miss===1?'نتيجة واحدة':String(d.miss)+' نتائج')+' في الورقة لم تُقرأ.'); if(d.ai&&d.vfail) warn.push('لم تكتمل مراجعة النتائج عند الحفظ.'); }
+  if(d.id){ v=labs.find(x=>x.id===d.id); if(!v){ btn.disabled=false; return alertBox('خطأ','لم تعد الزيارة موجودة.'); } v.t=t; v.lab=(d.lab||'').trim().slice(0,60); v.tests=tests; v.warn=warn; v.updated=now; }
   else{
-    v={id:uid(), t, lab:(d.lab||'').trim().slice(0,60), tests, sum:null, files:[], created:now, updated:now, ai:d.ai};
+    v={id:uid(), t, lab:(d.lab||'').trim().slice(0,60), tests, warn, sum:null, files:[], created:now, updated:now, ai:d.ai};
     let n=0;
     for(const f of d.files){
       try{ const blob=f.type==='pdf'?f.blob:await resizeToBlob(f.blob,1800,0.78); if(await PhotoDB.put(fileKey(v.id,n),blob)) v.files.push({k:f.type==='pdf'?'pdf':'img',n}); }catch(er){}
@@ -2850,7 +3221,8 @@ let cmpA=null, cmpB=null, cmpAll=false;
 function openCompare(a,b){ cmpA=a; cmpB=b; cmpAll=false; goSub('lab-compare'); }
 function renderCompare(){
   const P=$('v-lab-compare'); const A=labs.find(x=>x.id===cmpA), B=labs.find(x=>x.id===cmpB);
-  const opt=sel=>labs.map(v=>'<option value="'+escapeHtml(v.id)+'"'+(v.id===sel?' selected':'')+'>'+fDate(v.t)+(v.lab?' · '+escapeHtml(v.lab):'')+'</option>').join('');
+  const opt=sel=>labs.map(v=>'<option value="'+escapeHtml(v.id)+'"'+(v.id===sel?' selected':'')+'>'+escapeHtml(visitDate(v))+'</option>').join('');
+  setCbar('مقارنة زيارتين');
   let h='<div class="top"><div class="wrap">'+subBar('مقارنة زيارتين','')+
     '<div class="fld"><label><span class="l">السابقة</span><select id="cmpA" class="fin">'+opt(cmpA)+'</select></label><label><span class="l">الحالية</span><select id="cmpB" class="fin">'+opt(cmpB)+'</select></label></div>';
   if(!A||!B||A.id===B.id){ P.innerHTML=h+'</div></div><div class="wrap"><div class="card empty">اختر زيارتين مختلفتين.</div></div>'; bindCmp(); return; }
@@ -2873,9 +3245,9 @@ function cmpRow(x,cls){
   const t=x.t||x.p, p=x.p;
   const pv=x.t&&p?inUnit(p,x.t):null;
   let df='';
-  if(x.t&&p&&pv!=null&&Number.isFinite(x.t.val)){ const d=x.t.val-pv; if(Math.abs(d)>1e-9) df='<span class="df" style="color:'+(cls==='imp'?ST.ok.c:cls==='wor'?ST.hi.c:'var(--muted)')+'">'+(d>0?I('aup','xs'):I('adn','xs'))+'<span class="num">'+fmtN(Math.abs(d))+'</span></span>'; }
+  if(x.t&&p&&pv!=null&&Number.isFinite(x.t.val)){ const d=x.t.val-pv; if(Math.abs(d)>1e-9) df='<span class="df" style="color:'+(cls==='imp'?ST.ok.c:cls==='wor'?ST.hi.c:'var(--muted)')+'">'+(d>0?I('aup','xs'):I('adn','xs'))+'<span class="num">'+escapeHtml(diffTxt(d,x.t.text||x.t.val,pvTxt(p,x.t)))+'</span></span>'; }
   return '<div class="ct" role="button" tabindex="0" data-key="'+escapeHtml(tKey(t))+'"><div class="nm"><div class="a">'+escapeHtml(tName(t))+'</div>'+(tEn(t)?'<div class="e" dir="ltr">'+escapeHtml(tEn(t))+'</div>':'')+'</div>'+
-    '<span class="o num">'+(p?escapeHtml(pv!=null&&x.t?fmtN(pv):valTxt(p)):'—')+'</span><span class="n2 num" style="color:'+(x.t?labStatus(x.t).c:'inherit')+'">'+(x.t?escapeHtml(valTxt(x.t)):'—')+'</span>'+(df||'<span></span>')+'</div>';
+    '<span class="o num">'+(p?escapeHtml(x.t?pvTxt(p,x.t):valTxt(p)):'—')+'</span><span class="n2 num" style="color:'+(x.t?labStatus(x.t).c:'inherit')+'">'+(x.t?escapeHtml(valTxt(x.t)):'—')+'</span>'+(df||'<span></span>')+'</div>';
 }
 function bindCmp(){
   $('cmpA').onchange=()=>{cmpA=$('cmpA').value; renderCompare();};
@@ -2892,17 +3264,27 @@ function bindCmp(){
 });
 
 /* ---------- تقرير المختبر ---------- */
+/* آخر نتيجة لكل فحص في مجموعة زيارات، مرتبة بالفئة ثم ترتيب المكتبة */
+function latestIn(vs){
+  const m=new Map();
+  vs.slice().sort((a,b)=>b.t-a.t).forEach(v=>v.tests.forEach(t=>{ const k=tKey(t); if(!m.has(k)) m.set(k,{t,v}); }));
+  const ord=x=>CAT_ORDER[tCat(x.t)]*1000+(LIB[x.t.code]?LIB[x.t.code].i:999);
+  return [...m.values()].sort((a,b)=>ord(a)-ord(b)||tName(a.t).localeCompare(tName(b.t),'ar'));
+}
 function labRange(){ const {a,end}=rangeBounds(); return labs.filter(v=>v.t>=a&&v.t<end).sort((x,y)=>y.t-x.t); }
 function labReport(){
   const B=$('rBody'); const vs=labRange();
-  $('rCount').textContent=vs.length?nVisit(vs.length):'';
+  $('rCount').textContent=vs.length?nVisit(vs.length)+' · '+nTest(latestIn(vs).length):'';
   $('rNote').textContent='التصنيف حسب النطاق المكتوب في ورقة المختبر، أو حسب النطاق الشائع إذا لم يُكتب. استرشادي ولا يغني عن استشارة الطبيب.';
   if(!vs.length){ B.innerHTML='<div class="card empty">'+I('calx','lg')+'<p style="margin:8px 0 0">لا توجد نتائج مختبر في هذه الفترة.</p></div>'; return; }
-  const v=vs[0], outs=v.tests.filter(t=>isOut(labStatus(t)));
-  let h='<div class="lch"><b>خارج النطاق</b><i>في زيارة <span class="num">'+fDate(v.t)+'</span></i></div>';
-  h+=outs.length?'<div class="rows">'+outs.map(t=>testRow(t,prevOf(v,t))).join('')+'</div>':'<div class="card" style="color:'+ST.ok.c+'">كل نتائج هذه الزيارة ضمن النطاق.</div>';
+  const L=latestIn(vs), outs=L.filter(x=>isOut(labStatus(x.t)));
+  const row=x=>testRow(x.t,prevOf(x.v,x.t),{date:x.v.t});
+  let h='<div class="lch"><b>خارج النطاق</b><i>آخر نتيجة لكل فحص</i></div>';
+  h+=outs.length?'<div class="rows">'+outs.map(row).join('')+'</div>':'<div class="card" style="color:'+ST.ok.c+'">آخر نتيجة لكل فحص في هذه الفترة ضمن النطاق.</div>';
+  const byCat={}; L.forEach(x=>{(byCat[tCat(x.t)]=byCat[tCat(x.t)]||[]).push(x);});
+  LAB_CATS.forEach(([k,nm])=>{ const a=byCat[k]; if(!a) return; h+='<div class="lch"><b>'+nm+'</b><i>'+nTest(a.length)+'</i></div><div class="rows">'+a.map(row).join('')+'</div>'; });
   h+='<div class="lch"><b>الزيارات في الفترة</b><i>'+nVisit(vs.length)+'</i></div><div class="rows">'+vs.map(x=>{const o=x.tests.filter(t=>isOut(labStatus(t))).length;
-    return '<div class="lt vc" role="button" tabindex="0" data-vid="'+escapeHtml(x.id)+'"><div class="nm"><div class="a">'+escapeHtml(dayName(x.t))+' <span class="num">'+fDate(x.t)+'</span></div><div class="e2">'+(x.lab?escapeHtml(x.lab)+' · ':'')+nTest(x.tests.length)+'</div></div>'+
+    return '<div class="lt vc" role="button" tabindex="0" data-vid="'+escapeHtml(x.id)+'"><div class="nm"><div class="a">'+escapeHtml(dayName(x.t))+' <span class="num">'+fDate(x.t)+'</span></div>'+(x.lab?'<div class="e2"><bdi>'+escapeHtml(x.lab)+'</bdi></div>':'')+'<div class="e2">'+nTest(x.tests.length)+'</div></div>'+
       '<div class="vv"><div class="s" style="color:'+(o?ST.hi.c:ST.ok.c)+'">'+(o?'<span class="num">'+o+'</span> خارج النطاق':'كلها ضمن النطاق')+'</div></div><svg class="i sm chev"><use href="#i-chev"/></svg></div>';}).join('')+'</div>';
   B.innerHTML=h;
 }
@@ -2920,75 +3302,115 @@ function wrapLines(g,text,maxW){
   if(cur) lines.push(cur); return lines;
 }
 function makeLabPdf(vs){
-  vs=vs.slice().sort((a,b)=>b.t-a.t); const v=vs[0];
+  vs=vs.slice().sort((a,b)=>b.t-a.t); const v=vs[0], multi=vs.length>1;
   const PW=595.28, PH=841.89, S=2, W=Math.round(PW*S), H=Math.round(PH*S), M=36*S, CW=W-2*M;
   const ff=getComputedStyle(document.body).fontFamily;
   const font=(sz,b)=>(b?'600 ':'400 ')+(sz*S)+'px '+ff;
   const bottom=H-M-26*S; const pages=[]; let c,g,y;
   const fit=(t,maxW)=>{ t=String(t); if(g.measureText(t).width<=maxW) return t; while(t.length>1&&g.measureText(t+'…').width>maxW) t=t.slice(0,-1); return t+'…'; };
-  const head=vs.length===1?('الزيارة: '+fDate(v.t)+(v.lab?' · '+v.lab:'')):('الفترة: '+fDate(vs[vs.length-1].t)+' – '+fDate(v.t)+' · '+nVisit(vs.length)+'، والجدول لآخرها ('+fDate(v.t)+')');
+  /* نص في خلية: يصغر الخط حتى 7.5 قبل القص */
+  const cellText=(t,maxW,sz,b)=>{ t=String(t); let z=sz; g.font=font(z,b); while(g.measureText(t).width>maxW&&z>7.5){ z-=0.5; g.font=font(z,b); } return fit(t,maxW); };
+  /* أجزاء متتالية من اليمين لليسار، كل جزء باتجاهه (حتى لا تنقلب الأقواس والأرقام) */
+  const segs=(arr,xr,yy,maxW)=>{ let x=xr; const lim=xr-maxW;
+    arr.forEach(sg=>{ if(!sg||!sg.t) return; g.font=sg.f; g.fillStyle=sg.c||'#16161D'; let t=String(sg.t);
+      const room=x-lim; if(room<12*S) return; t=fit(t,room); const w=g.measureText(t).width;
+      g.direction=sg.d||'rtl'; g.textAlign=sg.d==='ltr'?'left':'right'; g.fillText(t,sg.d==='ltr'?x-w:x,yy); g.direction='rtl'; x-=w+(sg.gap!=null?sg.gap:6*S); }); g.textAlign='right'; };
+  const L=latestIn(vs), outs=L.filter(x=>isOut(labStatus(x.t)));
+  const dd=t=>dayName(t)+' '+fDate(t);
+  const head=multi?('الفترة: '+fDate(vs[vs.length-1].t)+' – '+fDate(v.t)+' · '+nVisit(vs.length)+' · '+nTest(L.length)+'، لكل فحص آخر نتيجة في الفترة'):('الزيارة: '+dd(v.t));
   const newPage=()=>{ c=document.createElement('canvas'); c.width=W; c.height=H; g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.direction='rtl'; g.textBaseline='middle'; pages.push(c);
-    if(pages.length>1){ g.textAlign='right'; g.fillStyle='#231F5C'; g.font=font(12,true); g.fillText('نتائج المختبر'+(settings.name?' — '+settings.name:'')+' · '+fDate(v.t),W-M,M+8*S); y=M+26*S; } else y=M; };
+    if(pages.length>1){ g.textAlign='right'; g.fillStyle='#231F5C'; g.font=font(12,true); g.fillText('نتائج المختبر'+(settings.name?' — '+settings.name:'')+' · '+(multi?fDate(vs[vs.length-1].t)+' – ':'')+fDate(v.t),W-M,M+8*S); y=M+26*S; } else y=M; };
   const ensure=h=>{ if(y+h>bottom) newPage(); };
   newPage();
-  g.fillStyle='#231F5C'; g.fillRect(M,y,CW,66*S);
+  const hb=(settings.name?82:68)*S;
+  g.fillStyle='#231F5C'; g.fillRect(M,y,CW,hb);
   g.fillStyle='#fff'; g.textAlign='right'; g.font=font(18,true); g.fillText('تقرير نتائج المختبر',W-M-14*S,y+22*S);
-  g.font=font(11); g.fillText(fit((settings.name?'الاسم: '+settings.name+'   ·   ':'')+head,CW-110*S),W-M-14*S,y+47*S);
-  g.textAlign='left'; g.font=font(10); g.fillText('مؤشرات',M+14*S,y+22*S); y+=80*S;
-  const outs=v.tests.filter(t=>isOut(labStatus(t)));
-  g.font=font(10);
-  const outLines=outs.map(t=>{const st=labStatus(t); return {t, st, txt:tName(t)+(tEn(t)?' ('+tEn(t)+')':'')+': '+valTxt(t)+(t.unit?' '+t.unit:'')+' · '+st.l+(fmtRange(t.lo,t.hi)?' · النطاق '+fmtRange(t.lo,t.hi):'')};});
-  const boxH=(outs.length?outs.length*17:17)*S+34*S;
-  ensure(boxH);
-  g.fillStyle=outs.length?'#FDF2F2':'#EEF7F1'; g.fillRect(M,y,CW,boxH);
+  g.textAlign='left'; g.font=font(10); g.fillText('مؤشرات',M+14*S,y+22*S); g.textAlign='right';
+  let hy=y+44*S;
+  if(settings.name){ g.font=font(11); g.fillText(fit('الاسم: '+settings.name,CW-28*S),W-M-14*S,hy); hy+=17*S; }
+  g.font=font(10.5); g.fillStyle='rgba(255,255,255,.88)'; g.fillText(fit(head,CW-28*S),W-M-14*S,hy+(multi&&!settings.name?0:0));
+  if(!multi&&v.lab){ g.font=font(10.5); const w=g.measureText(head).width; segs([{t:'·',f:font(10.5),c:'rgba(255,255,255,.88)'},{t:v.lab,f:font(10.5),c:'rgba(255,255,255,.88)',d:/[؀-ۿ]/.test(v.lab)?'rtl':'ltr'}],W-M-14*S-w-6*S,hy,CW-40*S-w); }
+  y+=hb+14*S;
+  /* مربع خارج النطاق */
+  const lineH=18*S, boxH=(outs.length?outs.length:1)*lineH+34*S;
+  ensure(Math.min(boxH,bottom-y));
+  const drawBoxBg=(top,h)=>{ g.fillStyle=outs.length?'#FDF2F2':'#EEF7F1'; g.fillRect(M,top,CW,h); };
+  drawBoxBg(y,Math.min(boxH,bottom-y+4*S));
   g.fillStyle=outs.length?'#991B1B':'#166534'; g.textAlign='right'; g.font=font(12,true);
-  g.fillText(outs.length?'خارج النطاق ('+outs.length+')':'كل النتائج ضمن النطاق',W-M-12*S,y+16*S);
-  let yy=y+36*S;
-  outLines.forEach(o=>{ g.fillStyle=o.st.c; g.beginPath(); g.arc(W-M-16*S,yy,3.5*S,0,Math.PI*2); g.fill(); g.fillStyle='#16161D'; g.font=font(10); g.fillText(fit(o.txt,CW-40*S),W-M-26*S,yy); yy+=17*S; });
-  if(!outs.length){ g.fillStyle='#16161D'; g.font=font(10); g.fillText('لا توجد نتائج خارج النطاق المرجعي في هذه الزيارة.',W-M-12*S,yy); }
-  y+=boxH+14*S;
-  const cols=[['الفحص',168],['النتيجة',58],['الوحدة',66],['النطاق',78],['التصنيف',76]]; const used=cols.reduce((s,x)=>s+x[1],0)*S; cols.push(['السابقة',(CW-used)/S]);
+  g.fillText(outs.length?'خارج النطاق ('+outs.length+')'+(multi?' · آخر نتيجة لكل فحص':''):(multi?'آخر نتيجة لكل فحص ضمن النطاق':'كل النتائج ضمن النطاق'),W-M-12*S,y+16*S);
+  y+=36*S;
+  if(!outs.length){ g.fillStyle='#16161D'; g.font=font(10); g.fillText(multi?'لا توجد نتائج خارج النطاق المرجعي في آخر نتائج هذه الفترة.':'لا توجد نتائج خارج النطاق المرجعي في هذه الزيارة.',W-M-12*S,y); y+=lineH; }
+  outs.forEach(x=>{
+    if(y+lineH>bottom){ newPage(); drawBoxBg(y-10*S,Math.min((outs.length)*lineH+10*S,bottom-y+10*S)); }
+    const t=x.t, st=labStatus(t), r=fmtRange(t.lo,t.hi);
+    g.fillStyle=st.c; g.beginPath(); g.arc(W-M-16*S,y,3.5*S,0,Math.PI*2); g.fill();
+    segs([{t:tName(t),f:font(10,true)},{t:tEn(t),f:font(9),c:'#6B6B76',d:'ltr'},{t:valTxt(t)+(t.unit?' '+t.unit:''),f:font(10,true),c:st.c,d:'ltr'},{t:st.l,f:font(10),c:st.c},
+      r?{t:'النطاق',f:font(9),c:'#6B6B76',gap:4*S}:null, r?{t:r,f:font(9),c:'#6B6B76',d:'ltr'}:null, multi?{t:dd(x.v.t),f:font(9),c:'#6B6B76'}:null],W-M-26*S,y,CW-36*S);
+    y+=lineH; });
+  y+=10*S;
+  /* الجدول */
+  const cols=[['الفحص',140],['النتيجة',50],['الوحدة',76],['النطاق',66],['التصنيف',64]];
+  if(multi) cols.push(['التاريخ',52]);
+  const used=cols.reduce((sm,x)=>sm+x[1],0)*S; cols.push(['السابقة',(CW-used)/S]);
   const rowH=19*S;
   const hdr=()=>{ g.fillStyle='#231F5C'; g.fillRect(M,y,CW,rowH); g.fillStyle='#fff'; g.font=font(9.5,true); g.textAlign='right'; let cx=W-M; cols.forEach(cl=>{g.fillText(cl[0],cx-5*S,y+rowH/2); cx-=cl[1]*S;}); y+=rowH; };
-  const byCat={}; v.tests.forEach(t=>{(byCat[tCat(t)]=byCat[tCat(t)]||[]).push(t);});
+  const byCat={}; L.forEach(x=>{(byCat[tCat(x.t)]=byCat[tCat(x.t)]||[]).push(x);});
   let first=true;
-  LAB_CATS.forEach(([k,nm])=>{ const a=byCat[k]; if(!a) return; a.sort((x,z)=>(LIB[x.code]?LIB[x.code].i:999)-(LIB[z.code]?LIB[z.code].i:999));
+  LAB_CATS.forEach(([k,nm])=>{ const a=byCat[k]; if(!a) return;
     ensure(rowH*3+8*S); if(first){ hdr(); first=false; }
     g.fillStyle='#EEEDF7'; g.fillRect(M,y,CW,rowH); g.fillStyle='#231F5C'; g.font=font(10,true); g.textAlign='right'; g.fillText(nm,W-M-5*S,y+rowH/2); y+=rowH;
-    a.forEach((t,ri)=>{
+    a.forEach((x,ri)=>{
       if(y+rowH>bottom){ newPage(); hdr(); }
       if(ri%2){ g.fillStyle='#F7F7F9'; g.fillRect(M,y,CW,rowH); }
-      const st=labStatus(t), p=prevOf(v,t); let cx=W-M;
-      const pv=p?inUnit(p.t,t):null;
-      const cells=[tName(t)+(tEn(t)?'  '+tEn(t):''), valTxt(t), t.unit||'', fmtRange(t.lo,t.hi)||'—', st.l, p?((pv!=null?fmtN(pv):valTxt(p.t))+'  ('+fDM(p.v.t)+'/'+String(new Date(p.v.t).getFullYear()).slice(2)+')'):'—'];
+      const t=x.t, st=labStatus(t), p=prevOf(x.v,t); let cx=W-M;
+      const yy2=String(new Date(x.v.t).getFullYear()).slice(2);
+      const cells=[tName(t)+(tEn(t)?'  '+tEn(t):''), valTxt(t), t.unit||'', fmtRange(t.lo,t.hi)||'—', st.l];
+      if(multi) cells.push(fDM(x.v.t)+'/'+yy2);
+      cells.push(p?(pvTxt(p.t,t)+'  ('+fDM(p.v.t)+'/'+String(new Date(p.v.t).getFullYear()).slice(2)+')'):'—');
+      const last=cells.length-1;
       cells.forEach((tx,k2)=>{ const cw=cols[k2][1]*S;
-        if(k2===4){ g.fillStyle=st.c; g.beginPath(); g.arc(cx-8*S,y+rowH/2,3.5*S,0,Math.PI*2); g.fill(); g.fillStyle=st.c; g.font=font(9.5,true); g.textAlign='right'; g.fillText(fit(tx,cw-20*S),cx-15*S,y+rowH/2); }
-        else{ g.font=k2===1?font(10,true):font(9.5); g.fillStyle=k2===5?'#6B6B76':k2===1?st.c:'#16161D'; g.textAlign='right'; g.direction=(k2===0||k2===4)?'rtl':'ltr'; g.fillText(fit(tx,cw-10*S),cx-5*S,y+rowH/2); g.direction='rtl'; }
+        if(k2===4){ g.fillStyle=st.c; g.beginPath(); g.arc(cx-8*S,y+rowH/2,3.5*S,0,Math.PI*2); g.fill(); const tt=cellText(tx,cw-20*S,9.5,true); g.fillStyle=st.c; g.textAlign='right'; g.fillText(tt,cx-15*S,y+rowH/2); }
+        else{ const b=k2===1; const tt=cellText(tx,cw-10*S,b?10:9.5,b); g.fillStyle=k2===last?'#6B6B76':b?st.c:'#16161D'; g.textAlign='right'; g.direction=k2===0?'rtl':'ltr'; g.fillText(tt,cx-5*S,y+rowH/2); g.direction='rtl'; }
         cx-=cw; });
       g.strokeStyle='#EEEEF2'; g.lineWidth=1; g.beginPath(); g.moveTo(M,y+rowH); g.lineTo(W-M,y+rowH); g.stroke(); y+=rowH;
     });
   });
   y+=14*S;
-  const idx=labIndex(); const trend=outs.map(t=>idx.get(tKey(t))).filter(gr=>gr&&gr.hist.filter(h=>h.v.t<=v.t).length>=2);
+  /* رسوم تطور الفحوصات خارج النطاق */
+  const idx=labIndex();
+  const trend=outs.map(x=>{ const gr=idx.get(tKey(x.t)); if(!gr) return null; const hist=gr.hist.filter(h=>h.v.t<=x.v.t); if(hist.length<2) return null; return Object.assign({},gr,{hist,last:hist[hist.length-1]}); }).filter(Boolean);
   if(trend.length){
     ensure(24*S+120*S); g.fillStyle='#16161D'; g.font=font(12,true); g.textAlign='right'; g.fillText('تطور الفحوصات خارج النطاق',W-M,y+8*S); y+=22*S;
-    const cw2=(CW-10*S)/2, ch=112*S;
-    trend.forEach((gr,i)=>{ const gg=Object.assign({},gr,{hist:gr.hist.filter(h=>h.v.t<=v.t)}); gg.last=gg.hist[gg.hist.length-1];
+    const cw2=(CW-10*S)/2, ch=120*S;
+    trend.forEach((gg,i)=>{
       if(i%2===0) ensure(ch+10*S);
       const cxp=i%2===0?W-M-cw2:M;
       drawLabChart(g,cxp,y,cw2,ch,gg,8.5*S,tName(gg.last.t)+(gg.last.t.unit?' ('+gg.last.t.unit+')':''));
-      g.strokeStyle='#E6E6EC'; g.lineWidth=S; g.strokeRect(cxp,y,cw2,ch);
+      g.direction='rtl'; g.strokeStyle='#E6E6EC'; g.lineWidth=S; g.strokeRect(cxp,y,cw2,ch);
       if(i%2===1||i===trend.length-1) y+=ch+10*S; });
     y+=6*S;
   }
-  if(v.sum){
-    g.font=font(10.5); const lines=wrapLines(g,v.sum.text,CW-24*S), al=v.sum.ask?wrapLines(g,'تسأل الطبيب عن: '+v.sum.ask,CW-24*S):[];
-    const bh=(lines.length+al.length)*16*S+52*S; ensure(bh);
-    g.fillStyle='#F4F4F7'; g.fillRect(M,y,CW,bh); g.fillStyle='#16161D'; g.textAlign='right'; g.font=font(12,true);
-    g.fillText('ملخص الزيارة ('+(v.sum.prov||'ذكاء اصطناعي')+')',W-M-12*S,y+16*S);
-    let ly=y+36*S; g.font=font(10.5); lines.concat(al).forEach(l=>{ g.fillText(l,W-M-12*S,ly); ly+=16*S; });
-    g.fillStyle='#6B6B76'; g.font=font(8.5); g.fillText('ملخص استرشادي بالذكاء الاصطناعي، وليس تشخيصاً ولا وصفة علاج.',W-M-12*S,ly+2*S);
-    y+=bh+10*S;
+  /* ملخص الزيارة */
+  const sv=vs.find(x=>x.sum);
+  if(sv && (!multi || sv===v)){
+    const lh=16*S, X0=W-M-12*S, TW=CW-24*S;
+    const para=(text,f,col,ind)=>{ g.font=f; wrapLines(g,text,TW-(ind||0)).forEach(l=>{ ensure(lh); g.font=f; g.fillStyle=col||'#16161D'; g.textAlign='right'; g.fillText(l,X0-(ind||0),y); y+=lh; }); };
+    const headL=(t,col)=>{ ensure(lh*2); y+=4*S; g.font=font(11,true); g.fillStyle=col||'#16161D'; g.textAlign='right'; g.fillText(t,X0,y); y+=lh; };
+    ensure(60*S); g.fillStyle='#231F5C'; g.fillRect(M,y,CW,2*S); y+=14*S;
+    g.font=font(12,true); g.fillStyle='#16161D'; g.textAlign='right'; g.fillText('ملخص الزيارة'+(multi?' '+fDate(sv.t):'')+' ('+(sv.sum.prov||'ذكاء اصطناعي')+')',X0,y); y+=20*S;
+    para(sv.sum.text,font(10.5),'#16161D');
+    const SL=sumLists(sv);
+    const chg=(x,col)=>{ ensure(lh); segs([{t:tName(x.t),f:font(10.5)},{t:pvTxt(x.p.t,x.t)+'  →  '+valTxt(x.t),f:font(10.5,true),c:col,d:'ltr'}],X0-10*S,y,TW-10*S); y+=lh; };
+    if(SL.imp.length){ headL('تحسّن','#166534'); SL.imp.forEach(x=>chg(x,ST.ok.c)); }
+    if(SL.wor.length){ headL('ساء','#991B1B'); SL.wor.forEach(x=>chg(x,ST.hi.c)); }
+    const O=sumOuts(sv);
+    if(O.length){ headL('معنى النتائج خارج النطاق');
+      O.forEach(({t,o})=>{ const st=labStatus(t); ensure(lh*2); segs([{t:tName(t),f:font(10.5,true)},{t:valTxt(t),f:font(10.5,true),c:st.c,d:'ltr'},{t:st.l,f:font(10.5),c:st.c}],X0-10*S,y,TW-10*S); y+=lh;
+        if(o.m) para(o.m,font(10),'#4A4A55',10*S); if(o.e) para('إذا استمرت: '+o.e,font(10),'#4A4A55',10*S); y+=3*S; }); }
+    if(sv.sum.qs&&sv.sum.qs.length){ headL('تسأل الطبيب عن');
+      sv.sum.qs.forEach((q,i)=>{ ensure(lh); g.font=font(10.5); g.fillStyle='#16161D'; g.textAlign='right'; g.fillText((i+1)+'.',X0,y); para(q,font(10.5),'#16161D',16*S); }); }
+    else if(sv.sum.ask) para('تسأل الطبيب عن: '+sv.sum.ask,font(10.5),'#16161D');
+    y+=4*S; ensure(lh); g.fillStyle='#6B6B76'; g.font=font(8.5); g.textAlign='right'; g.fillText('ملخص استرشادي بالذكاء الاصطناعي، وليس تشخيصاً ولا وصفة علاج.',X0,y); y+=lh;
   }
   const gen=Date.now(), out=[];
   pages.forEach((cv,pi)=>{ const g2=cv.getContext('2d'); g2.direction='rtl'; g2.textBaseline='middle'; g2.fillStyle='#8A8A94'; g2.font=font(8); g2.textAlign='right';
