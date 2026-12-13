@@ -256,6 +256,128 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + var(--sab));z-index:90;background:#16161D;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s var(--ease);pointer-events:none;width:max-content;max-width:90vw;text-align:center;line-height:1.6}
 .toast.show{opacity:1}
 
+
+/* المختبر */
+.hl{font-size:24px;font-weight:500;margin-top:2px;line-height:1.4}
+.sub{font-size:14px;color:rgba(255,255,255,.8);margin-top:4px;line-height:1.6}
+.lsearch{position:relative;margin-top:14px}
+.lsearch>.i{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--muted);width:18px;height:18px;pointer-events:none}
+.lsearch input{width:100%;height:48px;border:1.5px solid transparent;border-radius:12px;background:var(--card);padding-inline:42px 48px;-webkit-appearance:none;appearance:none}
+.lsearch input:focus{outline:none;border-color:var(--navy)}
+.lsearch input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.lsearch .clr{position:absolute;inset-inline-end:2px;top:2px;width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.sw2{display:flex;gap:2px;padding:3px;border-radius:10px;background:#E6E6EE;margin-top:12px}
+.sw2 button{flex:1;height:40px;border-radius:8px;font-size:15px;font-weight:500;color:var(--text2)}
+.sw2 button.on{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.lch{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:20px 4px 8px}
+.lch b{font-size:18px;font-weight:600}
+.lch i{font-style:normal;font-size:14px;color:var(--muted)}
+.lt{display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:64px;border-top:1px solid var(--line2);cursor:pointer}
+.rows>.lt:first-child,.att .atth+.lt{border-top:0}
+.lt:active,.ct[role=button]:active,.hr[role=button]:active{background:#F4F4F7}
+.lt .nm,.ct .nm{flex:1;min-width:0}
+.lt .a,.ct .a,.er .a{font-size:16px;font-weight:500;line-height:1.45;overflow-wrap:anywhere}
+.lt .e,.ct .e,.er .e{font-size:12px;color:var(--muted);direction:ltr;text-align:right;overflow-wrap:anywhere}
+.lt .e2{font-size:13px;color:var(--muted);margin-top:2px}
+.lt .vv{text-align:left;flex:none;max-width:52%}
+.lt .lv{font-size:20px;font-weight:500;line-height:1.3;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.lt .lv small{font-size:12px;font-weight:400;color:var(--muted);margin-inline-start:4px}
+.lt .s{font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:2px;flex-wrap:wrap}
+.lt .pv{color:var(--muted);font-weight:400;display:inline-flex;align-items:center;gap:1px;direction:ltr}
+.lt .chev{color:#C3C3CC;transform:rotate(90deg);flex:none}
+.i.xs{width:14px;height:14px}
+.spark{width:56px;height:24px;flex:none}
+.att{margin-top:14px}
+.atth{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px 4px}
+.atth b{font-size:16px;font-weight:600}
+.atth i{font-style:normal;font-size:13px;color:var(--muted)}
+/* رأس الصفحات الداخلية */
+.sh{display:flex;align-items:center;gap:10px;padding:12px 0 4px}
+.sh h2{font-size:20px;font-weight:600;margin:0;flex:1;min-width:0;line-height:1.4;overflow-wrap:anywhere}
+.sh .e2{font-size:14px;color:rgba(255,255,255,.72);flex:none;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.bk .i{transform:rotate(-90deg)}
+.tst{font-size:15px;font-weight:500;margin-top:4px;line-height:1.6}
+.nb{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.16);margin-top:16px}
+.nb .n{position:absolute;top:0;bottom:0;background:rgba(120,225,165,.6);border-radius:4px}
+.nb .m{position:absolute;top:-5px;width:4px;height:18px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px var(--navy)}
+.nbl{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.7);margin-top:8px}
+.hr{cursor:pointer}
+.vbtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.vbtns .btn{flex:1;min-height:46px;font-size:15px;padding:0 10px;white-space:nowrap}
+.vbtns .vb1{background:#fff;color:var(--navy);flex:1.4}
+.vbtns .vb2{background:rgba(255,255,255,.14)}
+.sumc p{margin:0;font-size:15px;line-height:1.9;color:var(--text2)}
+.sumc b{font-weight:500;color:var(--text)}
+.sumc .fn{font-size:12px;color:var(--muted);margin-top:8px}
+.vfiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.vf{aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--card);padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.vf img{width:100%;height:100%;object-fit:cover}
+.pdfic{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--navy)}
+.pdfic .i{width:28px;height:28px}
+.btn.dangerT{color:#C81E1E}
+/* المراجعة */
+body.noNav nav.bar{display:none}
+.fld{display:flex;gap:8px;margin-top:14px}
+.fld>label{flex:1;min-width:0;background:rgba(255,255,255,.10);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.fld .l{font-size:12px;color:rgba(255,255,255,.7)}
+.fld .dwrap{height:30px}
+.fld .dshow{background:none;justify-content:flex-start;font-size:16px}
+.fin{background:transparent;border:0;color:#fff;font-size:16px;height:30px;padding:0;width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+.fin:focus{outline:none}
+.fin::placeholder{color:rgba(255,255,255,.5)}
+select.fin option{color:#16161D}
+.tip{font-size:14px;color:var(--text2);background:#FFF6E5;border-radius:12px;padding:10px 14px;margin-top:14px;line-height:1.7}
+.er{padding:12px 14px;border-top:1px solid var(--line2)}
+.erows .er:first-child{border-top:0}
+.er.warn{background:#FFF9EE}
+.er .r1{display:flex;align-items:center;gap:8px}
+.er .nm{flex:1;min-width:0}
+.er .vin{width:104px;flex:none;text-align:center;font-size:18px;font-weight:500;direction:ltr;padding:8px 6px}
+.er .ernm{min-height:44px;margin-bottom:2px}
+.er .x{width:40px;height:40px;background:transparent;color:#9A9AA6}
+.er .r2{display:flex;gap:8px;margin-top:8px;align-items:flex-end;flex-wrap:wrap}
+.er .r2 label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted);flex:1;min-width:96px}
+.er .r2 .inp{min-height:40px;padding:6px 10px;font-size:16px}
+.ers{font-size:14px;font-weight:500;min-width:72px;text-align:left;padding-bottom:9px;margin-inline-start:auto}
+.erh{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
+.erh.warnT{color:#8A6300}
+.ersel{margin-top:8px;min-height:44px;font-size:16px}
+.lfoot{position:fixed;left:0;right:0;bottom:0;z-index:31;background:rgba(244,244,247,.97);border-top:1px solid var(--line);padding:10px 0 calc(10px + var(--sab))}
+.lfoot .wrap{display:flex;gap:8px}
+.lfoot .btn{flex:1}
+.lfoot .btn.coral{flex:1.6}
+#v-lab-review{padding-bottom:calc(90px + var(--sab))}
+/* المقارنة */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(52px,auto) minmax(52px,auto) 64px;align-items:center;gap:6px;padding:10px 16px;border-top:1px solid var(--line2);min-height:58px}
+.rows>.ct:first-child{border-top:0}
+.ct[role=button]{cursor:pointer}
+.ct.hd{min-height:0;padding:10px 16px 6px;font-size:12px;color:var(--muted);border-top:0}
+.ct .o{color:var(--muted);text-align:left;font-size:15px}
+.ct .n2{font-weight:500;text-align:left;font-size:16px}
+.ct .o,.ct .n2{overflow-wrap:anywhere;max-width:96px}
+.ct .df{direction:ltr;font-size:13px;font-weight:500;display:flex;align-items:center;gap:2px;justify-content:flex-end}
+/* إضافة النتائج */
+.lafiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin:4px 0 12px}
+.laf{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#F1F1F5;display:flex;align-items:center;justify-content:center}
+.laf img{width:100%;height:100%;object-fit:cover}
+.lan{position:absolute;bottom:4px;inset-inline-start:6px;background:rgba(22,22,29,.7);color:#fff;font-size:12px;border-radius:8px;padding:0 6px}
+.lax{position:absolute;top:2px;inset-inline-end:2px;width:36px;height:36px;border-radius:50%;background:rgba(22,22,29,.65);color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.lagrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.lagrid .btn{flex-direction:column;gap:4px;min-height:72px;font-size:14px;padding:6px}
+.lagrid .btn .i{width:24px;height:24px}
+/* اختيار فحص */
+.pkc{font-size:13px;color:var(--muted);padding:14px 4px 6px;font-weight:500}
+.pki{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 12px;border-radius:12px;text-align:right;font-size:16px}
+.pki:active,.pki:hover{background:#F4F4F7}
+.pki .e{font-size:13px;color:var(--muted)}
+/* عرض الصورة */
+.viewer{position:fixed;inset:0;z-index:76;background:#0E0D1A;display:none;align-items:center;justify-content:center;padding:calc(var(--sat) + 56px) 8px calc(var(--sab) + 16px)}
+.viewer.open{display:flex}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer .x{position:absolute;top:calc(var(--sat) + 8px);inset-inline-end:12px;background:rgba(255,255,255,.16);color:#fff}
+@media (max-width:380px){ .er .vin{width:84px} .ct{grid-template-columns:minmax(0,1fr) minmax(46px,auto) minmax(46px,auto) 56px;padding:10px 12px} .lagrid .btn{font-size:13px} }
+
 @media (max-width:360px){
   .big{font-size:44px}
   .stats .xv{font-size:17px}
@@ -305,6 +427,12 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
   <symbol id="i-calx" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M14 14l-4 4M10 14l4 4"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M8 11H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-aup" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-adn" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-cmp" viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M4 7h4M16 17h4M4 13h4M16 11h4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
   <symbol id="logo" viewBox="0 0 512 512"><rect width="512" height="512" fill="#231F5C"/><g transform="rotate(-90 256 256)" fill="none" stroke-linecap="round" stroke-width="36"><circle cx="256" cy="256" r="152" stroke="#FF6B6B" stroke-dasharray="740 1000"/><circle cx="256" cy="256" r="100" stroke="#4DA3FF" stroke-dasharray="440 1000"/></g><polyline points="204,262 226,262 240,234 262,290 276,256 308,256" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -349,6 +477,12 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
     </div>
   </section>
 
+  <!-- المختبر: الصفحات الداخلية -->
+  <section class="view" id="v-lab-test"></section>
+  <section class="view" id="v-lab-visit"></section>
+  <section class="view" id="v-lab-compare"></section>
+  <section class="view" id="v-lab-review"></section>
+
   <!-- الإعدادات -->
   <section class="view" id="v-settings">
     <div class="top"><div class="wrap"><h1 class="ttl" style="padding-bottom:0">الإعدادات</h1></div></div>
@@ -379,7 +513,7 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
 
     <div class="card">
       <h2>القراءة التلقائية للأرقام</h2>
-      <p class="ptxt">يرسل التطبيق صورة شاشة الجهاز إلى خدمة ذكاء اصطناعي تقرأ الأرقام. اختر الخدمة وأدخل مفتاحها مرة واحدة:</p>
+      <p class="ptxt">يرسل التطبيق صورة شاشة الجهاز أو ورقة المختبر إلى خدمة ذكاء اصطناعي تقرأ الأرقام، ويستخدمها أيضاً لملخص زيارة المختبر. اختر الخدمة وأدخل مفتاحها مرة واحدة:</p>
       <div class="chips" id="sProv" style="margin-bottom:12px">
         <button class="chip" data-p="gemini">Gemini (مجاني)</button>
         <button class="chip" data-p="claude">Claude (مدفوع)</button>
@@ -390,7 +524,7 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
           <li>اضغط <b>Create API key</b>، وإذا طُلب منك مشروع فاختر الموجود أو أنشئ مشروعاً جديداً.</li>
           <li>انسخ المفتاح والصقه هنا، ثم اضغط <b>حفظ واختبار</b>.</li>
         </ol>
-        <p class="ptxt">مجاني. في الباقة المجانية قد تستخدم Google الصور المرسلة لتحسين خدماتها، والصورة لا تحتوي إلا على شاشة الجهاز.</p>
+        <p class="ptxt">مجاني. في الباقة المجانية قد تستخدم Google الصور المرسلة لتحسين خدماتها. صورة الجهاز لا تحتوي إلا على شاشته، أما ورقة المختبر فقد تحتوي على اسمك، فغطّه قبل التصوير إذا أردت.</p>
       </div>
       <div id="pClaude">
         <ol class="steps small">
@@ -447,8 +581,8 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
         <summary>طريقة الاستخدام<svg class="i sm"><use href="#i-chev"/></svg></summary>
         <h3>تسجيل قراءة</h3>
         <p>اضغط زر الكاميرا في وسط الشريط السفلي وصوّر شاشة الجهاز بعد القياس، فيقرأ التطبيق الأرقام ويصنّف القراءة. ولإدخال القراءة بنفسك اضغط «إدخال يدوي»، ومن النافذة نفسها يمكنك اختيار صورة من الألبوم.</p>
-        <h3>الضغط والسكر</h3>
-        <p>في أعلى صفحة السجل تبويبان: الضغط والسكر. زر الكاميرا والإدخال اليدوي يسجّلان في التبويب المفتوح. وتختار التبويبات الظاهرة من «ما الذي تتابعه؟» في الإعدادات.</p>
+        <h3>التبويبات</h3>
+        <p>في أعلى صفحة السجل تبويبات: الضغط والسكر والمختبر. زر الكاميرا والإدخال اليدوي يسجّلان في التبويب المفتوح. وتختار ظهور الضغط والسكر من «ما الذي تتابعه؟» في الإعدادات، والمختبر يظهر دائماً.</p>
         <h3>تصنيف الضغط</h3>
         <p>يُصنَّف الضغط حسب الدليل الأوروبي لارتفاع ضغط الدم 2023: مثالي، وطبيعي، وطبيعي مرتفع، ثم ارتفاع من الدرجة 1 و2 و3. الشريط تحت آخر قراءة يبيّن موقعها بين الدرجات، والعلامة البيضاء مكان القراءة. ومتوسط القياس المنزلي يُعد مرتفعاً من 135/85.</p>
         <h3>تصنيف السكر</h3>
@@ -456,16 +590,21 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
         <h3>القراءات</h3>
         <p>القراءات مجمّعة حسب اليوم، وفوق كل مجموعة اسم اليوم وتاريخه وعدد قراءاته. اضغط أي قراءة لعرض تفاصيلها وصورتها، ولتعديلها أو حذفها.</p>
         <h3>التقرير</h3>
-        <p>اختر الفترة من الأزرار أو من التاريخين، ثم صدّر تقرير PDF للطبيب أو ملف Excel. التقرير يخص التبويب المفتوح: الضغط أو السكر.</p>
+        <p>اختر الفترة من الأزرار أو من التاريخين، ثم صدّر تقرير PDF للطبيب أو ملف Excel. التقرير يخص التبويب المفتوح: الضغط أو السكر أو المختبر.</p>
         <p>في رسم الضغط كل عمود قراءة: أسفله الانبساطي وأعلاه الانقباضي، ولونه حسب التصنيف. وإذا زادت القراءات على 60 يصير كل عمود متوسط يوم. والنبض في رسم مستقل تحته.</p>
+        <h3>المختبر</h3>
+        <p>في تبويب «المختبر» اضغط زر الكاميرا وصوّر ورقة النتائج صفحة صفحة، أو اختر صورها من الألبوم، أو اختر ملف PDF، ثم اضغط «اقرأ النتائج». يقرأ التطبيق كل الفحوصات ويعرضها في صفحة «مراجعة النتائج» لتطابقها مع الورقة وتصحح أي خطأ قبل الحفظ. ولإدخالها بنفسك اضغط «إدخال يدوي» ثم «إضافة فحص».</p>
+        <p>الصفحة الأولى للمختبر تعرض الفحوصات مجمّعة بالفئات (الدهون، والسكر، والكلى، والكبد، وغيرها)، مع آخر نتيجة وتصنيفها، والسهم يبيّن هل زادت أو نقصت عن النتيجة السابقة. وفي الأعلى مربع «خارج النطاق» للفحوصات التي تحتاج انتباهاً في آخر زيارة. وابحث عن أي فحص بالعربي أو الإنجليزي.</p>
+        <p>اضغط أي فحص لعرض رسم تطوره والنطاق الطبيعي وشرح مبسط له. ومن «الزيارات» تفتح أي زيارة، وفيها زر «ملخص الزيارة» الذي يكتب بالذكاء الاصطناعي ما تحسّن وما ساء وما تسأل عنه الطبيب، وزر «مقارنة» بين زيارتين، وزر تقرير PDF للطبيب.</p>
+        <p>التصنيف حسب النطاق المكتوب في ورقة المختبر، وإذا لم يُكتب فحسب النطاق الشائع في مكتبة التطبيق. والسكر التراكمي يُصنَّف حسب الجمعية الأمريكية للسكري ADA.</p>
         <h3>تنبيه</h3>
-        <p>التصنيف استرشادي ولا يغني عن استشارة الطبيب.</p>
+        <p>التصنيف والملخص استرشاديان ولا يغنيان عن استشارة الطبيب.</p>
       </details>
     </div>
 
     <div class="card">
       <h2>حذف البيانات</h2>
-      <button class="btn danger" id="bWipe" style="width:100%"><svg class="i"><use href="#i-trash"/></svg>حذف كل القراءات</button>
+      <button class="btn danger" id="bWipe" style="width:100%"><svg class="i"><use href="#i-trash"/></svg>حذف كل البيانات</button>
     </div>
     <p class="ver">مؤشرات · الإصدار <span class="num" id="appVer"></span></p>
     </div>
@@ -556,6 +695,41 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
   </div>
 </div>
 
+<!-- إضافة نتائج مختبر -->
+<div class="sheet" id="labAdd">
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="ph"><h3>نتائج مختبر جديدة</h3><button class="x" id="laClose" aria-label="إغلاق"><svg class="i sm"><use href="#i-x"/></svg></button></div>
+    <p class="ptxt" id="laHint" style="font-size:15px"></p>
+    <div class="lafiles hide" id="laFiles"></div>
+    <div class="lagrid">
+      <button class="btn" id="laCam"><svg class="i"><use href="#i-camera"/></svg>تصوير صفحة</button>
+      <button class="btn light" id="laGal"><svg class="i"><use href="#i-photo"/></svg>من الصور</button>
+      <button class="btn light" id="laPdf"><svg class="i"><use href="#i-doc"/></svg>ملف PDF</button>
+    </div>
+    <div class="status" id="laStatus"></div>
+    <button class="btn coral hide" id="laRead" style="width:100%;margin-top:12px"><svg class="i"><use href="#i-scan"/></svg>اقرأ النتائج</button>
+    <button class="btn ghost" id="laManual" style="width:100%;margin-top:8px"><svg class="i"><use href="#i-pencil"/></svg>إدخال النتائج بنفسي</button>
+    <p class="ptxt" style="margin:12px 0 0">ورقة المختبر فيها غالباً اسمك ورقم ملفك، وتُرسل إلى الخدمة المختارة في الإعدادات لقراءة الأرقام. يمكنك تغطية بياناتك الشخصية قبل التصوير.</p>
+    <button class="btn ghost" id="laCancel" style="width:100%;margin-top:12px">إلغاء</button>
+  </div>
+</div>
+<input type="file" id="laCamIn" accept="image/*" capture="environment" class="hide">
+<input type="file" id="laGalIn" accept="image/*" multiple class="hide">
+<input type="file" id="laPdfIn" accept="application/pdf,.pdf" class="hide">
+
+<!-- اختيار فحص -->
+<div class="sheet" id="labPick">
+  <div class="panel">
+    <div class="grab"></div>
+    <div class="ph"><h3>إضافة فحص</h3><button class="x" id="pkClose" aria-label="إغلاق"><svg class="i sm"><use href="#i-x"/></svg></button></div>
+    <div class="lsearch" style="margin-top:0"><svg class="i"><use href="#i-search"/></svg><input id="pkQ" type="search" placeholder="ابحث بالعربي أو الإنجليزي" autocomplete="off" aria-label="ابحث عن فحص" style="border-color:#E2E2E8"><button type="button" class="clr hide" id="pkQx" aria-label="مسح البحث"><svg class="i sm"><use href="#i-x"/></svg></button></div>
+    <div id="pkList"></div>
+  </div>
+</div>
+
+<div class="viewer" id="viewer"><img id="vwImg" alt=""><button class="x" id="vwClose" aria-label="إغلاق"><svg class="i sm"><use href="#i-x"/></svg></button></div>
+
 <div class="cropper" id="cropper">
   <div class="ctop"><span>اسحب الزوايا لتحديد الجهاز</span></div>
   <div class="cstage" id="cStage"><div class="cbox" id="cBox"><img id="cImg" alt=""><div class="crect" id="cRect">
@@ -572,7 +746,7 @@ details.guide-box[open] summary .i{transform:rotate(180deg)}
 
 <script>
 'use strict';
-const APP_VERSION = '5.2';
+const APP_VERSION = '6.0';
 const APP_URL = 'https://khalidmaz.github.io/daghti/';
 const LS_REC = 'daghti.records.v1';
 const LS_SUG = 'daghti.sugar.v1';
@@ -619,7 +793,7 @@ function saveSugars(){ sugars.sort((a,b)=>b.t-a.t); return saveJSON(LS_SUG, suga
 records.sort((a,b)=>b.t-a.t); sugars.sort((a,b)=>b.t-a.t);
 
 /* التبويبات حسب الحالة */
-const tabs=()=>settings.cond==='bp'?['bp']:settings.cond==='dm'?['su']:['bp','su'];
+const tabs=()=>(settings.cond==='bp'?['bp']:settings.cond==='dm'?['su']:['bp','su']).concat('lab');
 let tab = tabs().includes(settings.tab)?settings.tab:tabs()[0];
 const dmMode=()=>settings.cond==='dm'||settings.cond==='both';
 /* IndexedDB للصور */
@@ -772,18 +946,20 @@ let curView='home';
 function showView(v){
   curView=v;
   document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active', e.id==='v-'+v));
-  document.querySelectorAll('nav.bar button[data-v]').forEach(b=>b.classList.toggle('active', b.dataset.v===v));
+  const nv=/^lab-/.test(v)?'home':v;
+  document.querySelectorAll('nav.bar button[data-v]').forEach(b=>b.classList.toggle('active', b.dataset.v===nv));
+  document.body.classList.toggle('noNav', v==='lab-review');
   if(v==='home') renderHome();
   if(v==='report') renderReport();
   if(v==='settings') renderSettings();
   window.scrollTo(0,0);
 }
-document.querySelectorAll('nav.bar button[data-v]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.v)));
+document.querySelectorAll('nav.bar button[data-v]').forEach(b=>b.addEventListener('click',()=>{ navStack=[]; showView(b.dataset.v); }));
 
 function renderSeg(id){
   const el=$(id), t=tabs();
   el.classList.toggle('hide', t.length<2);
-  el.innerHTML=t.map(k=>'<button type="button" data-t="'+k+'" class="'+(k===tab?'on':'')+'" aria-pressed="'+(k===tab)+'"><i class="dot" style="background:'+(k==='bp'?'#FF6B6B':'#4DA3FF')+'"></i>'+(k==='bp'?'الضغط':'السكر')+'</button>').join('');
+  el.innerHTML=t.map(k=>'<button type="button" data-t="'+k+'" class="'+(k===tab?'on':'')+'" aria-pressed="'+(k===tab)+'">'+(k==='lab'?'المختبر':'<i class="dot" style="background:'+(k==='bp'?'#FF6B6B':'#4DA3FF')+'"></i>'+(k==='bp'?'الضغط':'السكر'))+'</button>').join('');
 }
 function setTab(t){
   if(!tabs().includes(t)) return;
@@ -839,6 +1015,8 @@ const nRead=(n)=>n===1?'قراءة واحدة':n===2?'قراءتان':n+(n>=3&&n
 function renderHome(){
   $('hdrName').textContent = settings.name||'';
   renderSeg('segHome');
+  $('navCam').setAttribute('aria-label', tab==='lab'?'إضافة نتائج مختبر':'تصوير الجهاز');
+  if(tab==='lab') return homeLab();
   if(tab==='su') homeSugar(); else homeBP();
 }
 function homeBP(){
@@ -877,8 +1055,8 @@ function homeSugar(){
   $('list').innerHTML=dayGroups(sugars,rowSU);
 }
 $('rBody').addEventListener('click',e=>{const el=e.target.closest('.row'); if(el) openDetail(el.dataset.k, el.dataset.id);});
-$('list').addEventListener('click',e=>{const el=e.target.closest('.row'); if(el) openDetail(el.dataset.k, el.dataset.id);});
-$('list').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ') return; const el=e.target.closest('.row'); if(el){e.preventDefault(); openDetail(el.dataset.k, el.dataset.id);}});
+$('list').addEventListener('click',e=>{ if(tab==='lab') return onLabListClick(e); const el=e.target.closest('.row'); if(el) openDetail(el.dataset.k, el.dataset.id);});
+$('list').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ') return; const el=e.target.closest(tab==='lab'?'.lt':'.row'); if(el){e.preventDefault(); el.click();}});
 /* ---------- الصور ---------- */
 function loadImage(blob){
   return new Promise((res,rej)=>{const u=URL.createObjectURL(blob);const im=new Image();im.onload=()=>{res({im,u});};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'));};im.src=u;});
@@ -986,10 +1164,10 @@ const PROMPT_SU='This is a photo of a blood glucose meter display (often a seven
  'Respond ONLY with JSON: {"value":number or null,"unit":"mmol" or "mg" or null,"confident":true or false,"box":[ymin,xmin,ymax,xmax] or null}.';
 const promptFor=(kind)=>kind==='su'?PROMPT_SU:PROMPT;
 
-async function gemCall(model, b64, timeoutMs, prompt){
+async function gemCall(model, b64, timeoutMs, prompt, parts){
   prompt=prompt||PROMPT;
   const mk=(mode)=>{const gc={temperature:0,responseMimeType:'application/json'}; if(THINK_MODES[mode]) gc.thinkingConfig=THINK_MODES[mode];
-    return JSON.stringify({contents:[{role:'user',parts:[{text:prompt},{inlineData:{mimeType:'image/jpeg',data:b64}}]}],generationConfig:gc});};
+    return JSON.stringify({contents:[{role:'user',parts:parts||[{text:prompt},{inlineData:{mimeType:'image/jpeg',data:b64}}]}],generationConfig:gc});};
   const map=(settings.gemThinkMap&&typeof settings.gemThinkMap==='object')?settings.gemThinkMap:(settings.gemThinkMap={});
   const order=[map[model],'min','low','b0','none'].filter((m,i,arr)=>m in THINK_MODES && arr.indexOf(m)===i);
   let r;
@@ -1239,9 +1417,9 @@ async function onPicked(file){
 }
 $('camIn').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0]; e.target.value=''; onPicked(f);});
 $('galIn').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0]; e.target.value=''; onPicked(f);});
-const openCam=()=>{pickKind=tab; $('camIn').click();};
+const openCam=()=>{ if(tab==='lab') return openLabAdd(); pickKind=tab; $('camIn').click();};
 $('navCam').onclick=openCam;
-$('navMan').onclick=()=>openEntry({kind:tab});
+$('navMan').onclick=()=>{ if(tab==='lab') return openReview({tests:[]}); openEntry({kind:tab}); };
 $('ePickCam').onclick=()=>{pickKind=entry.kind; $('camIn').click();};
 $('ePickGal').onclick=()=>{pickKind=entry.kind; $('galIn').click();};
 
@@ -1369,7 +1547,11 @@ $('dDel').onclick=async()=>{
 [$('entry'),$('detail')].forEach(s=>s.addEventListener('click',e=>{if(e.target===s){ s.id==='entry'?closeEntry():closeDetail(); }}));
 document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return;
   if($('dlg').classList.contains('open')||$('cropper').classList.contains('open')) return;
-  if($('detail').classList.contains('open')) closeDetail(); else if($('entry').classList.contains('open')) closeEntry(); });
+  if($('viewer').classList.contains('open')) return closeViewer();
+  if($('labPick').classList.contains('open')) return closePicker();
+  if($('labAdd').classList.contains('open')) return closeLabAdd();
+  if($('detail').classList.contains('open')) closeDetail(); else if($('entry').classList.contains('open')) closeEntry();
+  else if(/^lab-/.test(curView)) goBack(); });
 
 /* السحب للأسفل لإغلاق النافذة */
 function sheetDrag(sheet, close){
@@ -1383,11 +1565,12 @@ function sheetDrag(sheet, close){
   });
 }
 sheetDrag($('entry'), closeEntry); sheetDrag($('detail'), closeDetail);
+[$('labAdd'),$('labPick')].forEach(s=>s.addEventListener('click',e=>{ if(e.target===s){ s.id==='labAdd'?closeLabAdd():closePicker(); } }));
 
 /* ---------- التقرير ---------- */
 function setRange(days){
   const to=new Date(); let from;
-  const list=tab==='su'?sugars:records;
+  const list=tab==='su'?sugars:tab==='lab'?labs.slice().sort((a,b)=>b.t-a.t):records;
   if(days>0){from=new Date(); from.setDate(from.getDate()-(days-1));}
   else from=list.length?new Date(list[list.length-1].t):new Date();
   $('rFrom').value=isoDate(from.getTime()); $('rTo').value=isoDate(to.getTime());
@@ -1451,6 +1634,7 @@ function renderReport(){
   if(!$('rFrom').value || rDays!=null) setRange(rDays==null?30:rDays);
   showDates();
   const B=$('rBody');
+  if(tab==='lab') return labReport();
   const su=tab==='su';
   $('rNote').textContent=su?'التصنيف استرشادي حسب الجمعية الأمريكية للسكري ADA، ولا يغني عن استشارة الطبيب.':
     'التصنيف استرشادي حسب الدليل الأوروبي لارتفاع ضغط الدم 2023، ومتوسط القياس المنزلي يُعد مرتفعاً من 135/85. لا يغني عن استشارة الطبيب.';
@@ -1733,6 +1917,7 @@ async function shareOrDownload(blob, name){
 
 const fileStamp=()=>{const {a,b}=rangeBounds();return isoDate(a)+'_'+isoDate(b);};
 $('rPdf').onclick=async()=>{
+  if(tab==='lab') return labPdfFor(labRange(), $('rPdf'));
   const su=tab==='su';
   const {recs}=su?sugarData():reportData(); if(!recs.length) return alertBox('التقرير','لا توجد قراءات في الفترة المختارة.');
   const btn=$('rPdf'), old=btn.innerHTML; btn.disabled=true; btn.textContent='جارٍ التجهيز…';
@@ -1742,6 +1927,8 @@ $('rPdf').onclick=async()=>{
 };
 function csvCell(v){v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 $('rCsv').onclick=async()=>{
+  if(tab==='lab'){ const vs=labRange(); if(!vs.length) return alertBox('التقرير','لا توجد نتائج مختبر في الفترة المختارة.');
+    return shareOrDownload(new Blob([labCsv(vs)],{type:'text/csv'}),'نتائج-المختبر_'+fileStamp()+'.csv'); }
   const su=tab==='su';
   const {recs}=su?sugarData():reportData(); if(!recs.length) return alertBox('التقرير','لا توجد قراءات في الفترة المختارة.');
   let lines;
@@ -1758,10 +1945,10 @@ $('rCsv').onclick=async()=>{
 
 /* ---------- الإعدادات ---------- */
 const COND_INFO={
-  bp:'يظهر تبويب الضغط فقط.',
-  dm:'يظهر تبويب السكر فقط، وتُقارن قراءات السكر بأهداف مريض السكري.',
-  both:'يظهر التبويبان، وتُقارن قراءات السكر بأهداف مريض السكري.',
-  watch:'يظهر التبويبان، وتُصنَّف قراءات السكر حسب الحدود الطبيعية.'
+  bp:'يظهر تبويب الضغط مع المختبر.',
+  dm:'يظهر تبويب السكر مع المختبر، وتُقارن قراءات السكر والسكر التراكمي بأهداف مريض السكري.',
+  both:'تظهر التبويبات الثلاثة، وتُقارن قراءات السكر والسكر التراكمي بأهداف مريض السكري.',
+  watch:'تظهر التبويبات الثلاثة، وتُصنَّف قراءات السكر حسب الحدود الطبيعية.'
 };
 function renderSettings(){
   $('sName').value=settings.name||'';
@@ -1780,7 +1967,7 @@ function renderSettings(){
   $('gemModelBox').classList.toggle('hide', cl || !settings.gemKey);
   fillGemSelect();
   $('sCrop').checked=!!settings.autoCrop; $('sEnh').checked=!!settings.enhance;
-  $('bInfo').textContent='المحفوظ في هذا الجهاز: '+records.length+' قراءة ضغط، و'+sugars.length+' قراءة سكر.';
+  $('bInfo').textContent='المحفوظ في هذا الجهاز: '+records.length+' قراءة ضغط، و'+sugars.length+' قراءة سكر، و'+nVisit(labs.length)+' للمختبر.';
   $('appVer').textContent=APP_VERSION;
 }
 $('sCond').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return;
@@ -1854,7 +2041,7 @@ $('sKeyDel').onclick=async()=>{ if(!await confirmBox('مسح المفتاح','س
 /* مشاركة التطبيق */
 $('bShare').onclick=async()=>{
   const url=(/^https:/.test(location.href) && /github\.io$/.test(location.hostname))?location.origin+location.pathname.replace(/index\.html$/,''):APP_URL;
-  const text='مؤشرات: تطبيق لتسجيل قراءات الضغط والسكر.\nفي الآيفون: افتح الرابط في Safari، ثم اضغط زر المشاركة، واختر «إضافة إلى الشاشة الرئيسية».\nفي أندرويد: افتحه في Chrome، ثم القائمة، واختر «تثبيت التطبيق».';
+  const text='مؤشرات: تطبيق لتسجيل قراءات الضغط والسكر، وحفظ نتائج المختبر ومتابعة تطورها.\nفي الآيفون: افتح الرابط في Safari، ثم اضغط زر المشاركة، واختر «إضافة إلى الشاشة الرئيسية».\nفي أندرويد: افتحه في Chrome، ثم القائمة، واختر «تثبيت التطبيق».';
   if(navigator.share){
     try{ await navigator.share({title:'مؤشرات', text, url}); return; }
     catch(e){ if(e && e.name==='AbortError') return; }
@@ -1869,8 +2056,9 @@ $('bExport').onclick=async()=>{
   try{
     const photos={};
     for(const r of [...records,...sugars]){ if(r.hasPhoto){ const b=await PhotoDB.get(r.id); if(b) photos[r.id]=await blobToDataURL(b); } }
+    for(const v of labs){ for(const f of v.files||[]){ const k=fileKey(v.id,f.n); const b=await PhotoDB.get(k); if(b) photos[k]=await blobToDataURL(b); } }
     const s=Object.assign({},settings); delete s.gemKey; delete s.claudeKey;
-    const data={app:'daghti', version:2, exported:new Date().toISOString(), settings:s, records, sugars, photos};
+    const data={app:'daghti', version:3, exported:new Date().toISOString(), settings:s, records, sugars, labs, photos};
     await shareOrDownload(new Blob([JSON.stringify(data)],{type:'application/json'}),'مؤشرات-نسخة-احتياطية_'+isoDate(Date.now())+'.json');
   }catch(e){ alertBox('خطأ','تعذر تصدير النسخة.'); }
   finally{ btn.disabled=false; }
@@ -1882,7 +2070,8 @@ $('bFile').addEventListener('change',async e=>{
   if(!data || data.app!=='daghti' || !Array.isArray(data.records)) return alertBox('ملف غير صالح','هذا الملف ليس نسخة احتياطية من التطبيق.');
   const inBP=data.records.filter(r=>r&&typeof r.id==='string'&&Number.isFinite(r.t)&&Number.isFinite(r.sys)&&Number.isFinite(r.dia));
   const inSU=(Array.isArray(data.sugars)?data.sugars:[]).filter(r=>r&&typeof r.id==='string'&&Number.isFinite(r.t)&&Number.isFinite(r.mg)&&r.mg>=10&&r.mg<=800&&WHEN[r.w]);
-  if(!await confirmBox('استيراد','ستُدمج '+inBP.length+' قراءة ضغط و'+inSU.length+' قراءة سكر مع الموجود. القراءات المكررة يبقى منها الأحدث تعديلاً.','استيراد','')) return;
+  const inLab=(Array.isArray(data.labs)?data.labs:[]).filter(v=>v&&typeof v==='object'&&typeof v.id==='string'&&Number.isFinite(v.t)&&Array.isArray(v.tests)).map(cleanVisit).filter(v=>v.tests.length);
+  if(!await confirmBox('استيراد','ستُدمج '+inBP.length+' قراءة ضغط و'+inSU.length+' قراءة سكر'+(inLab.length?' و'+nVisit(inLab.length)+' للمختبر':'')+' مع الموجود. المكرر يبقى منه الأحدث تعديلاً.','استيراد','')) return;
   let added=0, upd=0;
   const photoOf=(id)=>data.photos&&typeof data.photos[id]==='string'&&data.photos[id].startsWith('data:image/')?data.photos[id]:null;
   async function merge(list, r, clean){
@@ -1897,17 +2086,924 @@ $('bFile').addEventListener('change',async e=>{
   for(const r of inSU){
     await merge(sugars, r, {id:r.id,t:r.t,mg:Math.round(r.mg),w:r.w,note:typeof r.note==='string'?r.note.slice(0,120):'',created:r.created||r.t,updated:r.updated||r.t,ai:!!r.ai,hasPhoto:false});
   }
+  const labFile=(k)=>data.photos&&typeof data.photos[k]==='string'&&/^data:(image\/|application\/pdf)/.test(data.photos[k])?data.photos[k]:null;
+  for(const v of inLab){
+    const ex=labs.find(x=>x.id===v.id);
+    if(ex && (v.updated||0)<=(ex.updated||0)) continue;
+    const files=[];
+    for(const f of v.files){ const k=fileKey(v.id,f.n); const have=ex&&(ex.files||[]).some(x=>x.n===f.n); if(have){ files.push(f); continue; }
+      const d=labFile(k); if(d){ try{ if(await PhotoDB.put(k,await dataURLToBlob(d))) files.push(f); }catch(er){} } }
+    v.files=files;
+    if(ex){ Object.assign(ex,v); upd++; } else { labs.push(v); added++; }
+  }
+  saveLabs();
   if(data.settings && typeof data.settings.name==='string' && !settings.name){ settings.name=data.settings.name.slice(0,60); saveSettings(); }
   saveRecords(); saveSugars(); renderHome(); renderSettings();
-  alertBox('تم الاستيراد','أُضيفت '+added+' قراءة، وحُدّثت '+upd+'.');
+  alertBox('تم الاستيراد','أُضيف '+added+' عنصر، وحُدّث '+upd+'.');
 });
 $('bWipe').onclick=async()=>{
   const n=records.length+sugars.length;
-  if(!n) return toast('لا توجد قراءات');
-  if(!await confirmBox('حذف كل القراءات','ستُحذف '+n+' قراءة (ضغط وسكر) مع صورها نهائياً. يُفضّل تصدير نسخة احتياطية قبل ذلك. هل أنت متأكد؟','حذف الكل')) return;
+  if(!n && !labs.length) return toast('لا توجد بيانات');
+  if(!await confirmBox('حذف كل البيانات','ستُحذف '+n+' قراءة (ضغط وسكر)'+(labs.length?' و'+nVisit(labs.length)+' للمختبر':'')+' مع صورها نهائياً. يُفضّل تصدير نسخة احتياطية قبل ذلك. هل أنت متأكد؟','حذف الكل')) return;
   if(!await confirmBox('تأكيد أخير','لا يمكن استرجاع البيانات بعد الحذف. هل تريد المتابعة؟','نعم، احذف')) return;
-  records=[]; sugars=[]; saveRecords(); saveSugars(); await PhotoDB.clear(); renderHome(); renderSettings(); toast('تم حذف كل القراءات');
+  records=[]; sugars=[]; labs=[]; saveRecords(); saveSugars(); saveLabs(); await PhotoDB.clear(); renderHome(); renderSettings(); toast('تم حذف كل البيانات');
 };
+
+/* ---------- المختبر ---------- */
+const LS_LAB='daghti.labs.v1';
+const LAB_CATS=[['lip','الدهون'],['sug','السكر'],['kid','الكلى والأملاح'],['liv','الكبد'],['thy','الغدة الدرقية'],['vit','الفيتامينات والمعادن'],['cbc','صورة الدم'],['oth','فحوصات أخرى'],['unk','غير مصنّف']];
+const CAT_NAME=Object.fromEntries(LAB_CATS);
+const CAT_ORDER=Object.fromEntries(LAB_CATS.map((c,i)=>[c[0],i]));
+const CHOL={'mmol/l':1,'mg/dl':0.02586};
+const CNT9={'10^9/l':1,'10^3/ul':1,'10^3/mm3':1,'/nl':1,'g/l':1};
+/* المكتبة: الرمز، الاسم العربي، الإنجليزي، الفئة، الأسماء البديلة، الوحدة الأساسية، التحويل إليها، النطاق المعتاد، الشرح */
+const LIB_LIST=[
+ {c:'tc',ar:'الكوليسترول الكلي',en:'Total Cholesterol',k:'lip',al:['total cholesterol','cholesterol','cholesterol total','serum cholesterol','tc','chol','t.chol'],u:'mmol/L',cv:CHOL,hi:5.2,d:'مجموع الكوليسترول في الدم بأنواعه. يُقرأ مع الكوليسترول الضار والنافع، فارتفاعه وحده لا يكفي للحكم.'},
+ {c:'ldl',ar:'الكوليسترول الضار',en:'LDL',k:'lip',al:['ldl','ldl cholesterol','ldl-c','ldl-cholesterol','ldl cholesterol direct','low density lipoprotein','ldl (calculated)','ldl calculated'],u:'mmol/L',cv:CHOL,hi:3.4,d:'يترسب في جدران الشرايين، وارتفاعه يزيد خطر أمراض القلب. يتأثر بالأكل والحركة والوزن، والهدف المناسب لك يحدده الطبيب.'},
+ {c:'hdl',ar:'الكوليسترول النافع',en:'HDL',k:'lip',al:['hdl','hdl cholesterol','hdl-c','hdl-cholesterol','high density lipoprotein'],u:'mmol/L',cv:CHOL,lo:1.0,d:'ينقل الكوليسترول الزائد من الشرايين إلى الكبد، وارتفاعه جيد. يرفعه النشاط البدني وترك التدخين.'},
+ {c:'tg',ar:'الدهون الثلاثية',en:'Triglycerides',k:'lip',al:['triglycerides','triglyceride','tg','trig','trigs'],u:'mmol/L',cv:{'mmol/l':1,'mg/dl':0.01129},hi:1.7,d:'دهون مصدرها الأكل، وترتفع مع السكريات والنشويات والوزن الزائد. يُفضّل قياسها صائماً.'},
+ {c:'nhdl',ar:'الكوليسترول غير النافع',en:'Non-HDL',k:'lip',al:['non-hdl','non hdl','non-hdl cholesterol','non hdl cholesterol','non-hdl-c'],u:'mmol/L',cv:CHOL,hi:4.1,d:'الكوليسترول الكلي بعد طرح النافع، ويمثل كل الأنواع التي قد تترسب في الشرايين.'},
+ {c:'a1c',ar:'السكر التراكمي',en:'HbA1c',k:'sug',al:['hba1c','a1c','hb a1c','glycated hemoglobin','glycated haemoglobin','glycosylated hemoglobin','hemoglobin a1c','haemoglobin a1c','glycohemoglobin'],u:'%',cv:{'%':1,'mmol/mol':[0.09148,2.152]},lo:4,hi:5.6,sp:'a1c',d:'متوسط السكر في الدم خلال آخر ثلاثة أشهر تقريباً. من 5.7 إلى 6.4 ما قبل السكري، ومن 6.5 فأكثر في نطاق السكري.'},
+ {c:'fbg',ar:'سكر الصائم',en:'Fasting Glucose',k:'sug',al:['fasting glucose','fasting blood glucose','fasting blood sugar','fasting plasma glucose','glucose fasting','glucose (fasting)','fbs','fbg','fpg'],u:'mmol/L',cv:{'mmol/l':1,'mg/dl':1/18},lo:3.9,hi:5.5,sp:'fbg',d:'السكر بعد صيام 8 ساعات على الأقل. من 5.6 إلى 6.9 ملمول/لتر ما قبل السكري، ومن 7.0 فأكثر في نطاق السكري.'},
+ {c:'glu',ar:'سكر الدم',en:'Glucose',k:'sug',al:['glucose','blood glucose','random glucose','random blood sugar','glucose random','rbs','blood sugar','plasma glucose'],u:'mmol/L',cv:{'mmol/l':1,'mg/dl':1/18},lo:3.9,hi:7.7,d:'السكر في الدم وقت أخذ العينة. يُقرأ حسب وقت آخر وجبة.'},
+ {c:'ins',ar:'الإنسولين',en:'Insulin',k:'sug',al:['insulin','fasting insulin','insulin fasting'],u:'µIU/mL',cv:{'uiu/ml':1,'miu/l':1,'mu/l':1,'pmol/l':1/6},lo:2,hi:25,d:'الهرمون الذي يُدخل السكر إلى الخلايا. ارتفاعه مع سكر طبيعي قد يدل على مقاومة الإنسولين.'},
+ {c:'cr',ar:'الكرياتينين',en:'Creatinine',k:'kid',al:['creatinine','creat','serum creatinine','s.creatinine','s creatinine','creatinine serum','creatinine (serum)'],u:'µmol/L',cv:{'umol/l':1,'mg/dl':88.4},lo:62,hi:106,d:'فضلة من العضلات تتخلص منها الكلى. ارتفاعه قد يدل على ضعف في تصفية الكلى، ويتأثر بكتلة العضلات وشرب الماء.'},
+ {c:'egfr',ar:'معدل تصفية الكلى',en:'eGFR',k:'kid',al:['egfr','gfr','estimated gfr','e-gfr','egfr (ckd-epi)','ckd-epi'],u:'mL/min/1.73m²',cv:{'ml/min/1.73m2':1,'ml/min/1.73m^2':1,'ml/min':1},lo:60,d:'تقدير لقدرة الكلى على التصفية، ويُحسب من الكرياتينين والعمر. كلما كان أعلى كان أفضل، وأقل من 60 يستحق المتابعة مع الطبيب.'},
+ {c:'urea',ar:'اليوريا',en:'Urea',k:'kid',al:['urea','serum urea','blood urea','urea (serum)'],u:'mmol/L',cv:{'mmol/l':1,'mg/dl':0.1665},lo:2.5,hi:7.8,d:'فضلة من تكسير البروتين تتخلص منها الكلى. ترتفع مع قلة شرب الماء أو كثرة البروتين أو ضعف الكلى.'},
+ {c:'bun',ar:'نيتروجين اليوريا',en:'BUN',k:'kid',al:['bun','blood urea nitrogen','urea nitrogen'],u:'mg/dL',cv:{'mg/dl':1,'mmol/l':2.8},lo:7,hi:20,d:'مقياس آخر لليوريا في الدم، ويُقرأ مع الكرياتينين لتقييم الكلى.'},
+ {c:'ua',ar:'حمض اليوريك',en:'Uric Acid',k:'kid',al:['uric acid','urate','serum uric acid','uric acid (serum)'],u:'µmol/L',cv:{'umol/l':1,'mg/dl':59.48},lo:200,hi:420,d:'ناتج من تكسير مواد في اللحوم الحمراء والأحشاء وبعض المشروبات. ارتفاعه يرتبط بالنقرس وحصى الكلى.'},
+ {c:'na',ar:'الصوديوم',en:'Sodium',k:'kid',al:['sodium','na','na+','serum sodium'],u:'mmol/L',cv:{'mmol/l':1,'meq/l':1},lo:135,hi:145,d:'ملح أساسي ينظم السوائل في الجسم. يتغير مع شرب الماء وبعض الأدوية وأمراض الكلى.'},
+ {c:'k',ar:'البوتاسيوم',en:'Potassium',k:'kid',al:['potassium','k','k+','serum potassium'],u:'mmol/L',cv:{'mmol/l':1,'meq/l':1},lo:3.5,hi:5.1,d:'مهم لعمل القلب والعضلات. ارتفاعه أو انخفاضه الواضح يحتاج مراجعة الطبيب.'},
+ {c:'cl',ar:'الكلورايد',en:'Chloride',k:'kid',al:['chloride','cl','cl-','serum chloride'],u:'mmol/L',cv:{'mmol/l':1,'meq/l':1},lo:98,hi:107,d:'ملح يعمل مع الصوديوم في توازن السوائل والحموضة في الجسم.'},
+ {c:'ca',ar:'الكالسيوم',en:'Calcium',k:'kid',al:['calcium','ca','total calcium','serum calcium','calcium total'],u:'mmol/L',cv:{'mmol/l':1,'mg/dl':0.2495},lo:2.15,hi:2.55,d:'مهم للعظام والأعصاب والعضلات، ويتأثر بفيتامين د والغدة الجاردرقية.'},
+ {c:'acr',ar:'الألبومين في البول',en:'Urine ACR',k:'kid',al:['acr','uacr','albumin/creatinine ratio','albumin creatinine ratio','urine albumin creatinine ratio','microalbumin/creatinine ratio','urine acr'],u:'mg/mmol',cv:{'mg/mmol':1,'mg/g':0.113},hi:3,d:'يكشف تسرب البروتين في البول، وهو من أول علامات تأثر الكلى بالسكري والضغط.'},
+ {c:'alt',ar:'إنزيم الكبد ALT',en:'ALT',k:'liv',al:['alt','sgpt','alt (sgpt)','sgpt (alt)','alanine aminotransferase','alanine transaminase','gpt'],u:'U/L',cv:{'u/l':1,'iu/l':1},hi:41,d:'إنزيم داخل خلايا الكبد يرتفع في الدم عند تهيجها، مثل الكبد الدهني أو بعض الأدوية.'},
+ {c:'ast',ar:'إنزيم الكبد AST',en:'AST',k:'liv',al:['ast','sgot','ast (sgot)','sgot (ast)','aspartate aminotransferase','aspartate transaminase','got'],u:'U/L',cv:{'u/l':1,'iu/l':1},hi:40,d:'إنزيم في الكبد والعضلات، ويرتفع مع تهيج الكبد أو بعد مجهود عضلي شديد.'},
+ {c:'alp',ar:'الفوسفاتاز القلوي',en:'ALP',k:'liv',al:['alp','alkaline phosphatase','alk phos','alk. phosphatase'],u:'U/L',cv:{'u/l':1,'iu/l':1},lo:40,hi:129,d:'إنزيم في الكبد والقنوات الصفراوية والعظام.'},
+ {c:'ggt',ar:'إنزيم GGT',en:'GGT',k:'liv',al:['ggt','gamma gt','gamma-gt','γ-gt','gamma glutamyl transferase','gamma-glutamyl transferase','ggtp'],u:'U/L',cv:{'u/l':1,'iu/l':1},hi:60,d:'إنزيم في الكبد والقنوات الصفراوية، ويرتفع مع الكبد الدهني وبعض الأدوية.'},
+ {c:'tbil',ar:'البيليروبين الكلي',en:'Total Bilirubin',k:'liv',al:['total bilirubin','bilirubin total','bilirubin','t.bil','tbil','t. bilirubin','bilirubin (total)'],u:'µmol/L',cv:{'umol/l':1,'mg/dl':17.1},hi:21,d:'صبغة صفراء من تكسير كريات الدم الحمراء يتخلص منها الكبد. ارتفاعه البسيط شائع وغالباً غير مقلق.'},
+ {c:'alb',ar:'الألبومين',en:'Albumin',k:'liv',al:['albumin','serum albumin','albumin (serum)'],u:'g/L',cv:{'g/l':1,'g/dl':10},lo:35,hi:52,d:'بروتين يصنعه الكبد، ويعكس التغذية ووظيفة الكبد والكلى.'},
+ {c:'tp',ar:'البروتين الكلي',en:'Total Protein',k:'liv',al:['total protein','protein total','serum total protein','total proteins'],u:'g/L',cv:{'g/l':1,'g/dl':10},lo:64,hi:83,d:'مجموع البروتينات في الدم، ومنها الألبومين والأجسام المضادة.'},
+ {c:'tsh',ar:'هرمون TSH',en:'TSH',k:'thy',al:['tsh','thyroid stimulating hormone','thyrotropin','tsh (3rd generation)','s.tsh'],u:'mIU/L',cv:{'miu/l':1,'uiu/ml':1,'mu/l':1,'uiu/l':0.001},lo:0.27,hi:4.2,d:'هرمون من الغدة النخامية يحفّز الغدة الدرقية. ارتفاعه يشير غالباً إلى خمول الغدة، وانخفاضه إلى نشاطها الزائد.'},
+ {c:'ft4',ar:'هرمون T4 الحر',en:'Free T4',k:'thy',al:['free t4','ft4','free thyroxine','t4 free','f t4','fti4'],u:'pmol/L',cv:{'pmol/l':1,'ng/dl':12.87},lo:12,hi:22,d:'هرمون الغدة الدرقية الأساسي، ويُقرأ مع TSH.'},
+ {c:'ft3',ar:'هرمون T3 الحر',en:'Free T3',k:'thy',al:['free t3','ft3','free triiodothyronine','t3 free','f t3'],u:'pmol/L',cv:{'pmol/l':1,'pg/ml':1.536},lo:3.1,hi:6.8,d:'الصورة النشطة من هرمون الغدة الدرقية.'},
+ {c:'vd',ar:'فيتامين د',en:'Vitamin D',k:'vit',al:['vitamin d','vit d','vitamin d total','vitamin d3','25-oh vitamin d','25(oh)d','25(oh) vitamin d','25-hydroxy vitamin d','25-hydroxyvitamin d','25 oh vit d','25-oh vit d','vitamin d (25-oh)'],u:'ng/mL',cv:{'ng/ml':1,'ug/l':1,'nmol/l':0.4006},lo:30,hi:100,d:'مهم للعظام والعضلات والمناعة. نقصه شائع في المنطقة لقلة التعرض للشمس.'},
+ {c:'b12',ar:'فيتامين ب12',en:'Vitamin B12',k:'vit',al:['vitamin b12','vit b12','b12','cobalamin','vitamin b-12'],u:'pg/mL',cv:{'pg/ml':1,'ng/l':1,'pmol/l':1.355},lo:197,hi:771,d:'مهم للأعصاب وتكوين الدم. ينقص مع بعض أدوية السكري والمعدة ومع التقدم في العمر.'},
+ {c:'fol',ar:'حمض الفوليك',en:'Folate',k:'vit',al:['folate','folic acid','serum folate','folate (serum)'],u:'ng/mL',cv:{'ng/ml':1,'ug/l':1,'nmol/l':0.4413},lo:3.9,d:'فيتامين مهم لتكوين خلايا الدم.'},
+ {c:'fer',ar:'مخزون الحديد (الفيريتين)',en:'Ferritin',k:'vit',al:['ferritin','serum ferritin','ferritin (serum)'],u:'ng/mL',cv:{'ng/ml':1,'ug/l':1,'pmol/l':0.445},lo:30,hi:400,d:'يعكس مخزون الحديد في الجسم. انخفاضه أوضح علامة لنقص الحديد، ويرتفع أحياناً مع الالتهاب.'},
+ {c:'fe',ar:'الحديد',en:'Iron',k:'vit',al:['iron','serum iron','fe','iron (serum)'],u:'µmol/L',cv:{'umol/l':1,'ug/dl':0.179},lo:10,hi:30,d:'الحديد في الدم وقت أخذ العينة، ويتغير خلال اليوم. المخزون (الفيريتين) أدق منه.'},
+ {c:'mg',ar:'المغنيسيوم',en:'Magnesium',k:'vit',al:['magnesium','serum magnesium','magnesium (serum)'],u:'mmol/L',cv:{'mmol/l':1,'mg/dl':0.4114},lo:0.66,hi:1.07,d:'معدن مهم للعضلات والأعصاب وانتظام القلب.'},
+ {c:'hb',ar:'الهيموجلوبين',en:'Hemoglobin',k:'cbc',al:['hemoglobin','haemoglobin','hb','hgb','hb (hemoglobin)'],u:'g/dL',cv:{'g/dl':1,'g/l':0.1,'mmol/l':1.611},lo:12,hi:17.5,d:'البروتين الذي يحمل الأكسجين في كريات الدم الحمراء. انخفاضه هو فقر الدم.'},
+ {c:'wbc',ar:'كريات الدم البيضاء',en:'WBC',k:'cbc',al:['wbc','white blood cells','white blood cell count','white cell count','leukocytes','leucocytes','total leucocyte count','total leukocyte count','tlc'],u:'10^9/L',cv:CNT9,lo:4,hi:11,d:'خلايا المناعة. ترتفع مع الالتهابات غالباً، وتنخفض مع بعض الفيروسات والأدوية.'},
+ {c:'rbc',ar:'كريات الدم الحمراء',en:'RBC',k:'cbc',al:['rbc','red blood cells','red blood cell count','red cell count','erythrocytes'],u:'10^12/L',cv:{'10^12/l':1,'10^6/ul':1,'10^6/mm3':1,'/pl':1,'t/l':1},lo:4.2,hi:5.9,d:'عدد كريات الدم الحمراء التي تحمل الأكسجين.'},
+ {c:'hct',ar:'الهيماتوكريت',en:'Hematocrit',k:'cbc',al:['hematocrit','haematocrit','hct','pcv','packed cell volume'],u:'%',cv:{'%':1,'l/l':100},lo:36,hi:52,d:'نسبة حجم كريات الدم الحمراء في الدم.'},
+ {c:'mcv',ar:'حجم الكرية الحمراء',en:'MCV',k:'cbc',al:['mcv','mean corpuscular volume','mean cell volume'],u:'fL',cv:{'fl':1},lo:80,hi:100,d:'متوسط حجم كرية الدم الحمراء. صغرها يرتبط غالباً بنقص الحديد، وكبرها بنقص ب12 أو الفوليك.'},
+ {c:'mch',ar:'هيموجلوبين الكرية',en:'MCH',k:'cbc',al:['mch','mean corpuscular hemoglobin','mean cell hemoglobin'],u:'pg',cv:{'pg':1},lo:27,hi:33,d:'متوسط الهيموجلوبين في كل كرية حمراء.'},
+ {c:'plt',ar:'الصفائح الدموية',en:'Platelets',k:'cbc',al:['platelets','platelet count','plt','platelet','thrombocytes'],u:'10^9/L',cv:CNT9,lo:150,hi:400,d:'خلايا تساعد على تجلط الدم ووقف النزيف.'},
+ {c:'crp',ar:'بروتين الالتهاب CRP',en:'CRP',k:'oth',al:['crp','c-reactive protein','c reactive protein','hs-crp','hscrp','hs crp','high sensitivity crp'],u:'mg/L',cv:{'mg/l':1,'mg/dl':10},hi:5,d:'يرتفع مع الالتهابات والعدوى. النوع عالي الحساسية يُستخدم أيضاً لتقدير خطر القلب.'},
+ {c:'esr',ar:'سرعة الترسيب',en:'ESR',k:'oth',al:['esr','erythrocyte sedimentation rate','sed rate','sedimentation rate'],u:'mm/hr',cv:{'mm/hr':1,'mm/h':1,'mm/1sthr':1},hi:20,d:'علامة عامة للالتهاب، وتزيد قليلاً مع العمر.'},
+ {c:'psa',ar:'مستضد البروستاتا PSA',en:'PSA',k:'oth',al:['psa','total psa','psa total','prostate specific antigen','tpsa'],u:'ng/mL',cv:{'ng/ml':1,'ug/l':1},hi:4,d:'بروتين تفرزه البروستاتا. يرتفع مع تضخمها أو التهابها، ويقرّر الطبيب معناه حسب العمر.'}
+];
+const LIB=Object.fromEntries(LIB_LIST.map((x,i)=>[x.c,Object.assign(x,{i})]));
+const normAr=s=>String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ً-ْـ]/g,'').replace(/\s+/g,' ').trim();
+const normName=s=>String(s||'').toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^a-z0-9؀-ۿ%()+./\- ]/g,' ').replace(/\s+/g,' ').trim();
+const ALIAS=(()=>{const m={}; LIB_LIST.forEach(x=>{[x.en,...x.al].forEach(a=>{m[normName(a)]=x.c;});}); return m;})();
+function matchLib(name){
+  const n=normName(name); if(!n) return null;
+  if(ALIAS[n]) return ALIAS[n];
+  const n2=n.replace(/\([^)]*\)/g,' ').replace(/\b(serum|plasma|blood|level|s\.)\b/g,' ').replace(/[\s\-.]+$/,'').replace(/\s+/g,' ').trim();
+  if(ALIAS[n2]) return ALIAS[n2];
+  const a=normAr(name); const ar=LIB_LIST.find(x=>normAr(x.ar)===a); return ar?ar.c:null;
+}
+function nu(u){
+  let s=String(u||'').toLowerCase().replace(/\s+/g,'').replace(/[µμ]/g,'u').replace(/[×]/g,'').replace(/\*/g,'^').replace(/²/g,'2').replace(/litre|liter/g,'l');
+  s=s.replace(/^x(?=10)/,'').replace(/^cells?\//,'/').replace(/^(thou|k)\/(ul|mm3)$/,'10^3/ul').replace(/^(mill|m)\/(ul|mm3)$/,'10^6/ul').replace(/^10\^3\/mm3$/,'10^3/ul').replace(/^iu\/l$/,'u/l');
+  return s;
+}
+const fwd=(v,c)=>Array.isArray(c)?v*c[0]+c[1]:v*c;
+const inv=(v,c)=>Array.isArray(c)?(v-c[1])/c[0]:v/c;
+function cvOf(lib,unit){ if(!lib) return null; const k=nu(unit); if(!k||k===nu(lib.u)) return 1; const c=lib.cv&&lib.cv[k]; return c==null?null:c; }
+function canonVal(t){ const lib=LIB[t.code]; if(!lib||!Number.isFinite(t.val)) return null; const c=cvOf(lib,t.unit); return c==null?null:fwd(t.val,c); }
+/* قيمة نتيجة t بوحدة النتيجة ref (للمقارنة والرسم) */
+function inUnit(t, ref){
+  if(!Number.isFinite(t.val)) return null;
+  if(nu(t.unit)===nu(ref.unit)) return t.val;
+  const lib=LIB[ref.code]; if(!lib||t.code!==ref.code) return null;
+  const a=cvOf(lib,t.unit), b=cvOf(lib,ref.unit); if(a==null||b==null) return null;
+  return inv(fwd(t.val,a),b);
+}
+function libRange(code, unit){
+  const lib=LIB[code]; if(!lib) return {lo:null,hi:null};
+  const c=cvOf(lib,unit); if(c==null) return {lo:null,hi:null};
+  const r=v=>v==null?null:+inv(v,c).toPrecision(3);
+  return {lo:r(lib.lo), hi:r(lib.hi)};
+}
+const fmtN=v=>{ if(v==null||!Number.isFinite(v)) return '—'; const a=Math.abs(v); return String(+v.toFixed(a>=100?0:a>=10?1:2)); };
+const valTxt=t=>t.text||(Number.isFinite(t.val)?String(t.val):'—');
+function fmtRange(lo,hi){ if(lo!=null&&hi!=null) return lo+' – '+hi; if(hi!=null) return '< '+hi; if(lo!=null) return '> '+lo; return ''; }
+function parseRange(s){
+  s=String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/,(?=\d{1,3}\b)/g,'.');
+  const nums=(s.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+  if(!nums.length) return {lo:null,hi:null};
+  if(/[<≤]|up\s*to|less|below|أقل|حتى/i.test(s)) return {lo:null,hi:nums[nums.length-1]};
+  if(/[>≥]|more|above|greater|أكثر|أعلى/i.test(s)) return {lo:nums[0],hi:null};
+  if(nums.length>=2) return {lo:Math.min(nums[0],nums[1]),hi:Math.max(nums[0],nums[1])};
+  return {lo:null,hi:null};
+}
+function parseVal(s){
+  const t=String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').trim();
+  const m=/-?\d+(?:\.\d+)?/.exec(t.replace(/,(?=\d)/g,'.'));
+  return {val:m?parseFloat(m[0]):null, text:t.slice(0,40)};
+}
+const ST={
+  ok:{k:'ok',l:'طبيعي',c:'#15803D',r:0}, hi:{k:'hi',l:'مرتفع',c:'#C81E1E',r:2}, lo:{k:'lo',l:'منخفض',c:'#1D4ED8',r:2},
+  bd:{k:'bd',l:'حدّي',c:'#8A6300',r:1}, na:{k:'na',l:'بدون نطاق',c:'#6B6B76',r:-1}
+};
+const stx=(base,l)=>Object.assign({},ST[base],{l});
+function special(sp,v){
+  const dm=dmMode();
+  if(sp==='a1c'){
+    if(dm) return v<7?stx('ok','ضمن الهدف'):stx('hi','أعلى من الهدف');
+    return v<5.7?ST.ok:v<6.5?stx('bd','ما قبل السكري'):stx('hi','نطاق السكري');
+  }
+  if(sp==='fbg'){
+    if(v<3.9) return ST.lo;
+    if(dm) return v<=7.2?stx('ok','ضمن الهدف'):stx('hi','أعلى من الهدف');
+    return v<5.6?ST.ok:v<7?stx('bd','ما قبل السكري'):stx('hi','نطاق السكري');
+  }
+  return null;
+}
+function labStatus(t){
+  if(!Number.isFinite(t.val)){ if(t.flag==='H') return ST.hi; if(t.flag==='L') return ST.lo; return ST.na; }
+  const lib=LIB[t.code];
+  if(lib&&lib.sp){ const v=canonVal(t); if(v!=null){ const r=special(lib.sp,v); if(r) return r; } }
+  if(t.lo==null&&t.hi==null){ if(t.flag==='H') return ST.hi; if(t.flag==='L') return ST.lo; return ST.na; }
+  if(t.lo!=null&&t.val<t.lo) return ST.lo;
+  if(t.hi!=null&&t.val>t.hi) return ST.hi;
+  return ST.ok;
+}
+const isOut=s=>s.k==='hi'||s.k==='lo'||s.k==='bd';
+function rangeSentence(t){
+  const r=fmtRange(t.lo,t.hi); if(!r) return '';
+  if(t.lo!=null&&t.hi!=null) return 'والطبيعي من '+t.lo+' إلى '+t.hi;
+  return t.hi!=null?'والطبيعي أقل من '+t.hi:'والطبيعي أكثر من '+t.lo;
+}
+/* مقدار البعد عن النطاق (للمقارنة) */
+function badness(t){
+  if(!Number.isFinite(t.val)) return null;
+  const lo=t.lo, hi=t.hi, w=(lo!=null&&hi!=null)?(hi-lo):(hi!=null?hi:(lo!=null?lo:1))||1;
+  if(lo!=null&&t.val<lo) return (lo-t.val)/w;
+  if(hi!=null&&t.val>hi) return (t.val-hi)/w;
+  return 0;
+}
+function compareTwo(a,b){ // a السابقة، b الحالية
+  const sa=labStatus(a), sb=labStatus(b);
+  if(sa.r>=0&&sb.r>=0&&sa.r!==sb.r) return sb.r<sa.r?'imp':'wor';
+  const ba=badness(a), bb=badness(b);
+  if(ba==null||bb==null) return 'same';
+  if(bb<ba-0.02) return 'imp';
+  if(bb>ba+0.02) return 'wor';
+  return 'same';
+}
+/* التخزين */
+function cleanTest(x){
+  if(!x||typeof x!=='object') return null;
+  const s=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
+  const f=v=>{const n=typeof v==='number'?v:parseFloat(v); return Number.isFinite(n)?n:null;};
+  const code=typeof x.code==='string'&&LIB[x.code]?x.code:null;
+  const t={name:s(x.name,80), ar:s(x.ar,60), code, val:f(x.val), text:s(x.text,40), unit:s(x.unit,24), lo:f(x.lo), hi:f(x.hi), flag:x.flag==='H'||x.flag==='L'?x.flag:null, rtxt:s(x.rtxt,40)};
+  if(!t.name&&!t.ar&&!code) return null;
+  if(t.val==null&&!t.text) return null;
+  return t;
+}
+function cleanVisit(v){
+  const s=(x,n)=>typeof x==='string'?x.trim().slice(0,n):'';
+  const sum=v.sum&&typeof v.sum==='object'&&typeof v.sum.text==='string'?{text:v.sum.text.slice(0,1500),ask:s(v.sum.ask,600),t:Number.isFinite(v.sum.t)?v.sum.t:0,prov:s(v.sum.prov,20)}:null;
+  const files=Array.isArray(v.files)?v.files.filter(f=>f&&(f.k==='img'||f.k==='pdf')&&Number.isFinite(f.n)).slice(0,20).map(f=>({k:f.k,n:f.n})):[];
+  return {id:v.id, t:v.t, lab:s(v.lab,60), tests:v.tests.map(cleanTest).filter(Boolean), sum, files, created:Number.isFinite(v.created)?v.created:v.t, updated:Number.isFinite(v.updated)?v.updated:v.t, ai:!!v.ai};
+}
+let labs=loadJSON(LS_LAB,[]);
+if(!Array.isArray(labs)) labs=[];
+labs=labs.filter(v=>v&&typeof v==='object'&&typeof v.id==='string'&&Number.isFinite(v.t)&&Array.isArray(v.tests)).map(cleanVisit);
+function saveLabs(){ labs.sort((a,b)=>b.t-a.t); return saveJSON(LS_LAB, labs); }
+labs.sort((a,b)=>b.t-a.t);
+const fileKey=(vid,n)=>'lab:'+vid+':'+n;
+
+const tName=t=>LIB[t.code]?LIB[t.code].ar:(t.ar||t.name);
+const tEn=t=>{ const e=LIB[t.code]?LIB[t.code].en:(t.ar&&t.name&&t.name!==t.ar?t.name:''); return e&&!tName(t).includes(e)?e:''; };
+const tCat=t=>LIB[t.code]?LIB[t.code].k:'unk';
+const tKey=t=>t.code||('x:'+normAr(t.name||t.ar));
+const nTest=n=>n===1?'فحص واحد':n===2?'فحصان':n+(n>=3&&n<=10?' فحوصات':' فحصاً');
+const nVisit=n=>n===1?'زيارة واحدة':n===2?'زيارتان':n+(n>=3&&n<=10?' زيارات':' زيارة');
+const visitDate=v=>dayName(v.t)+' '+fDate(v.t);
+/* كل نتائج فحص واحد عبر الزيارات (الأقدم أولاً) */
+function labIndex(){
+  const m=new Map();
+  labs.slice().sort((a,b)=>a.t-b.t).forEach(v=>v.tests.forEach(t=>{
+    const k=tKey(t); if(!m.has(k)) m.set(k,{key:k,hist:[]}); m.get(k).hist.push({v,t});
+  }));
+  m.forEach(g=>{ const last=g.hist[g.hist.length-1].t; g.last=g.hist[g.hist.length-1]; g.prev=g.hist.length>1?g.hist[g.hist.length-2]:null;
+    g.name=tName(last); g.en=tEn(last); g.cat=tCat(last); g.ord=LIB[last.code]?LIB[last.code].i:999; });
+  return m;
+}
+function prevOf(v,t){
+  const k=tKey(t); let best=null;
+  labs.forEach(o=>{ if(o.t<v.t||(o.t===v.t&&o.id<v.id)){ const x=o.tests.find(y=>tKey(y)===k); if(x&&(!best||o.t>best.v.t)) best={v:o,t:x}; } });
+  return best;
+}
+function arrowHTML(t,p,col){
+  if(!p) return '';
+  const pv=inUnit(p.t,t); if(pv==null||!Number.isFinite(t.val)) return '';
+  const d=t.val-pv, rel=Math.abs(d)/Math.max(Math.abs(pv),1e-9);
+  const ic=rel<0.01?'':(d>0?I('aup','xs'):I('adn','xs'));
+  return '<span class="pv">'+ic+'<span class="num">'+fmtN(pv)+'</span></span>';
+}
+function sparkSVG(hist,col){
+  const ref=hist[hist.length-1].t; const vs=hist.slice(-4).map(h=>inUnit(h.t,ref)).filter(v=>v!=null);
+  if(vs.length<2) return '';
+  const mn=Math.min(...vs), mx=Math.max(...vs), sp=(mx-mn)||1;
+  const pts=vs.map((v,i)=>(4+i*(48/(vs.length-1))).toFixed(1)+','+(20-(v-mn)/sp*16).toFixed(1)).join(' ');
+  return '<svg class="spark" viewBox="0 0 56 24" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function testRow(t, prev, opts){
+  opts=opts||{};
+  const st=labStatus(t), en=tEn(t);
+  return '<div class="lt" role="button" tabindex="0" data-key="'+escapeHtml(opts.key||tKey(t))+'"'+(opts.vid?' data-vid="'+escapeHtml(opts.vid)+'"':'')+'>'+
+    '<div class="nm"><div class="a">'+escapeHtml(tName(t))+'</div>'+(en?'<div class="e" dir="ltr">'+escapeHtml(en)+'</div>':'')+'</div>'+
+    (opts.spark||'')+
+    '<div class="vv"><div class="lv"><bdi class="num">'+escapeHtml(valTxt(t))+'</bdi>'+(t.unit?'<small dir="ltr">'+escapeHtml(t.unit)+'</small>':'')+'</div>'+
+    '<div class="s" style="color:'+st.c+'">'+escapeHtml(st.l)+(opts.noPrev?'':arrowHTML(t,prev,st.c))+'</div></div>'+
+    (opts.noChev?'':'<svg class="i sm chev"><use href="#i-chev"/></svg>')+'</div>';
+}
+
+/* ---------- صفحة المختبر الرئيسية ---------- */
+let labMode='tests', labQ='';
+function labMatches(g){
+  if(!labQ) return true;
+  const q=normAr(labQ); const lib=LIB[g.last.t.code];
+  const hay=[g.name,g.en,g.last.t.name,...(lib?lib.al:[])].map(normAr).join(' | ');
+  return hay.includes(q);
+}
+function homeLab(){
+  const H=$('hero');
+  if(!labs.length){
+    H.innerHTML='<div class="hero-empty">لا توجد نتائج مختبر بعد.<br>اضغط زر الكاميرا في الأسفل وصوّر ورقة النتائج أو اختر ملف PDF، أو أدخل النتائج بنفسك من «إدخال يدوي».</div>';
+    $('homeStats').innerHTML=''; $('list').innerHTML=''; return;
+  }
+  const v=labs[0], out=v.tests.filter(t=>isOut(labStatus(t))).length;
+  H.innerHTML='<div class="hero"><div class="meta">آخر زيارة'+(v.lab?' · '+escapeHtml(v.lab):'')+'</div>'+
+    '<div class="hl">'+escapeHtml(dayName(v.t))+' <span class="num">'+fDate(v.t)+'</span></div>'+
+    '<div class="sub">'+nTest(v.tests.length)+(out?'، منها <span class="num">'+out+'</span> خارج النطاق':'، وكلها ضمن النطاق')+'</div></div>';
+  if(!$('labQ')){
+    $('homeStats').innerHTML='<div class="lsearch"><svg class="i"><use href="#i-search"/></svg><input id="labQ" type="search" placeholder="ابحث عن فحص" autocomplete="off" enterkeyhint="search" aria-label="ابحث عن فحص"><button type="button" class="clr hide" id="labQx" aria-label="مسح البحث"><svg class="i sm"><use href="#i-x"/></svg></button></div>'+
+      '<div class="sw2" id="labSw"><button type="button" data-m="tests">الفحوصات</button><button type="button" data-m="visits">الزيارات</button></div>';
+    $('labQ').addEventListener('input',()=>{labQ=$('labQ').value; $('labQx').classList.toggle('hide',!labQ); labList();});
+    $('labQx').onclick=()=>{$('labQ').value=''; labQ=''; $('labQx').classList.add('hide'); labList(); $('labQ').focus();};
+    $('labSw').addEventListener('click',e=>{const b=e.target.closest('button[data-m]'); if(!b) return; labMode=b.dataset.m; labList();});
+    $('labQ').value=labQ; $('labQx').classList.toggle('hide',!labQ);
+  }
+  labList();
+}
+function labList(){
+  document.querySelectorAll('#labSw button').forEach(b=>{const on=b.dataset.m===labMode; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);});
+  $('labQ').placeholder=labMode==='visits'?'ابحث باسم المختبر أو الفحص':'ابحث عن فحص';
+  const L=$('list');
+  if(labMode==='visits'){
+    const q=normAr(labQ);
+    const vs=labs.filter(v=>!q||normAr(v.lab).includes(q)||v.tests.some(t=>normAr(tName(t)+' '+tEn(t)+' '+t.name).includes(q)));
+    let h='';
+    if(labs.length>=2 && !q) h+='<button class="btn light" id="labCmpBtn" style="width:100%;margin-top:12px">'+I('cmp')+'مقارنة زيارتين</button>';
+    h+=vs.length?'<div class="rows" style="margin-top:12px">'+vs.map(v=>{const o=v.tests.filter(t=>isOut(labStatus(t))).length;
+      return '<div class="lt vc" role="button" tabindex="0" data-vid="'+escapeHtml(v.id)+'"><div class="nm"><div class="a">'+escapeHtml(dayName(v.t))+' <span class="num">'+fDate(v.t)+'</span></div>'+
+        '<div class="e2">'+(v.lab?escapeHtml(v.lab)+' · ':'')+nTest(v.tests.length)+'</div></div>'+
+        '<div class="vv"><div class="s" style="color:'+(o?ST.hi.c:ST.ok.c)+'">'+(o?'<span class="num">'+o+'</span> خارج النطاق':'كلها ضمن النطاق')+'</div></div><svg class="i sm chev"><use href="#i-chev"/></svg></div>';}).join('')+'</div>'
+      :'<div class="card empty">لا توجد نتائج مطابقة.</div>';
+    L.innerHTML=h;
+    if($('labCmpBtn')) $('labCmpBtn').onclick=()=>openCompare(labs[1].id,labs[0].id);
+    return;
+  }
+  const idx=labIndex(); const groups=[...idx.values()].filter(labMatches);
+  let h='';
+  const outs=groups.filter(g=>isOut(labStatus(g.last.t)) && g.last.v.id===labs[0].id);
+  if(outs.length && !labQ){
+    h+='<div class="rows att"><div class="atth"><b>خارج النطاق</b><i>في آخر زيارة</i></div>'+
+      outs.sort((a,b)=>CAT_ORDER[a.cat]-CAT_ORDER[b.cat]||a.ord-b.ord).map(g=>testRow(g.last.t,g.prev,{key:g.key,noPrev:true,spark:sparkSVG(g.hist,labStatus(g.last.t).c)})).join('')+'</div>';
+  }
+  const byCat={}; groups.forEach(g=>{(byCat[g.cat]=byCat[g.cat]||[]).push(g);});
+  LAB_CATS.forEach(([k,nm])=>{ const a=byCat[k]; if(!a) return; a.sort((x,y)=>x.ord-y.ord||x.name.localeCompare(y.name,'ar'));
+    h+='<div class="lch"><b>'+nm+'</b><i>'+nTest(a.length)+'</i></div><div class="rows">'+a.map(g=>testRow(g.last.t,g.prev,{key:g.key})).join('')+'</div>'; });
+  if(!groups.length) h='<div class="card empty">لا توجد فحوصات مطابقة.</div>';
+  L.innerHTML=h;
+}
+function onLabListClick(e){
+  const el=e.target.closest('.lt'); if(!el) return;
+  if(el.classList.contains('vc')) return openVisit(el.dataset.vid);
+  openTest(el.dataset.key);
+}
+
+/* ---------- التنقل داخل المختبر ---------- */
+const SUBV={'lab-test':()=>renderTest(),'lab-visit':()=>renderVisit(),'lab-compare':()=>renderCompare(),'lab-review':()=>renderReview()};
+let navStack=[];
+function goSub(v){
+  navStack.push({v:curView, y:window.scrollY});
+  try{ history.pushState({sub:v, d:navStack.length},''); }catch(e){}
+  SUBV[v](); showView(v);
+}
+function goBack(){ if(navStack.length) history.back(); else showView('home'); }
+let skipPop=false;
+window.addEventListener('popstate',async()=>{
+  if(skipPop){ skipPop=false; return; }
+  if(curView==='lab-review' && draftDirty){
+    try{ history.pushState({sub:'lab-review'},''); }catch(e){}
+    if(await confirmBox('الخروج بدون حفظ','لم تُحفظ النتائج بعد. هل تريد الخروج وتركها؟','خروج')){ draftDirty=false; history.back(); }
+    return;
+  }
+  const p=navStack.pop(); if(!p) return;
+  if(SUBV[p.v]) SUBV[p.v]();
+  showView(p.v); window.scrollTo(0,p.y||0);
+});
+document.addEventListener('click',e=>{ if(e.target.closest('[data-back]')) goBack(); });
+
+/* ---------- صفحة الفحص ---------- */
+let curTestKey=null;
+function openTest(key){ curTestKey=key; goSub('lab-test'); }
+function rangeBar(t){
+  if(!Number.isFinite(t.val)||(t.lo==null&&t.hi==null)) return '';
+  let a,b; const lo=t.lo, hi=t.hi;
+  if(lo!=null&&hi!=null){ const w=hi-lo||1; a=lo-w*0.7; b=hi+w*0.7; }
+  else if(hi!=null){ a=0; b=hi*1.6; } else { a=0; b=lo*2; }
+  a=Math.min(a,t.val); b=Math.max(b,t.val); if(lo==null||lo>0) a=Math.max(0,a);
+  const P=v=>Math.min(100,Math.max(0,(v-a)/((b-a)||1)*100));
+  const n0=lo!=null?P(lo):0, n1=hi!=null?P(hi):100;
+  return '<div class="nb"><div class="n" style="inset-inline-start:'+n0.toFixed(1)+'%;width:'+(n1-n0).toFixed(1)+'%"></div><div class="m" style="inset-inline-start:calc('+P(t.val).toFixed(1)+'% - 2px)"></div></div>'+
+    '<div class="nbl"><span>منخفض</span><span>طبيعي</span><span>مرتفع</span></div>';
+}
+function renderTest(){
+  const g=labIndex().get(curTestKey); const P=$('v-lab-test');
+  if(!g){ P.innerHTML=subHead('الفحص','')+'<div class="wrap"><div class="card empty">لم يعد هذا الفحص موجوداً.</div></div>'; return; }
+  const t=g.last.t, st=labStatus(t), lib=LIB[t.code];
+  const rs=rangeSentence(t);
+  let h='<div class="top"><div class="wrap">'+subBar(g.name, g.en)+
+    '<div class="meta" style="margin-top:12px">آخر نتيجة · <span class="num">'+fDate(g.last.v.t)+'</span>'+(g.last.v.lab?' · '+escapeHtml(g.last.v.lab):'')+'</div>'+
+    '<div class="big"><span class="num">'+escapeHtml(valTxt(t))+'</span>'+(t.unit?'<small dir="ltr">'+escapeHtml(t.unit)+'</small>':'')+'</div>'+
+    '<div class="tst" style="color:'+(st.k==='ok'?'#8FE3B5':st.k==='na'?'rgba(255,255,255,.75)':st.k==='bd'?'#F5D37A':'#FFA3A3')+'">'+escapeHtml(st.l)+(rs?'، '+escapeHtml(rs):'')+'</div>'+
+    rangeBar(t)+'</div></div><div class="wrap">';
+  if(g.hist.length>=2) h+='<div class="card"><h2>التطور<span class="lg">'+(g.hist.length>8?'آخر 8 نتائج':g.hist.length===2?'نتيجتان':g.hist.length+' نتائج')+'</span></h2><canvas class="chart" id="ltChart" style="height:190px"></canvas><div class="cnote">المنطقة الخضراء: النطاق الطبيعي حسب آخر نتيجة، ولون النقطة حسب التصنيف.</div></div>';
+  h+='<div class="card"><h2>النتائج</h2>'+g.hist.slice().reverse().map(x=>{const s2=labStatus(x.t);
+    return '<div class="kv hr" role="button" tabindex="0" data-vid="'+escapeHtml(x.v.id)+'"><span class="num">'+fDate(x.v.t)+'</span><b><bdi class="num">'+escapeHtml(valTxt(x.t))+'</bdi><small dir="ltr">'+escapeHtml(x.t.unit||'')+'</small><small style="color:'+s2.c+';font-weight:500">'+escapeHtml(s2.l)+'</small></b></div>';}).join('')+'</div>';
+  h+='<div class="card"><h2>ما هذا الفحص؟</h2><p class="ptxt" style="margin:0;font-size:15px;color:var(--text2)">'+escapeHtml(lib?lib.d:'لا يوجد شرح لهذا الفحص في التطبيق. اسأل الطبيب عن معناه.')+'</p>'+
+    (t.name&&lib&&normName(t.name)!==normName(lib.en)?'<p class="ptxt" style="margin:8px 0 0">الاسم في الورقة: <span dir="ltr">'+escapeHtml(t.name)+'</span></p>':'')+'</div>';
+  h+='<p class="note">التصنيف حسب النطاق المكتوب في ورقة المختبر، أو حسب النطاق الشائع إذا لم يُكتب. استرشادي ولا يغني عن الطبيب.</p></div>';
+  P.innerHTML=h;
+  if(g.hist.length>=2) requestAnimationFrame(()=>paintLab('ltChart',g));
+}
+function paintLab(id,g){
+  const cv=$(id); if(!cv) return; const dpr=Math.min(window.devicePixelRatio||1,3);
+  const w=cv.clientWidth||600, hh=cv.clientHeight||190; cv.width=w*dpr; cv.height=hh*dpr;
+  const ctx=cv.getContext('2d'); ctx.scale(dpr,dpr); drawLabChart(ctx,0,0,w,hh,g,12);
+}
+/* رسم تطور فحص: نقطة لكل نتيجة (بالترتيب)، والنطاق الطبيعي مظلل */
+function drawLabChart(ctx,x,y,w,h,g,F,title){
+  const ff='px '+getComputedStyle(document.body).fontFamily;
+  const ref=g.last.t; const pts=g.hist.slice(-8).map(x2=>({t:x2.v.t, v:inUnit(x2.t,ref), s:labStatus(x2.t)})).filter(p=>p.v!=null);
+  ctx.save(); ctx.fillStyle='#fff'; ctx.fillRect(x,y,w,h);
+  if(!pts.length){ ctx.restore(); return; }
+  const padL=F*3.2, padR=F*1.4, padT=F*(title?2:0.9), padB=F*2.1;
+  const px=x+padL, py=y+padT, pw=w-padL-padR, ph=h-padT-padB;
+  const vals=pts.map(p=>p.v).concat([ref.lo,ref.hi].filter(v=>v!=null));
+  let lo=Math.min(...vals), hi=Math.max(...vals); const sp=(hi-lo)||Math.abs(hi)||1; lo-=sp*0.25; hi+=sp*0.25; if(Math.min(...vals)>=0) lo=Math.max(0,lo);
+  const Y=v=>py+ph-(v-lo)/(hi-lo)*ph, n=pts.length, ins=Math.min(pw*0.06,F*1.5);
+  const X=i=>n===1?px+pw/2:px+ins+i/(n-1)*(pw-2*ins);
+  const b1=ref.lo!=null?Math.max(lo,ref.lo):lo, b2=ref.hi!=null?Math.min(hi,ref.hi):hi;
+  if((ref.lo!=null||ref.hi!=null)&&b2>b1){ ctx.fillStyle='rgba(21,128,61,.09)'; ctx.fillRect(px,Y(b2),pw,Y(b1)-Y(b2)); }
+  ctx.font=(F*0.92)+ff; ctx.textBaseline='middle'; ctx.textAlign='right'; ctx.direction='ltr';
+  const ticks=[lo,(lo+hi)/2,hi]; ctx.strokeStyle='#EEEEF2'; ctx.lineWidth=1; ctx.fillStyle='#8A8A94';
+  ticks.forEach(v=>{ ctx.beginPath(); ctx.moveTo(px,Y(v)); ctx.lineTo(px+pw,Y(v)); ctx.stroke(); ctx.fillText(fmtN(v),px-F*0.4,Y(v)); });
+  ctx.setLineDash([F*0.4,F*0.35]); ctx.strokeStyle='rgba(21,128,61,.6)';
+  [ref.lo,ref.hi].forEach(v=>{ if(v!=null&&v>lo&&v<hi){ ctx.beginPath(); ctx.moveTo(px,Y(v)); ctx.lineTo(px+pw,Y(v)); ctx.stroke(); } });
+  ctx.setLineDash([]);
+  ctx.strokeStyle='#8E8BB8'; ctx.lineWidth=Math.max(1.5,F/6); ctx.lineJoin='round'; ctx.lineCap='round';
+  ctx.beginPath(); pts.forEach((p,i)=>{ i?ctx.lineTo(X(i),Y(p.v)):ctx.moveTo(X(i),Y(p.v)); }); ctx.stroke();
+  pts.forEach((p,i)=>{ ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(X(i),Y(p.v),F*0.42,0,Math.PI*2); ctx.fill(); ctx.strokeStyle=p.s.k==='na'?'#8E8BB8':p.s.c; ctx.lineWidth=Math.max(1.6,F/6); ctx.stroke(); });
+  ctx.fillStyle='#8A8A94'; ctx.textBaseline='top'; ctx.font=(F*0.85)+ff;
+  const lab=t=>{const d=new Date(t); return pad(d.getMonth()+1)+'/'+d.getFullYear();};
+  if(n===1){ ctx.textAlign='center'; ctx.fillText(lab(pts[0].t),px+pw/2,py+ph+F*0.5); }
+  else { ctx.textAlign='left'; ctx.fillText(lab(pts[0].t),Math.max(x+2,X(0)-F*1.6),py+ph+F*0.5); ctx.textAlign='right'; ctx.fillText(lab(pts[n-1].t),Math.min(x+w-2,X(n-1)+F*1.6),py+ph+F*0.5);
+    if(n>=3){ const m=Math.floor((n-1)/2); ctx.textAlign='center'; ctx.fillText(lab(pts[m].t),X(m),py+ph+F*0.5); } }
+  if(title){ ctx.direction='rtl'; ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.font=(F)+ff; ctx.fillStyle='#16161D'; ctx.fillText(title,x+w-F*0.6,y+F*1.0); }
+  ctx.restore();
+}
+function subBar(title, en){
+  return '<div class="sh"><button type="button" class="bk" data-back aria-label="رجوع"><svg class="i"><use href="#i-chev"/></svg></button><h2>'+escapeHtml(title)+'</h2>'+(en?'<span class="e2" dir="ltr">'+escapeHtml(en)+'</span>':'')+'</div>';
+}
+function subHead(title,en){ return '<div class="top"><div class="wrap">'+subBar(title,en)+'</div></div>'; }
+
+/* ---------- صفحة الزيارة ---------- */
+let curVisitId=null, sumBusy=false;
+function openVisit(id){ curVisitId=id; goSub('lab-visit'); }
+function renderVisit(){
+  const v=labs.find(x=>x.id===curVisitId), P=$('v-lab-visit');
+  if(!v){ P.innerHTML=subHead('الزيارة','')+'<div class="wrap"><div class="card empty">لم تعد هذه الزيارة موجودة.</div></div>'; return; }
+  const out=v.tests.filter(t=>isOut(labStatus(t))).length;
+  let h='<div class="top"><div class="wrap">'+subBar('زيارة '+fDate(v.t),'')+
+    '<div class="sub" style="margin-top:4px">'+(v.lab?escapeHtml(v.lab)+' · ':'')+nTest(v.tests.length)+(out?'، منها <span class="num">'+out+'</span> خارج النطاق':'')+'</div>'+
+    '<div class="vbtns"><button class="btn vb1" id="vSum">'+I('spark')+(v.sum?'ملخص جديد':'ملخص الزيارة')+'</button>'+
+    (labs.length>=2?'<button class="btn vb2" id="vCmp">'+I('cmp')+'مقارنة</button>':'')+
+    '<button class="btn vb2" id="vPdf">'+I('doc')+'PDF</button></div></div></div><div class="wrap">';
+  h+='<div id="vSumBox">'+sumHTML(v)+'</div>';
+  const byCat={}; v.tests.forEach((t,i)=>{(byCat[tCat(t)]=byCat[tCat(t)]||[]).push(t);});
+  LAB_CATS.forEach(([k,nm])=>{ const a=byCat[k]; if(!a) return; a.sort((x,y)=>(LIB[x.code]?LIB[x.code].i:999)-(LIB[y.code]?LIB[y.code].i:999));
+    h+='<div class="lch"><b>'+nm+'</b><i>'+nTest(a.length)+'</i></div><div class="rows">'+a.map(t=>testRow(t,prevOf(v,t))).join('')+'</div>'; });
+  if(v.files&&v.files.length){
+    h+='<div class="lch"><b>الورقة الأصلية</b><i>'+(v.files.length===1?'ملف واحد':v.files.length+' ملفات')+'</i></div><div class="vfiles">'+
+      v.files.map(f=>'<button type="button" class="vf" data-n="'+f.n+'" data-k="'+f.k+'">'+(f.k==='pdf'?'<span class="pdfic">'+I('doc')+'PDF</span>':'<img alt="" data-img="'+escapeHtml(fileKey(v.id,f.n))+'">')+'</button>').join('')+'</div>';
+  }
+  h+='<div class="btnrow" style="margin-top:16px"><button class="btn ghost" id="vEdit">'+I('pencil')+'تعديل الزيارة</button><button class="btn ghost dangerT" id="vDel">'+I('trash')+'حذف الزيارة</button></div>';
+  h+='<p class="note">التصنيف حسب النطاق المكتوب في ورقة المختبر، أو حسب النطاق الشائع إذا لم يُكتب. استرشادي ولا يغني عن الطبيب.</p></div>';
+  P.innerHTML=h;
+  P.querySelectorAll('img[data-img]').forEach(async im=>{ const b=await PhotoDB.get(im.dataset.img); if(b&&im.isConnected){ const u=URL.createObjectURL(b); im.onload=()=>setTimeout(()=>URL.revokeObjectURL(u),1000); im.src=u; } });
+  $('vSum').onclick=runSummary;
+  if($('vCmp')) $('vCmp').onclick=()=>{ const i=labs.findIndex(x=>x.id===v.id); const other=labs[i+1]||labs[i-1]; if(other) openCompare(other.t<v.t?other.id:v.id, other.t<v.t?v.id:other.id); };
+  $('vPdf').onclick=()=>labPdfFor([v],$('vPdf'));
+  $('vEdit').onclick=()=>openReview({id:v.id, t:v.t, lab:v.lab, tests:v.tests.map(t=>Object.assign({},t))});
+  $('vDel').onclick=async()=>{
+    if(!await confirmBox('حذف الزيارة','ستُحذف نتائج هذه الزيارة ('+nTest(v.tests.length)+') وصور الورقة. لا يمكن استرجاعها بعد الحذف.','حذف')) return;
+    labs=labs.filter(x=>x.id!==v.id); saveLabs(); for(const f of v.files||[]) await PhotoDB.del(fileKey(v.id,f.n));
+    toast('تم حذف الزيارة'); goBack();
+  };
+}
+function sumHTML(v){
+  if(!v.sum) return '';
+  return '<div class="card sumc"><h2>ملخص الزيارة<span class="lg">'+escapeHtml(v.sum.prov||'')+(v.sum.t?' · <span class="num">'+fDate(v.sum.t)+'</span>':'')+'</span></h2>'+
+    '<p>'+escapeHtml(v.sum.text)+'</p>'+(v.sum.ask?'<p style="margin-top:8px"><b>تسأل الطبيب عن:</b> '+escapeHtml(v.sum.ask)+'</p>':'')+
+    '<div class="fn">ملخص استرشادي بالذكاء الاصطناعي، وليس تشخيصاً ولا وصفة علاج.</div></div>';
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.vf'); if(!b||curView!=='lab-visit') return;
+  const v=labs.find(x=>x.id===curVisitId); if(!v) return;
+  const blob=await PhotoDB.get(fileKey(v.id,+b.dataset.n)); if(!blob) return toast('الملف غير موجود في هذا الجهاز');
+  if(b.dataset.k==='pdf') return shareOrDownload(blob,'نتائج-المختبر_'+isoDate(v.t)+'.pdf');
+  openViewer(blob);
+});
+let viewerUrl=null;
+function openViewer(blob){ if(viewerUrl) URL.revokeObjectURL(viewerUrl); viewerUrl=URL.createObjectURL(blob); $('vwImg').src=viewerUrl; $('viewer').classList.add('open'); }
+function closeViewer(){ $('viewer').classList.remove('open'); if(viewerUrl){URL.revokeObjectURL(viewerUrl);viewerUrl=null;} }
+
+/* الملخص بالذكاء الاصطناعي */
+function labLine(t){ const st=labStatus(t); return tName(t)+' ('+(tEn(t)||t.name)+'): '+valTxt(t)+(t.unit?' '+t.unit:'')+(fmtRange(t.lo,t.hi)?' [ref '+fmtRange(t.lo,t.hi)+']':'')+' = '+st.l; }
+async function runSummary(){
+  const v=labs.find(x=>x.id===curVisitId); if(!v||sumBusy) return;
+  if(!curKey()) return alertBox('ملخص الزيارة','يحتاج الملخص مفتاح '+provName()+'. أضفه من الإعدادات في «القراءة التلقائية للأرقام».');
+  if(v.sum && !await confirmBox('ملخص جديد','سيُستبدل الملخص الحالي بملخص جديد. هل تريد المتابعة؟','متابعة','')) return;
+  const prevLines=[]; v.tests.forEach(t=>{ const p=prevOf(v,t); if(p){ const p2=prevOf(p.v,p.t); prevLines.push(tName(t)+': '+fDate(p.v.t)+' '+valTxt(p.t)+(p.t.unit?' '+p.t.unit:'')+(p2?' ; '+fDate(p2.v.t)+' '+valTxt(p2.t)+(p2.t.unit?' '+p2.t.unit:''):'')); } });
+  const prompt='You help a patient understand their own laboratory results. Write in simple Modern Standard Arabic (فصحى بسيطة), warm and calm, no emoji. '+
+    'Compare the current visit with previous results when available: say what improved, what got worse, and what is outside the reference range. '+
+    'Do NOT diagnose any disease, do NOT name or suggest any medicine, supplement brand or dose, and do NOT give numbers that are not in the data. '+
+    (dmMode()?'The patient has diabetes. ':'')+
+    'Return ONLY JSON: {"summary":"3 to 5 short sentences in Arabic","ask":"one short Arabic sentence listing what to ask the doctor about"}.\n\n'+
+    'Current visit ('+fDate(v.t)+(v.lab?', '+v.lab:'')+'):\n'+v.tests.map(labLine).join('\n')+
+    (prevLines.length?'\n\nPrevious results (date value):\n'+prevLines.join('\n'):'\n\nNo previous results.');
+  sumBusy=true; const btn=$('vSum'); if(btn) btn.disabled=true;
+  const box=$('vSumBox'); const t0=Date.now(); diag={}; readAbort=new AbortController();
+  const tick=()=>{ const b=$('vSumBox'); if(!b||curVisitId!==v.id) return; const sec=Math.round((Date.now()-t0)/1000);
+    b.innerHTML='<div class="status show info"><span class="spin"></span>جارٍ كتابة الملخص… <span class="num">'+sec+'</span> ث'+(sec>=5?' <button class="btn ghost" id="vSumStop" style="min-height:36px;padding:0 12px;font-size:13px;margin-inline-start:8px">إيقاف</button>':'')+'</div>';
+    const st=$('vSumStop'); if(st) st.onclick=()=>{ if(readAbort) readAbort.abort(); }; };
+  tick(); const iv=setInterval(tick,1000);
+  let r; try{ r=await aiJSON([{text:prompt}],{timeout:45000,maxTokens:1200}); }catch(e){ r={error:'حدث خطأ غير متوقع.'}; }
+  clearInterval(iv); diag.sec=Math.round((Date.now()-t0)/1000); const stopped=readAbort&&readAbort.signal.aborted; readAbort=null;
+  sumBusy=false;
+  if(curView!=='lab-visit'||curVisitId!==v.id) return;
+  const b2=$('vSumBox'); if($('vSum')) $('vSum').disabled=false;
+  if(stopped){ b2.innerHTML=sumHTML(v); return toast('تم الإيقاف'); }
+  if(r.error){ b2.innerHTML=sumHTML(v)+'<div class="status show err">'+I('warn')+escapeHtml(r.error)+diagLine()+'</div>'; return; }
+  const j=r.json||{}; const text=typeof j.summary==='string'?j.summary.trim():'';
+  if(!text){ b2.innerHTML=sumHTML(v)+'<div class="status show err">'+I('warn')+'لم يصل ملخص مفهوم. حاول مرة أخرى.'+diagLine()+'</div>'; return; }
+  v.sum={text:text.slice(0,1500), ask:typeof j.ask==='string'?j.ask.trim().slice(0,600):'', t:Date.now(), prov:provName()}; v.updated=Date.now(); saveLabs();
+  renderVisit(); toast('تم حفظ الملخص');
+}
+
+/* ---------- الذكاء الاصطناعي للمستندات ---------- */
+async function aiJSON(parts, o){
+  if(!curKey()) return {error:'لا يوجد مفتاح '+provName()+'. أضفه من الإعدادات.'};
+  let r;
+  if(settings.provider==='claude') r=await claudeParts(parts,o); else r=await gemParts(parts,o);
+  if(r.error) return r;
+  try{ const txt=r.text||''; const m=/\{[\s\S]*\}/.exec(txt); return {json:JSON.parse(m?m[0]:txt)}; }
+  catch(e){ return {error:'رد غير مفهوم من '+provName()+'. حاول مرة أخرى.'}; }
+}
+async function gemParts(parts, o){
+  const gp=parts.map(p=>p.text!=null?{text:p.text}:{inlineData:{mimeType:p.mime,data:p.b64}});
+  let cands;
+  if(settings.gemModel) cands=[settings.gemModel];
+  else{ const l=await listGemModels(false); if(userStopped()) return {error:'تم الإيقاف.'}; cands=(l.list&&l.list.length)?l.list.slice(0,2):['gemini-flash-lite-latest','gemini-flash-latest']; }
+  let r=null; diag.tried=[];
+  for(const model of cands){
+    r=await gemCall(model,null,o.timeout||45000,null,gp);
+    diag.tried.push(model+':'+(r.ok?'ok':(r.status||'timeout')));
+    if(r.ok||userStopped()) break;
+    const msg=(r.body&&r.body.error&&r.body.error.message)||'';
+    const retry=r.status===0&&r.aborted || r.status===404 || r.status===429 || r.status>=500 || (r.status===400 && /model|not found|not supported/i.test(msg) && !/api key/i.test(msg));
+    if(!retry) break;
+  }
+  diag.status=r.status;
+  if(!r.ok) return {error:gemError(r).replace(/أدخل القراءة يدوياً/g,'أدخل النتائج يدوياً').replace(/الأرقام/g,'النتائج')};
+  return {text:gemText(r)};
+}
+async function claudeParts(parts, o){
+  const content=parts.map(p=>p.text!=null?{type:'text',text:p.text}:p.mime==='application/pdf'?{type:'document',source:{type:'base64',media_type:'application/pdf',data:p.b64}}:{type:'image',source:{type:'base64',media_type:p.mime,data:p.b64}});
+  const mk=model=>JSON.stringify({model,max_tokens:o.maxTokens||8000,temperature:0,messages:[{role:'user',content}]});
+  let model=settings.claudeModel||'claude-haiku-5-5'; diag.model=model;
+  let r=await clFetch('messages',{method:'POST',headers:{'content-type':'application/json'},body:mk(model)},Math.max(90000,o.timeout||0));
+  if(!r.ok && (r.status===404 || (r.status===400 && /model/i.test((r.body&&r.body.error&&r.body.error.message)||'')))){
+    const p=await clPickModel(); if(p.model&&p.model!==model){ model=p.model; diag.model=model; r=await clFetch('messages',{method:'POST',headers:{'content-type':'application/json'},body:mk(model)},90000); }
+  }
+  diag.status=r.status;
+  if(!r.ok) return {error:clError(r).replace(/أدخل القراءة يدوياً/g,'أدخل النتائج يدوياً')};
+  if(settings.claudeModel!==model){settings.claudeModel=model;saveSettings();}
+  return {text:(r.body.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('')};
+}
+const LAB_PROMPT=()=>'This is a medical laboratory report (one or more pages or a PDF). Extract EVERY test result in it. '+
+ 'For each result return: "name" = the test name exactly as printed; "code" = the matching code from this list, or null if none matches: '+LIB_LIST.map(x=>x.c+'='+x.en).join('; ')+'. '+
+ '"value" = the numeric result as a number (null if the result is not a number), "text" = the result exactly as printed (for example "5.9", "<0.5", "Negative"), '+
+ '"unit" = the unit as printed or null, "lo" and "hi" = the numeric limits of the reference range printed for this test (null if absent; for "< 3.4" lo=null and hi=3.4; for "> 1.0" lo=1.0 and hi=null; if the range depends on sex or age, use the line that the report applies or the first adult range), '+
+ '"range" = the reference range text as printed, "flag" = "H" or "L" if the report marks the result as high or low, otherwise null. '+
+ 'Convert Arabic-Indic digits and decimal commas to normal numbers. Do not invent tests or values. Skip section headers, comments, and the patient\'s personal data. '+
+ 'Also return "date" = the sample collection date (or report date) as YYYY-MM-DD, or null, and "lab" = the laboratory or hospital name, or null. '+
+ 'Respond ONLY with JSON: {"date":string|null,"lab":string|null,"tests":[{"name":string,"code":string|null,"value":number|null,"text":string,"unit":string|null,"lo":number|null,"hi":number|null,"range":string|null,"flag":"H"|"L"|null}]}';
+function parseLabJSON(j){
+  const tests=[];
+  (Array.isArray(j.tests)?j.tests:[]).slice(0,150).forEach(x=>{
+    if(!x||typeof x!=='object') return;
+    const name=typeof x.name==='string'?x.name.trim().slice(0,80):'';
+    let code=typeof x.code==='string'&&LIB[x.code]?x.code:null;
+    const local=matchLib(name); if(local) code=local;
+    let val=typeof x.value==='number'&&Number.isFinite(x.value)?x.value:null;
+    const text=typeof x.text==='string'?x.text.trim().slice(0,40):(val!=null?String(val):'');
+    if(val==null&&text){ const p=parseVal(text); if(/^[<>≤≥]?\s*-?\d/.test(text)) val=p.val; }
+    let lo=Number.isFinite(x.lo)?x.lo:null, hi=Number.isFinite(x.hi)?x.hi:null;
+    const rtxt=typeof x.range==='string'?x.range.trim().slice(0,40):'';
+    if(lo==null&&hi==null&&rtxt){ const r=parseRange(rtxt); lo=r.lo; hi=r.hi; }
+    if(lo!=null&&hi!=null&&lo>hi){ const tt=lo; lo=hi; hi=tt; }
+    const t=cleanTest({name, code, val, text, unit:typeof x.unit==='string'?x.unit:'', lo, hi, flag:x.flag, rtxt});
+    if(t){ t.src=(lo!=null||hi!=null)?'paper':''; tests.push(t); }
+  });
+  let t=null; if(typeof j.date==='string'){ const ts=parseLocal(j.date.slice(0,10),'12:00'); if(Number.isFinite(ts)&&ts<Date.now()+864e5&&ts>Date.now()-30*365*864e5) t=ts; }
+  return {t, lab:typeof j.lab==='string'?j.lab.trim().slice(0,60):'', tests};
+}
+
+/* ---------- إضافة نتائج (تصوير أو PDF) ---------- */
+let labAdd={files:[], busy:false};
+function openLabAdd(){
+  labAdd.files.forEach(f=>f.url&&URL.revokeObjectURL(f.url)); labAdd={files:[], busy:false};
+  renderLabAdd(); clearStatus($('laStatus'));
+  $('labAdd').querySelector('.panel').scrollTop=0; $('labAdd').classList.add('open');
+}
+function closeLabAdd(){ if(readAbort&&labAdd.busy) readAbort.abort(); $('labAdd').classList.remove('open'); }
+function renderLabAdd(){
+  const F=labAdd.files;
+  $('laFiles').innerHTML=F.map((f,i)=>'<div class="laf">'+(f.type==='pdf'?'<span class="pdfic">'+I('doc')+'PDF</span>':'<img alt="" src="'+f.url+'">')+
+    '<span class="lan num">'+(i+1)+'</span><button type="button" class="lax" data-i="'+i+'" aria-label="إزالة الصفحة">'+I('x','xs')+'</button></div>').join('');
+  $('laFiles').classList.toggle('hide',!F.length);
+  $('laHint').textContent=F.length?('أُضيف '+(F.length===1?'ملف واحد':F.length+' ملفات')+'. يمكنك إضافة صفحات أخرى قبل القراءة.'):'صوّر كل صفحة من ورقة النتائج، أو اختر صورها من الألبوم، أو اختر ملف PDF.';
+  $('laRead').disabled=!F.length||labAdd.busy; $('laRead').classList.toggle('hide',!F.length);
+}
+$('laFiles').addEventListener('click',e=>{const b=e.target.closest('.lax'); if(!b||labAdd.busy) return; const f=labAdd.files.splice(+b.dataset.i,1)[0]; if(f&&f.url) URL.revokeObjectURL(f.url); renderLabAdd();});
+function addLabFiles(list){
+  for(const f of list){
+    if(labAdd.files.length>=12){ toast('الحد الأقصى 12 ملفاً'); break; }
+    const isPdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name||'');
+    if(!isPdf && !/^image\//.test(f.type||'image/')) continue;
+    if(isPdf && f.size>15*1024*1024){ alertBox('الملف كبير','حجم ملف PDF أكبر من 15 ميغابايت. صوّر الصفحات بدلاً منه.'); continue; }
+    labAdd.files.push({blob:f, type:isPdf?'pdf':'img', url:isPdf?null:URL.createObjectURL(f)});
+  }
+  clearStatus($('laStatus')); renderLabAdd();
+}
+['laCamIn','laGalIn','laPdfIn'].forEach(id=>$(id).addEventListener('change',e=>{const fs=[...(e.target.files||[])]; e.target.value=''; addLabFiles(fs);}));
+$('laCam').onclick=()=>$('laCamIn').click(); $('laGal').onclick=()=>$('laGalIn').click(); $('laPdf').onclick=()=>$('laPdfIn').click();
+$('laClose').onclick=closeLabAdd; $('laCancel').onclick=closeLabAdd;
+$('laManual').onclick=()=>{ const files=labAdd.files.map(f=>({blob:f.blob,type:f.type})); closeLabAdd(); openReview({files, tests:[]}); };
+$('laRead').onclick=async()=>{
+  if(!labAdd.files.length||labAdd.busy) return;
+  if(!curKey()){ setStatus($('laStatus'),'info','لقراءة النتائج تلقائياً أضف مفتاح '+provName()+' من <b>الإعدادات</b>. أو اضغط «إدخال النتائج بنفسي».'); return; }
+  labAdd.busy=true; renderLabAdd(); diag={}; readAbort=new AbortController();
+  const t0=Date.now(), my=labAdd;
+  const tick=()=>{ if(labAdd!==my) return; const sec=Math.round((Date.now()-t0)/1000);
+    setStatus($('laStatus'),'info','<span class="spin"></span>جارٍ قراءة النتائج… <span class="num">'+sec+'</span> ث'+(sec>=5?' <button class="btn ghost" id="laStop" style="min-height:36px;padding:0 12px;font-size:13px;margin-inline-start:8px">إيقاف</button>':'')+
+      (sec>=20?'<div class="small" style="margin-top:4px">الورقة الكاملة تأخذ وقتاً أطول من شاشة الجهاز.</div>':''));
+    const st=$('laStop'); if(st) st.onclick=()=>{ if(readAbort) readAbort.abort(); }; };
+  tick(); const iv=setInterval(tick,1000);
+  let r;
+  try{
+    const parts=[{text:LAB_PROMPT()}]; let kb=0;
+    for(const f of my.files){
+      if(f.type==='pdf'){ parts.push({mime:'application/pdf', b64:await blobToBase64(f.blob)}); kb+=f.blob.size/1024; }
+      else { const s=await resizeToBlob(f.blob,1600,0.82); kb+=s.size/1024; parts.push({mime:'image/jpeg', b64:await blobToBase64(s)}); }
+    }
+    diag.kb=Math.round(kb);
+    r=await aiJSON(parts,{timeout:45000,maxTokens:8000});
+  }catch(e){ r={error:'حدث خطأ في تجهيز الملفات. حاول مرة أخرى أو أدخل النتائج يدوياً.'}; }
+  clearInterval(iv); diag.sec=Math.round((Date.now()-t0)/1000);
+  const stopped=readAbort&&readAbort.signal.aborted; readAbort=null; my.busy=false;
+  if(labAdd!==my) return;
+  renderLabAdd();
+  if(stopped){ setStatus($('laStatus'),'info','تم الإيقاف. اضغط «اقرأ النتائج» مرة أخرى، أو أدخلها بنفسك.'); return; }
+  if(r.error){ setStatus($('laStatus'),'err',escapeHtml(r.error)+diagLine()); return; }
+  const p=parseLabJSON(r.json||{});
+  if(!p.tests.length){ setStatus($('laStatus'),'err','لم أجد نتائج في الملفات. تأكد أن الصورة واضحة وتظهر فيها الأرقام، أو أدخل النتائج بنفسك.'+diagLine()); return; }
+  const files=my.files.map(f=>({blob:f.blob,type:f.type}));
+  closeLabAdd();
+  openReview({t:p.t, lab:p.lab, tests:p.tests, files, ai:true, pages:files.length, sec:diag.sec});
+};
+
+/* ---------- المراجعة قبل الحفظ ---------- */
+let draft=null, draftDirty=false;
+function openReview(o){
+  draft={id:o.id||null, t:o.t||null, lab:o.lab||'', files:o.files||[], ai:!!o.ai, pages:o.pages||0, sec:o.sec,
+    tests:(o.tests||[]).map(t=>Object.assign({_k:uid()},t))};
+  if(!draft.id) draft.tests.forEach(t=>{ if(t.code && t.lo==null && t.hi==null){ const r=libRange(t.code,t.unit||LIB[t.code].u); t.lo=r.lo; t.hi=r.hi; if(!t.unit) t.unit=LIB[t.code].u; t.src='lib'; } });
+  draftDirty=!draft.id && (draft.tests.length>0||draft.files.length>0);
+  if(curView==='lab-review'){ renderReview(); return; }
+  goSub('lab-review');
+}
+function libOptions(sel){
+  return '<option value="">اختر من المكتبة…</option>'+LAB_CATS.filter(c=>c[0]!=='unk').map(([k,nm])=>'<optgroup label="'+nm+'">'+LIB_LIST.filter(x=>x.k===k).map(x=>'<option value="'+x.c+'"'+(sel===x.c?' selected':'')+'>'+escapeHtml(x.ar)+' · '+escapeHtml(x.en)+'</option>').join('')+'</optgroup>').join('');
+}
+function reviewRow(t){
+  const st=labStatus(t), lib=LIB[t.code], unk=!lib;
+  return '<div class="er'+(unk?' warn':'')+'" data-k="'+t._k+'">'+
+    '<div class="r1"><div class="nm">'+(unk?'<input class="inp ernm" data-f="ar" value="'+escapeHtml(t.ar||'')+'" placeholder="الاسم بالعربي (اختياري)" maxlength="60" aria-label="الاسم بالعربي"><div class="e" dir="ltr">'+escapeHtml(t.name||'')+'</div>'
+      :'<div class="a">'+escapeHtml(lib.ar)+'</div><div class="e" dir="ltr">'+escapeHtml(lib.en)+(t.name&&normName(t.name)!==normName(lib.en)?' · '+escapeHtml(t.name):'')+'</div>')+'</div>'+
+    '<input class="inp vin" data-f="val" value="'+escapeHtml(t.text||(t.val!=null?String(t.val):''))+'" inputmode="decimal" autocomplete="off" aria-label="النتيجة">'+
+    '<button type="button" class="x erdel" aria-label="حذف الفحص">'+I('x','sm')+'</button></div>'+
+    '<div class="r2"><label>الوحدة<input class="inp" data-f="unit" value="'+escapeHtml(t.unit||'')+'" dir="ltr" autocomplete="off" autocapitalize="off" maxlength="24"></label>'+
+    '<label>النطاق<input class="inp" data-f="range" value="'+escapeHtml(fmtRange(t.lo,t.hi))+'" dir="ltr" autocomplete="off" placeholder="'+(unk?'غير مكتوب':'مثال: 3.5 – 5.0')+'" maxlength="30"></label>'+
+    '<span class="ers" style="color:'+st.c+'">'+escapeHtml(st.l)+'</span></div>'+
+    (t.src==='lib'?'<div class="erh">النطاق من مكتبة التطبيق لأنه غير مكتوب في الورقة.</div>':'')+
+    (unk?'<select class="inp ersel" aria-label="ربط بفحص من المكتبة">'+libOptions('')+'</select><div class="erh warnT">فحص لم يتعرف عليه التطبيق. اكتب اسمه بالعربي، أو اختره من المكتبة إن وُجد فيها.</div>':'')+
+    '</div>';
+}
+function renderReview(){
+  const P=$('v-lab-review'); if(!draft){ P.innerHTML=''; return; }
+  const d=draft;
+  let h='<div class="top"><div class="wrap">'+subBar(d.id?'تعديل الزيارة':'مراجعة النتائج','')+
+    (d.ai?'<div class="meta">قرأ '+provName()+' '+(d.pages===1?'ملفاً واحداً':(d.pages+' ملفات'))+' · '+nTest(d.tests.length)+(d.sec?' · <span class="num">'+d.sec+'</span> ث':'')+'</div>':'')+
+    '<div class="fld"><label><span class="l">تاريخ الفحص</span><span class="dwrap"><span class="dshow num" id="rvDateTxt"></span><input type="date" id="rvDate" aria-label="تاريخ الفحص"></span></label>'+
+    '<label><span class="l">المختبر</span><input id="rvLab" class="fin" maxlength="60" placeholder="اختياري" value="'+escapeHtml(d.lab||'')+'"></label></div>'+
+    '</div></div><div class="wrap">';
+  if(d.tests.length) h+='<div class="tip">'+(d.ai?'راجع الأرقام مع الورقة، وصحّح أي خطأ قبل الحفظ. ':'')+'التصنيف يتغير وأنت تكتب'+(d.tests.some(t=>!LIB[t.code])?'، والسطر الأصفر يحتاج انتباهك':'')+'.</div>';
+  else h+='<div class="tip">أضف الفحوصات من زر «إضافة فحص» في الأسفل، واكتب النتيجة والنطاق كما في الورقة.</div>';
+  const byCat={}; d.tests.forEach(t=>{(byCat[tCat(t)]=byCat[tCat(t)]||[]).push(t);});
+  LAB_CATS.forEach(([k,nm])=>{ const a=byCat[k]; if(!a) return;
+    h+='<div class="lch"><b>'+nm+'</b><i>'+nTest(a.length)+'</i></div><div class="rows erows">'+a.map(reviewRow).join('')+'</div>'; });
+  h+='<div style="height:20px"></div></div>';
+  h+='<div class="lfoot"><div class="wrap"><button class="btn ghost" id="rvAdd">'+I('plus')+'إضافة فحص</button><button class="btn coral" id="rvSave">'+(d.id?'حفظ التعديل':'حفظ الزيارة')+'</button></div></div>';
+  const y=window.scrollY;
+  P.innerHTML=h;
+  $('rvDate').value=isoDate(d.t||Date.now()); showRvDate();
+  $('rvDate').addEventListener('change',()=>{showRvDate(); draftDirty=true;});
+  $('rvLab').addEventListener('input',()=>{draft.lab=$('rvLab').value; draftDirty=true;});
+  $('rvAdd').onclick=openPicker; $('rvSave').onclick=saveDraft;
+  if(curView==='lab-review') window.scrollTo(0,y);
+}
+function showRvDate(){ const t=dayStart($('rvDate').value); $('rvDateTxt').textContent=Number.isFinite(t)?fDate(t):'—'; }
+function rowOf(el){ const r=el.closest('.er'); return r?{r, t:draft.tests.find(x=>x._k===r.dataset.k)}:{}; }
+document.addEventListener('input',e=>{
+  if(curView!=='lab-review'||!draft) return;
+  const inp=e.target.closest('.er [data-f]'); if(!inp) return; const {r,t}=rowOf(inp); if(!t) return;
+  draftDirty=true;
+  const f=inp.dataset.f, v=inp.value;
+  if(f==='val'){ const p=parseVal(v); t.val=p.val; t.text=p.text; }
+  else if(f==='unit') t.unit=v.trim();
+  else if(f==='range'){ const p=parseRange(v); t.lo=p.lo; t.hi=p.hi; t.rtxt=v.trim(); t.src=''; const h=r.querySelector('.erh:not(.warnT)'); if(h) h.remove(); }
+  else if(f==='ar') t.ar=v.trim();
+  const st=labStatus(t), s=r.querySelector('.ers'); s.textContent=st.l; s.style.color=st.c;
+});
+document.addEventListener('change',e=>{
+  const sel=e.target.closest('.ersel'); if(!sel||!draft) return; const {t}=rowOf(sel); if(!t||!sel.value) return;
+  t.code=sel.value; const lib=LIB[t.code];
+  if(!t.unit) t.unit=lib.u;
+  if(t.lo==null&&t.hi==null){ const r=libRange(t.code,t.unit); t.lo=r.lo; t.hi=r.hi; t.src='lib'; }
+  draftDirty=true; renderReview();
+});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.erdel'); if(!b||curView!=='lab-review') return; const {t}=rowOf(b); if(!t) return;
+  draft.tests=draft.tests.filter(x=>x!==t); draftDirty=true; renderReview(); toast('أُزيل «'+tName(t)+'»');
+});
+async function saveDraft(){
+  const d=draft; if(!d) return;
+  const t=parseLocal($('rvDate').value,'12:00');
+  if(!Number.isFinite(t)) return alertBox('التاريخ','اختر تاريخ الفحص.');
+  if(t>Date.now()+864e5) return alertBox('التاريخ','تاريخ الفحص في المستقبل. راجعه.');
+  const tests=d.tests.map(x=>cleanTest(x)).filter(Boolean);
+  const empty=d.tests.length-tests.length;
+  if(!tests.length) return alertBox('لا توجد نتائج','أضف فحصاً واحداً على الأقل واكتب نتيجته.');
+  if(empty && !await confirmBox('فحوصات بدون نتيجة',(empty===1?'فحص واحد بدون نتيجة':nTest(empty)+' بدون نتيجة')+' لن '+(empty===1?'يُحفظ':'تُحفظ')+'. هل تريد المتابعة؟','حفظ','')) return;
+  const btn=$('rvSave'); btn.disabled=true; btn.textContent='جارٍ الحفظ…';
+  const now=Date.now(); let v;
+  if(d.id){ v=labs.find(x=>x.id===d.id); if(!v){ btn.disabled=false; return alertBox('خطأ','لم تعد الزيارة موجودة.'); } v.t=t; v.lab=(d.lab||'').trim().slice(0,60); v.tests=tests; v.updated=now; }
+  else{
+    v={id:uid(), t, lab:(d.lab||'').trim().slice(0,60), tests, sum:null, files:[], created:now, updated:now, ai:d.ai};
+    let n=0;
+    for(const f of d.files){
+      try{ const blob=f.type==='pdf'?f.blob:await resizeToBlob(f.blob,1800,0.78); if(await PhotoDB.put(fileKey(v.id,n),blob)) v.files.push({k:f.type==='pdf'?'pdf':'img',n}); }catch(er){}
+      n++;
+    }
+    labs.push(v);
+  }
+  if(!saveLabs()){ btn.disabled=false; btn.textContent='حفظ'; return; }
+  draftDirty=false; const wasEdit=!!d.id; draft=null;
+  toast(wasEdit?'تم حفظ التعديل':'تم حفظ الزيارة');
+  if(tab!=='lab') { tab='lab'; settings.tab='lab'; saveSettings(); }
+  if(wasEdit){ history.back(); return; }
+  curVisitId=v.id;
+  try{ history.replaceState({sub:'lab-visit'},''); }catch(er){}
+  renderVisit(); showView('lab-visit');
+}
+
+/* اختيار فحص لإضافته */
+let pickQ='';
+function openPicker(){ pickQ=''; $('pkQ').value=''; $('pkQx').classList.add('hide'); renderPicker(); $('labPick').querySelector('.panel').scrollTop=0; $('labPick').classList.add('open'); }
+function closePicker(){ $('labPick').classList.remove('open'); }
+function renderPicker(){
+  const q=normAr(pickQ);
+  const list=LIB_LIST.filter(x=>!q||normAr(x.ar+' '+x.en+' '+x.al.join(' ')).includes(q));
+  let h='';
+  LAB_CATS.forEach(([k,nm])=>{ const a=list.filter(x=>x.k===k); if(!a.length) return;
+    h+='<div class="pkc">'+nm+'</div>'+a.map(x=>'<button type="button" class="pki" data-c="'+x.c+'"><span>'+escapeHtml(x.ar)+'</span><span class="e" dir="ltr">'+escapeHtml(x.en)+'</span></button>').join(''); });
+  h+='<div class="pkc">غير موجود في القائمة؟</div><button type="button" class="pki" data-c=""><span>فحص آخر'+(pickQ?': «'+escapeHtml(pickQ)+'»':'')+'</span><span class="e">تكتب اسمه بنفسك</span></button>';
+  $('pkList').innerHTML=h;
+}
+$('pkQ').addEventListener('input',()=>{pickQ=$('pkQ').value; $('pkQx').classList.toggle('hide',!pickQ); renderPicker();});
+$('pkQx').onclick=()=>{pickQ=''; $('pkQ').value=''; $('pkQx').classList.add('hide'); renderPicker(); $('pkQ').focus();};
+$('pkClose').onclick=closePicker;
+$('pkList').addEventListener('click',e=>{
+  const b=e.target.closest('.pki'); if(!b||!draft) return;
+  const c=b.dataset.c; let t;
+  if(c){ const lib=LIB[c], r=libRange(c,lib.u); t={_k:uid(), name:lib.en, code:c, val:null, text:'', unit:lib.u, lo:r.lo, hi:r.hi, flag:null, rtxt:'', src:'lib'}; }
+  else t={_k:uid(), name:pickQ.trim().slice(0,80)||'فحص', ar:/[؀-ۿ]/.test(pickQ)?pickQ.trim().slice(0,60):'', code:null, val:null, text:'', unit:'', lo:null, hi:null, flag:null, rtxt:''};
+  draft.tests.push(t); draftDirty=true; closePicker(); renderReview();
+  const el=document.querySelector('.er[data-k="'+t._k+'"]'); if(el){ el.scrollIntoView({block:'center'}); const vi=el.querySelector('.vin'); if(vi) setTimeout(()=>vi.focus(),250); }
+});
+
+/* ---------- مقارنة زيارتين ---------- */
+let cmpA=null, cmpB=null, cmpAll=false;
+function openCompare(a,b){ cmpA=a; cmpB=b; cmpAll=false; goSub('lab-compare'); }
+function renderCompare(){
+  const P=$('v-lab-compare'); const A=labs.find(x=>x.id===cmpA), B=labs.find(x=>x.id===cmpB);
+  const opt=sel=>labs.map(v=>'<option value="'+escapeHtml(v.id)+'"'+(v.id===sel?' selected':'')+'>'+fDate(v.t)+(v.lab?' · '+escapeHtml(v.lab):'')+'</option>').join('');
+  let h='<div class="top"><div class="wrap">'+subBar('مقارنة زيارتين','')+
+    '<div class="fld"><label><span class="l">السابقة</span><select id="cmpA" class="fin">'+opt(cmpA)+'</select></label><label><span class="l">الحالية</span><select id="cmpB" class="fin">'+opt(cmpB)+'</select></label></div>';
+  if(!A||!B||A.id===B.id){ P.innerHTML=h+'</div></div><div class="wrap"><div class="card empty">اختر زيارتين مختلفتين.</div></div>'; bindCmp(); return; }
+  const old=A.t<=B.t?A:B, cur=A.t<=B.t?B:A;
+  const rows={imp:[],wor:[],same:[],only:[]};
+  cur.tests.forEach(t=>{ const p=old.tests.find(x=>tKey(x)===tKey(t)); if(!p){ rows.only.push({t}); return; } rows[compareTwo(p,t)].push({t,p}); });
+  old.tests.forEach(p=>{ if(!cur.tests.some(x=>tKey(x)===tKey(p))) rows.only.push({p}); });
+  h+='<div class="sub" style="margin-top:12px">تحسّن <span class="num">'+rows.imp.length+'</span> · ساء <span class="num">'+rows.wor.length+'</span> · بدون تغيّر كبير <span class="num">'+rows.same.length+'</span></div></div></div><div class="wrap">'+
+    '<div class="sw2" id="cmpSw"><button type="button" data-a="0" class="'+(cmpAll?'':'on')+'">ما تغيّر</button><button type="button" data-a="1" class="'+(cmpAll?'on':'')+'">الكل</button></div>';
+  const ord=x=>{const t=x.t||x.p; return CAT_ORDER[tCat(t)]*1000+(LIB[t.code]?LIB[t.code].i:999);};
+  const block=(title,arr,cls)=>{ if(!arr.length) return ''; arr.sort((a,b)=>ord(a)-ord(b));
+    return '<div class="lch"><b>'+title+'</b><i>'+nTest(arr.length)+'</i></div><div class="rows"><div class="ct hd"><span>الفحص</span><span>السابقة</span><span>الحالية</span><span></span></div>'+arr.map(x=>cmpRow(x,cls)).join('')+'</div>'; };
+  h+=block('تحسّن',rows.imp,'imp')+block('ساء',rows.wor,'wor');
+  if(cmpAll) h+=block('بدون تغيّر كبير',rows.same,'same')+block('في زيارة واحدة فقط',rows.only,'only');
+  if(!cmpAll && !rows.imp.length && !rows.wor.length) h+='<div class="card empty">لا يوجد تغيّر واضح بين الزيارتين. اضغط «الكل» لعرض كل الفحوصات.</div>';
+  h+='<p class="note">«تحسّن» يعني أن النتيجة اقتربت من النطاق الطبيعي أو دخلته، و«ساء» أنها ابتعدت عنه. الفرق بوحدة الزيارة الحالية.</p></div>';
+  P.innerHTML=h; bindCmp();
+}
+function cmpRow(x,cls){
+  const t=x.t||x.p, p=x.p;
+  const pv=x.t&&p?inUnit(p,x.t):null;
+  let df='';
+  if(x.t&&p&&pv!=null&&Number.isFinite(x.t.val)){ const d=x.t.val-pv; if(Math.abs(d)>1e-9) df='<span class="df" style="color:'+(cls==='imp'?ST.ok.c:cls==='wor'?ST.hi.c:'var(--muted)')+'">'+(d>0?I('aup','xs'):I('adn','xs'))+'<span class="num">'+fmtN(Math.abs(d))+'</span></span>'; }
+  return '<div class="ct" role="button" tabindex="0" data-key="'+escapeHtml(tKey(t))+'"><div class="nm"><div class="a">'+escapeHtml(tName(t))+'</div>'+(tEn(t)?'<div class="e" dir="ltr">'+escapeHtml(tEn(t))+'</div>':'')+'</div>'+
+    '<span class="o num">'+(p?escapeHtml(pv!=null&&x.t?fmtN(pv):valTxt(p)):'—')+'</span><span class="n2 num" style="color:'+(x.t?labStatus(x.t).c:'inherit')+'">'+(x.t?escapeHtml(valTxt(x.t)):'—')+'</span>'+(df||'<span></span>')+'</div>';
+}
+function bindCmp(){
+  $('cmpA').onchange=()=>{cmpA=$('cmpA').value; renderCompare();};
+  $('cmpB').onchange=()=>{cmpB=$('cmpB').value; renderCompare();};
+  const sw=$('cmpSw'); if(sw) sw.onclick=e=>{const b=e.target.closest('button[data-a]'); if(!b) return; cmpAll=b.dataset.a==='1'; renderCompare();};
+}
+['v-lab-test','v-lab-visit','v-lab-compare'].forEach(id=>{
+  const el=$(id);
+  el.addEventListener('click',e=>{
+    const r=e.target.closest('.lt,.ct[data-key]'); if(r){ if(r.classList.contains('vc')) return openVisit(r.dataset.vid); return openTest(r.dataset.key); }
+    const hr=e.target.closest('.hr[data-vid]'); if(hr) openVisit(hr.dataset.vid);
+  });
+  el.addEventListener('keydown',e=>{ if(e.key!=='Enter'&&e.key!==' ') return; const r=e.target.closest('[role=button]'); if(r){ e.preventDefault(); r.click(); } });
+});
+
+/* ---------- تقرير المختبر ---------- */
+function labRange(){ const {a,end}=rangeBounds(); return labs.filter(v=>v.t>=a&&v.t<end).sort((x,y)=>y.t-x.t); }
+function labReport(){
+  const B=$('rBody'); const vs=labRange();
+  $('rCount').textContent=vs.length?nVisit(vs.length):'';
+  $('rNote').textContent='التصنيف حسب النطاق المكتوب في ورقة المختبر، أو حسب النطاق الشائع إذا لم يُكتب. استرشادي ولا يغني عن استشارة الطبيب.';
+  if(!vs.length){ B.innerHTML='<div class="card empty">'+I('calx','lg')+'<p style="margin:8px 0 0">لا توجد نتائج مختبر في هذه الفترة.</p></div>'; return; }
+  const v=vs[0], outs=v.tests.filter(t=>isOut(labStatus(t)));
+  let h='<div class="lch"><b>خارج النطاق</b><i>في زيارة <span class="num">'+fDate(v.t)+'</span></i></div>';
+  h+=outs.length?'<div class="rows">'+outs.map(t=>testRow(t,prevOf(v,t))).join('')+'</div>':'<div class="card" style="color:'+ST.ok.c+'">كل نتائج هذه الزيارة ضمن النطاق.</div>';
+  h+='<div class="lch"><b>الزيارات في الفترة</b><i>'+nVisit(vs.length)+'</i></div><div class="rows">'+vs.map(x=>{const o=x.tests.filter(t=>isOut(labStatus(t))).length;
+    return '<div class="lt vc" role="button" tabindex="0" data-vid="'+escapeHtml(x.id)+'"><div class="nm"><div class="a">'+escapeHtml(dayName(x.t))+' <span class="num">'+fDate(x.t)+'</span></div><div class="e2">'+(x.lab?escapeHtml(x.lab)+' · ':'')+nTest(x.tests.length)+'</div></div>'+
+      '<div class="vv"><div class="s" style="color:'+(o?ST.hi.c:ST.ok.c)+'">'+(o?'<span class="num">'+o+'</span> خارج النطاق':'كلها ضمن النطاق')+'</div></div><svg class="i sm chev"><use href="#i-chev"/></svg></div>';}).join('')+'</div>';
+  B.innerHTML=h;
+}
+$('rBody').addEventListener('click',e=>{ if(tab!=='lab') return; const el=e.target.closest('.lt'); if(!el) return; if(el.classList.contains('vc')) openVisit(el.dataset.vid); else openTest(el.dataset.key); });
+async function labPdfFor(vs, btn){
+  if(!vs.length) return alertBox('التقرير','لا توجد نتائج مختبر في الفترة المختارة.');
+  const old=btn.innerHTML; btn.disabled=true; btn.textContent='جارٍ التجهيز…';
+  try{ await new Promise(r=>setTimeout(r,30)); const b=makeLabPdf(vs); await shareOrDownload(b,'تقرير-المختبر_'+(vs.length===1?isoDate(vs[0].t):fileStamp())+'.pdf'); }
+  catch(e){ alertBox('خطأ','تعذر إنشاء ملف PDF.'); }
+  finally{ btn.disabled=false; btn.innerHTML=old; }
+}
+function wrapLines(g,text,maxW){
+  const words=String(text||'').split(/\s+/); const lines=[]; let cur='';
+  words.forEach(w=>{ const t=cur?cur+' '+w:w; if(g.measureText(t).width>maxW&&cur){ lines.push(cur); cur=w; } else cur=t; });
+  if(cur) lines.push(cur); return lines;
+}
+function makeLabPdf(vs){
+  vs=vs.slice().sort((a,b)=>b.t-a.t); const v=vs[0];
+  const PW=595.28, PH=841.89, S=2, W=Math.round(PW*S), H=Math.round(PH*S), M=36*S, CW=W-2*M;
+  const ff=getComputedStyle(document.body).fontFamily;
+  const font=(sz,b)=>(b?'600 ':'400 ')+(sz*S)+'px '+ff;
+  const bottom=H-M-26*S; const pages=[]; let c,g,y;
+  const fit=(t,maxW)=>{ t=String(t); if(g.measureText(t).width<=maxW) return t; while(t.length>1&&g.measureText(t+'…').width>maxW) t=t.slice(0,-1); return t+'…'; };
+  const head=vs.length===1?('الزيارة: '+fDate(v.t)+(v.lab?' · '+v.lab:'')):('الفترة: '+fDate(vs[vs.length-1].t)+' – '+fDate(v.t)+' · '+nVisit(vs.length)+'، والجدول لآخرها ('+fDate(v.t)+')');
+  const newPage=()=>{ c=document.createElement('canvas'); c.width=W; c.height=H; g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.direction='rtl'; g.textBaseline='middle'; pages.push(c);
+    if(pages.length>1){ g.textAlign='right'; g.fillStyle='#231F5C'; g.font=font(12,true); g.fillText('نتائج المختبر'+(settings.name?' — '+settings.name:'')+' · '+fDate(v.t),W-M,M+8*S); y=M+26*S; } else y=M; };
+  const ensure=h=>{ if(y+h>bottom) newPage(); };
+  newPage();
+  g.fillStyle='#231F5C'; g.fillRect(M,y,CW,66*S);
+  g.fillStyle='#fff'; g.textAlign='right'; g.font=font(18,true); g.fillText('تقرير نتائج المختبر',W-M-14*S,y+22*S);
+  g.font=font(11); g.fillText(fit((settings.name?'الاسم: '+settings.name+'   ·   ':'')+head,CW-110*S),W-M-14*S,y+47*S);
+  g.textAlign='left'; g.font=font(10); g.fillText('مؤشرات',M+14*S,y+22*S); y+=80*S;
+  const outs=v.tests.filter(t=>isOut(labStatus(t)));
+  g.font=font(10);
+  const outLines=outs.map(t=>{const st=labStatus(t); return {t, st, txt:tName(t)+(tEn(t)?' ('+tEn(t)+')':'')+': '+valTxt(t)+(t.unit?' '+t.unit:'')+' · '+st.l+(fmtRange(t.lo,t.hi)?' · النطاق '+fmtRange(t.lo,t.hi):'')};});
+  const boxH=(outs.length?outs.length*17:17)*S+34*S;
+  ensure(boxH);
+  g.fillStyle=outs.length?'#FDF2F2':'#EEF7F1'; g.fillRect(M,y,CW,boxH);
+  g.fillStyle=outs.length?'#991B1B':'#166534'; g.textAlign='right'; g.font=font(12,true);
+  g.fillText(outs.length?'خارج النطاق ('+outs.length+')':'كل النتائج ضمن النطاق',W-M-12*S,y+16*S);
+  let yy=y+36*S;
+  outLines.forEach(o=>{ g.fillStyle=o.st.c; g.beginPath(); g.arc(W-M-16*S,yy,3.5*S,0,Math.PI*2); g.fill(); g.fillStyle='#16161D'; g.font=font(10); g.fillText(fit(o.txt,CW-40*S),W-M-26*S,yy); yy+=17*S; });
+  if(!outs.length){ g.fillStyle='#16161D'; g.font=font(10); g.fillText('لا توجد نتائج خارج النطاق المرجعي في هذه الزيارة.',W-M-12*S,yy); }
+  y+=boxH+14*S;
+  const cols=[['الفحص',168],['النتيجة',58],['الوحدة',66],['النطاق',78],['التصنيف',76]]; const used=cols.reduce((s,x)=>s+x[1],0)*S; cols.push(['السابقة',(CW-used)/S]);
+  const rowH=19*S;
+  const hdr=()=>{ g.fillStyle='#231F5C'; g.fillRect(M,y,CW,rowH); g.fillStyle='#fff'; g.font=font(9.5,true); g.textAlign='right'; let cx=W-M; cols.forEach(cl=>{g.fillText(cl[0],cx-5*S,y+rowH/2); cx-=cl[1]*S;}); y+=rowH; };
+  const byCat={}; v.tests.forEach(t=>{(byCat[tCat(t)]=byCat[tCat(t)]||[]).push(t);});
+  let first=true;
+  LAB_CATS.forEach(([k,nm])=>{ const a=byCat[k]; if(!a) return; a.sort((x,z)=>(LIB[x.code]?LIB[x.code].i:999)-(LIB[z.code]?LIB[z.code].i:999));
+    ensure(rowH*3+8*S); if(first){ hdr(); first=false; }
+    g.fillStyle='#EEEDF7'; g.fillRect(M,y,CW,rowH); g.fillStyle='#231F5C'; g.font=font(10,true); g.textAlign='right'; g.fillText(nm,W-M-5*S,y+rowH/2); y+=rowH;
+    a.forEach((t,ri)=>{
+      if(y+rowH>bottom){ newPage(); hdr(); }
+      if(ri%2){ g.fillStyle='#F7F7F9'; g.fillRect(M,y,CW,rowH); }
+      const st=labStatus(t), p=prevOf(v,t); let cx=W-M;
+      const pv=p?inUnit(p.t,t):null;
+      const cells=[tName(t)+(tEn(t)?'  '+tEn(t):''), valTxt(t), t.unit||'', fmtRange(t.lo,t.hi)||'—', st.l, p?((pv!=null?fmtN(pv):valTxt(p.t))+'  ('+fDM(p.v.t)+'/'+String(new Date(p.v.t).getFullYear()).slice(2)+')'):'—'];
+      cells.forEach((tx,k2)=>{ const cw=cols[k2][1]*S;
+        if(k2===4){ g.fillStyle=st.c; g.beginPath(); g.arc(cx-8*S,y+rowH/2,3.5*S,0,Math.PI*2); g.fill(); g.fillStyle=st.c; g.font=font(9.5,true); g.textAlign='right'; g.fillText(fit(tx,cw-20*S),cx-15*S,y+rowH/2); }
+        else{ g.font=k2===1?font(10,true):font(9.5); g.fillStyle=k2===5?'#6B6B76':k2===1?st.c:'#16161D'; g.textAlign='right'; g.direction=(k2===0||k2===4)?'rtl':'ltr'; g.fillText(fit(tx,cw-10*S),cx-5*S,y+rowH/2); g.direction='rtl'; }
+        cx-=cw; });
+      g.strokeStyle='#EEEEF2'; g.lineWidth=1; g.beginPath(); g.moveTo(M,y+rowH); g.lineTo(W-M,y+rowH); g.stroke(); y+=rowH;
+    });
+  });
+  y+=14*S;
+  const idx=labIndex(); const trend=outs.map(t=>idx.get(tKey(t))).filter(gr=>gr&&gr.hist.filter(h=>h.v.t<=v.t).length>=2);
+  if(trend.length){
+    ensure(24*S+120*S); g.fillStyle='#16161D'; g.font=font(12,true); g.textAlign='right'; g.fillText('تطور الفحوصات خارج النطاق',W-M,y+8*S); y+=22*S;
+    const cw2=(CW-10*S)/2, ch=112*S;
+    trend.forEach((gr,i)=>{ const gg=Object.assign({},gr,{hist:gr.hist.filter(h=>h.v.t<=v.t)}); gg.last=gg.hist[gg.hist.length-1];
+      if(i%2===0) ensure(ch+10*S);
+      const cxp=i%2===0?W-M-cw2:M;
+      drawLabChart(g,cxp,y,cw2,ch,gg,8.5*S,tName(gg.last.t)+(gg.last.t.unit?' ('+gg.last.t.unit+')':''));
+      g.strokeStyle='#E6E6EC'; g.lineWidth=S; g.strokeRect(cxp,y,cw2,ch);
+      if(i%2===1||i===trend.length-1) y+=ch+10*S; });
+    y+=6*S;
+  }
+  if(v.sum){
+    g.font=font(10.5); const lines=wrapLines(g,v.sum.text,CW-24*S), al=v.sum.ask?wrapLines(g,'تسأل الطبيب عن: '+v.sum.ask,CW-24*S):[];
+    const bh=(lines.length+al.length)*16*S+52*S; ensure(bh);
+    g.fillStyle='#F4F4F7'; g.fillRect(M,y,CW,bh); g.fillStyle='#16161D'; g.textAlign='right'; g.font=font(12,true);
+    g.fillText('ملخص الزيارة ('+(v.sum.prov||'ذكاء اصطناعي')+')',W-M-12*S,y+16*S);
+    let ly=y+36*S; g.font=font(10.5); lines.concat(al).forEach(l=>{ g.fillText(l,W-M-12*S,ly); ly+=16*S; });
+    g.fillStyle='#6B6B76'; g.font=font(8.5); g.fillText('ملخص استرشادي بالذكاء الاصطناعي، وليس تشخيصاً ولا وصفة علاج.',W-M-12*S,ly+2*S);
+    y+=bh+10*S;
+  }
+  const gen=Date.now(), out=[];
+  pages.forEach((cv,pi)=>{ const g2=cv.getContext('2d'); g2.direction='rtl'; g2.textBaseline='middle'; g2.fillStyle='#8A8A94'; g2.font=font(8); g2.textAlign='right';
+    g2.fillText('التصنيف حسب النطاق المكتوب في ورقة المختبر، أو النطاق الشائع إذا لم يُكتب. استرشادي ولا يغني عن الطبيب.',W-M,H-M-6*S);
+    g2.textAlign='left'; g2.direction='ltr'; g2.fillText((pi+1)+' / '+pages.length+'   ·   '+fDate(gen)+' '+isoTime(gen),M,H-M-6*S);
+    out.push({jpg:dataURLBytes(cv.toDataURL('image/jpeg',0.9)),w:W,h:H}); });
+  return buildPdf(out,PW,PH);
+}
+function labCsv(vs){
+  const lines=[['التاريخ','المختبر','الفئة','الفحص','الاسم في الورقة','النتيجة','الوحدة','النطاق','التصنيف']];
+  vs.slice().sort((a,b)=>a.t-b.t).forEach(v=>v.tests.forEach(t=>{ lines.push([fDate(v.t),v.lab||'',CAT_NAME[tCat(t)],tName(t),t.name||'',valTxt(t),t.unit||'',fmtRange(t.lo,t.hi),labStatus(t).l]); }));
+  return '﻿'+lines.map(l=>l.map(csvCell).join(',')).join('\r\n');
+}
+
+$('vwClose').onclick=closeViewer; $('viewer').addEventListener('click',e=>{ if(e.target===$('viewer')) closeViewer(); });
 
 /* ---------- تشغيل ---------- */
 renderHome();
