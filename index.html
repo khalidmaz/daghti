@@ -228,15 +228,37 @@ input[type=date],input[type=time]{min-width:0;max-width:100%;-webkit-appearance:
 .spd .best{color:#166534;font-weight:500}
 ol.steps{padding-inline-start:20px;line-height:1.9;margin:6px 0 10px}
 a{color:var(--navy2)}
-.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:4px 0}
-.switch input{width:22px;height:22px;flex:none;accent-color:var(--navy)}
 .ptxt{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 10px}
-details.guide-box summary{cursor:pointer;font-size:16px;font-weight:600;min-height:28px;list-style:none;display:flex;justify-content:space-between;align-items:center}
-details.guide-box summary::-webkit-details-marker{display:none}
-details.guide-box summary .i{transition:transform .15s var(--ease)}
-details.guide-box[open] summary .i{transform:rotate(180deg)}
 .guide-box h3{font-size:15px;font-weight:600;margin:16px 0 4px}
 .guide-box p{font-size:14px;line-height:1.8;margin:0;color:var(--text2)}
+.grph{font-size:16px;font-weight:700;color:var(--navy);margin:20px 4px 8px}
+.sgrp{background:var(--card);border-radius:16px;overflow:hidden}
+.srow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:7px 14px;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;text-align:start;font-size:17px;font-weight:500;color:var(--text)}
+.sgrp>.srow:first-child{border-top:0}
+button.srow:active,label.srow:active{background:#F1F1F6;transform:none}
+.srow:focus-visible{outline-offset:-3px}
+label.srow{cursor:pointer}
+.sib{width:34px;height:34px;border-radius:10px;background:#EEEDF7;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sib .i{width:20px;height:20px}
+.sib.red{background:#FDECEC;color:#C81E1E}
+.st{flex:1;min-width:0;line-height:1.45;overflow-wrap:anywhere}
+.st small{display:block;font-size:13px;font-weight:400;color:var(--muted);line-height:1.5}
+.st small[dir=ltr]{text-align:right}
+.sv{font-size:15px;color:var(--muted);font-weight:400;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
+.srow .cv{transform:rotate(90deg);color:#9A9AA5}
+.srow.sgw{flex-wrap:wrap}
+.srow.sgw .st{flex:1 1 auto}
+.sseg{display:flex;gap:2px;padding:3px;border-radius:12px;background:#EFEFF3;margin-inline-start:auto}
+.sseg .chip{min-height:44px;border-radius:10px;background:transparent;padding:0 12px;justify-content:center}
+.sseg .chip.on{background:var(--navy)}
+.sw{-webkit-appearance:none;appearance:none;position:relative;width:50px;height:30px;border-radius:15px;background:#8E8E9A;margin:0;flex:none;cursor:pointer;transition:background-color .15s var(--ease)}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s var(--ease)}
+.sw:checked{background:var(--navy)}
+.sw:checked::before{transform:translateX(-20px)}
+#setw .panel{outline:none;max-height:96%}
+@media (min-width:700px){#setw .panel{max-width:560px}}
+#setw [data-sw]{display:none}
+#setw [data-sw].on{display:block}
 .ver{text-align:center;font-size:13px;color:var(--muted);margin:20px 0 0}
 
 /* حوار وتنبيه */
@@ -491,7 +513,7 @@ select.fin option{color:#16161D}
 @media (max-width:380px){.row .ps{flex-direction:column;align-items:flex-start}.row .ps .sep{display:none}}
 /* بحث الدليل */
 .gbody.srch{min-height:75dvh}
-.gsearch{display:flex;align-items:center;gap:10px;height:48px;padding-inline:14px 2px;margin-top:14px;border:1.5px solid #E2E2E8;border-radius:12px;background:#fff;scroll-margin-top:calc(var(--sat) + 10px)}
+.gsearch{display:flex;align-items:center;gap:10px;height:48px;padding-inline:14px 2px;margin-top:4px;border:1.5px solid #E2E2E8;border-radius:12px;background:#fff;scroll-margin-top:calc(var(--sat) + 74px)}
 .gsearch:focus-within{border-color:var(--navy)}
 .gsearch>.i{width:18px;height:18px;color:var(--muted)}
 .gsearch .clr{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
@@ -564,6 +586,12 @@ body.noNav .upd{display:none}
   <symbol id="i-list" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m7 15 4-4 3 3 6-6"/><path d="M16 8h4v4"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6.5 6.6 6.5 11.3a6.5 6.5 0 0 1-13 0C5.500 9.600 12 3 12 3z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.500" r="4.500"/><path d="m11.300 12.200 8.700-8.700M16.500 7l3 3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3 4.500v14c4 0 7 .5 9 2 2-1.500 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.500v14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M10.500 18.500h3"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
   <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
@@ -645,104 +673,39 @@ body.noNav .upd{display:none}
   <section class="view" id="v-settings">
     <div class="top"><div class="wrap"><h1 class="ttl" style="padding-bottom:0">الإعدادات</h1></div></div>
     <div class="wrap">
-    <div class="card">
-      <h2>البيانات الشخصية</h2>
-      <label class="f" for="sName">الاسم (يظهر في التقرير)</label>
-      <input class="inp" id="sName" placeholder="مثال: محمد" maxlength="60">
+    <h2 class="grph">الأساسيات</h2>
+    <div class="sgrp">
+      <button type="button" class="srow" data-set="name"><span class="sib"><svg class="i"><use href="#i-user"/></svg></span><span class="st">الاسم</span><span class="sv" id="svName"></span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" data-set="cond"><span class="sib"><svg class="i"><use href="#i-heartpulse"/></svg></span><span class="st">ما الذي تتابعه؟</span><span class="sv" id="svCond"></span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <div class="srow sgw" id="sUnitBox"><span class="sib"><svg class="i"><use href="#i-drop"/></svg></span><span class="st" id="sUnitLbl">وحدة السكر</span><div class="sseg" id="sUnit" role="group" aria-labelledby="sUnitLbl"><button type="button" class="chip" data-u="mmol">ملمول/لتر</button><button type="button" class="chip" data-u="mg">ملغ/دسل</button></div></div>
     </div>
-
-    <div class="card">
-      <h2>ما الذي تتابعه؟</h2>
-      <div class="chips" id="sCond">
-        <button class="chip" data-c="bp">الضغط فقط</button>
-        <button class="chip" data-c="dm">السكري</button>
-        <button class="chip" data-c="both">الضغط والسكري</button>
-        <button class="chip" data-c="watch">مراقبة فقط</button>
-      </div>
-      <p class="ptxt" id="sCondInfo" style="margin-top:10px"></p>
-      <div id="sUnitBox">
-        <label class="f">وحدة السكر</label>
-        <div class="chips" id="sUnit">
-          <button class="chip" data-u="mmol">ملمول/لتر</button>
-          <button class="chip" data-u="mg">ملغ/دسل</button>
-        </div>
-      </div>
+    <h2 class="grph">القراءة والصور</h2>
+    <div class="sgrp">
+      <button type="button" class="srow" data-set="key"><span class="sib"><svg class="i"><use href="#i-key"/></svg></span><span class="st">خدمة القراءة والمفتاح<small id="svProv" dir="ltr"></small></span><span class="sv" id="svKey"></span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <label class="srow"><span class="sib"><svg class="i"><use href="#i-scan"/></svg></span><span class="st">القراءة التلقائية بعد التصوير<small>تبدأ قراءة الأرقام وحدها</small></span><input type="checkbox" role="switch" class="sw" id="sAuto"></label>
+      <label class="srow"><span class="sib"><svg class="i"><use href="#i-photo"/></svg></span><span class="st">حفظ صورة الجهاز مع كل قراءة<small>تُحفظ مصغّرة في جهازك</small></span><input type="checkbox" role="switch" class="sw" id="sPhotos"></label>
+      <label class="srow"><span class="sib"><svg class="i"><use href="#i-crop"/></svg></span><span class="st">قص الصورة تلقائياً على الجهاز<small>يعمل مع القراءة التلقائية، ويُعدَّل بزر «تعديل القص»</small></span><input type="checkbox" role="switch" class="sw" id="sCrop"></label>
+      <label class="srow"><span class="sib"><svg class="i"><use href="#i-sun"/></svg></span><span class="st">تحسين الإضاءة والتباين<small>لصور الجهاز</small></span><input type="checkbox" role="switch" class="sw" id="sEnh"></label>
     </div>
-
-    <div class="card">
-      <h2>القراءة التلقائية للأرقام</h2>
-      <p class="ptxt">يرسل التطبيق صورة شاشة الجهاز أو ورقة المختبر إلى خدمة ذكاء اصطناعي تقرأ الأرقام، ويستخدمها أيضاً لملخص زيارة المختبر. اختر الخدمة وأدخل مفتاحها مرة واحدة:</p>
-      <div class="chips" id="sProv" style="margin-bottom:12px">
-        <button class="chip" data-p="gemini">Gemini (مجاني)</button>
-        <button class="chip" data-p="claude">Claude (مدفوع)</button>
-      </div>
-      <div id="pGemini">
-        <ol class="steps small">
-          <li>افتح <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> وسجّل الدخول بحساب Google.</li>
-          <li>اضغط <b>Create API key</b>، وإذا طُلب منك مشروع فاختر الموجود أو أنشئ مشروعاً جديداً.</li>
-          <li>انسخ المفتاح والصقه هنا، ثم اضغط <b>حفظ واختبار</b>.</li>
-        </ol>
-        <p class="ptxt">مجاني. في الباقة المجانية قد تستخدم Google الصور المرسلة لتحسين خدماتها. صورة الجهاز لا تحتوي إلا على شاشته، أما ورقة المختبر فقد تحتوي على اسمك، فغطّه قبل التصوير إذا أردت.</p>
-      </div>
-      <div id="pClaude">
-        <ol class="steps small">
-          <li>افتح <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> وأنشئ حساباً.</li>
-          <li>من <b>Billing</b> اشحن رصيداً ببطاقة (أقل شحنة عادةً 5 دولارات، وتكفي لأكثر من ألف قراءة).</li>
-          <li>من <b>API Keys</b> اضغط <b>Create Key</b>، وانسخه والصقه هنا، ثم اضغط <b>حفظ واختبار</b>.</li>
-        </ol>
-        <p class="ptxt">مدفوع بتكلفة بسيطة جداً لكل صورة. لا تدرّب Anthropic نماذجها على بيانات الـ API.</p>
-      </div>
-      <label class="f" id="sKeyLbl" for="sKey">المفتاح</label>
-      <input class="inp" id="sKey" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr">
-      <div class="btnrow" style="margin-top:10px">
-        <button class="btn" id="sKeySave">حفظ واختبار</button>
-        <button class="btn ghost" id="sKeyDel">مسح المفتاح</button>
-      </div>
-      <div class="status" id="sKeyStatus"></div>
-      <div id="gemModelBox" style="margin-top:14px">
-        <label class="f" for="sGemModel">نموذج Gemini</label>
-        <select class="inp" id="sGemModel" dir="ltr"></select>
-        <button class="btn light" id="sSpeed" style="width:100%;margin-top:10px"><svg class="i"><use href="#i-bolt"/></svg>اختبار السرعة</button>
-        <div id="sSpeedOut"></div>
-      </div>
-      <div class="switch"><span>اقرأ الصورة تلقائياً بعد التصوير</span><input type="checkbox" id="sAuto"></div>
-      <p class="ptxt" style="margin:6px 0 0">المفاتيح تبقى في جهازك فقط. النموذج المستخدم: <span id="sModel" class="num">—</span></p>
+    <h2 class="grph">البيانات</h2>
+    <div class="sgrp">
+      <button type="button" class="srow" data-set="backup"><span class="sib"><svg class="i"><use href="#i-down"/></svg></span><span class="st">نسخة احتياطية</span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" data-set="del"><span class="sib red"><svg class="i"><use href="#i-trash"/></svg></span><span class="st">حذف البيانات</span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
     </div>
-
-    <div class="card">
-      <h2>الصور</h2>
-      <div class="switch"><span>احفظ صورة الجهاز مع كل قراءة</span><input type="checkbox" id="sPhotos"></div>
-      <div class="switch"><span>قص الصورة تلقائياً على الجهاز</span><input type="checkbox" id="sCrop"></div>
-      <div class="switch"><span>تحسين الإضاءة والتباين</span><input type="checkbox" id="sEnh"></div>
-      <p class="ptxt" style="margin:6px 0 0">تُحفظ الصور مصغّرة في جهازك. القص التلقائي يعمل مع القراءة التلقائية، ويمكنك تعديله بزر «تعديل القص».</p>
+    <h2 class="grph">التطبيق</h2>
+    <div class="sgrp">
+      <button type="button" class="srow" id="bGuide"><span class="sib"><svg class="i"><use href="#i-book"/></svg></span><span class="st">دليل الاستخدام</span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" id="bInst"><span class="sib"><svg class="i"><use href="#i-phone"/></svg></span><span class="st">طريقة تثبيت التطبيق</span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" id="bShare"><span class="sib"><svg class="i"><use href="#i-share"/></svg></span><span class="st">مشاركة التطبيق<small>كل جهاز يحفظ بياناته ومفتاحه الخاص</small></span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
     </div>
-
-    <div class="card">
-      <h2>تثبيت التطبيق</h2>
-      <p class="ptxt">أضف التطبيق إلى الشاشة الرئيسية ليفتح كأي تطبيق ويعمل بدون إنترنت.</p>
-      <button class="btn light" id="bInst" style="width:100%"><svg class="i"><use href="#i-down"/></svg>طريقة تثبيت التطبيق</button>
+    <p class="ver">مؤشرات · الإصدار <span class="num" id="appVer"></span></p>
     </div>
+  </section>
 
-    <div class="card">
-      <h2>مشاركة التطبيق</h2>
-      <p class="ptxt">أرسل رابط التطبيق لمن تريد، مع طريقة إضافته إلى الشاشة الرئيسية. كل جهاز يحفظ بياناته ومفتاحه الخاص.</p>
-      <button class="btn light" id="bShare" style="width:100%"><svg class="i"><use href="#i-share"/></svg>مشاركة التطبيق</button>
-    </div>
-
-    <div class="card">
-      <h2>النسخ الاحتياطي</h2>
-      <p class="ptxt">البيانات محفوظة في هذا الجهاز فقط. صدّر نسخة احتياطية من وقت لآخر واحفظها في الملفات أو iCloud أو Drive.</p>
-      <div class="btnrow" style="flex-wrap:wrap">
-        <button class="btn" id="bExport"><svg class="i"><use href="#i-down"/></svg>تصدير نسخة</button>
-        <button class="btn light" id="bImport"><svg class="i"><use href="#i-up"/></svg>استيراد نسخة</button>
-      </div>
-      <input type="file" id="bFile" accept=".json,application/json" class="hide">
-      <p class="ptxt" id="bInfo" style="margin:10px 0 0"></p>
-    </div>
-
-    <div class="card">
-      <details class="guide-box" id="guide">
-        <summary>طريقة الاستخدام<svg class="i sm"><use href="#i-chev"/></svg></summary>
+  <!-- دليل الاستخدام: صفحة ترجع إلى الإعدادات -->
+  <section class="view" id="v-guide">
+    <div class="top"><div class="wrap"><div class="sh"><button type="button" class="bk" data-back aria-label="رجوع"><svg class="i"><use href="#i-chev"/></svg></button><h2>دليل الاستخدام</h2></div></div></div>
+    <div class="wrap"><div class="card guide-box">
         <div class="gbody" id="gBody">
         <label class="gsearch"><svg class="i"><use href="#i-search"/></svg><span class="gfield"><input id="gQ" type="search" placeholder="ابحث في الدليل" aria-label="ابحث في الدليل" maxlength="40" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false"><span class="gghost" id="gGh" aria-hidden="true"></span></span><button type="button" class="clr hide" id="gQx" aria-label="مسح البحث"><svg class="i sm"><use href="#i-x"/></svg></button></label>
         <p class="gmsg hide" id="gNear">لا يوجد بند فيه كل الكلمات. هذه أقرب النتائج:</p>
@@ -751,6 +714,7 @@ body.noNav .upd{display:none}
           <li data-k="تنزيل ايفون اندرويد ايباد Safari Chrome">طريقة تثبيت التطبيق: من الإعدادات اضغط «طريقة تثبيت التطبيق» لعرض خطوات مرسومة حسب جهازك لإضافته إلى الشاشة الرئيسية. وتظهر الخطوات وحدها أول مرة تفتح فيها الرابط من متصفح الجوال أو الآيباد، وزر «لاحقاً» يغلقها.</li>
           <li>التبويبات في أعلى صفحة السجل: الضغط والسكر والمختبر. زر الكاميرا وزر «إدخال يدوي» يسجّلان في التبويب المفتوح.</li>
           <li data-k="حالة سكري مراقبة">من «ما الذي تتابعه؟» في الإعدادات تختار ظهور الضغط أو السكر أو كليهما. تبويب المختبر يظهر دائماً، ولا تُحذف أي قراءات عند التغيير.</li>
+          <li data-k="ضبط خيارات تغيير">كل بند في الإعدادات سطر تظهر حالته بجانبه. المفاتيح ووحدة السكر تتغيّر من السطر نفسه، والبنود التي بجانبها سهم تُفتح بالضغط عليها، والرجوع منها يعيدك إلى الإعدادات.</li>
           <li data-k="بيانات شخصية">الاسم الذي تكتبه في الإعدادات يظهر في أعلى السجل وفي التقارير.</li>
           <li data-k="اوفلاين نت اتصال">يعمل التطبيق بدون إنترنت، ما عدا القراءة التلقائية والملخص والتحديث.</li>
         </ul></section>
@@ -822,19 +786,19 @@ body.noNav .upd{display:none}
           <li data-k="فرق قارن">«مقارنة» تختار تلقائياً الزيارة السابقة التي تشترك مع هذه الزيارة في أكثر الفحوصات، ويمكنك تغيير الزيارتين. «ما تغيّر» يعرض ما تحسّن وما ساء، و«الكل» يعرض كل الفحوصات. وتظهر من زيارتين فأكثر.</li>
         </ul></section>
         <section class="gsec"><h3>القراءة التلقائية ومفتاحها</h3><ul>
-          <li data-k="API ذكاء اصطناعي جيميني كلود اشتراك">اختر الخدمة في الإعدادات: Gemini (مجاني) أو Claude (مدفوع)، واتبع الخطوات المكتوبة للحصول على المفتاح، ثم الصقه واضغط «حفظ واختبار».</li>
+          <li data-k="API ذكاء اصطناعي جيميني كلود اشتراك">من الإعدادات افتح «خدمة القراءة والمفتاح»، واختر Gemini (مجاني) أو Claude (مدفوع)، واتبع الخطوات المكتوبة للحصول على المفتاح، ثم الصقه واضغط «حفظ واختبار».</li>
           <li data-k="خصوصية حذف">المفاتيح تبقى في جهازك فقط، ولا تدخل في النسخة الاحتياطية. وزر «مسح المفتاح» يزيله.</li>
-          <li data-k="بطيء زحمة موديل">«اختبار السرعة» يجرّب نماذج Gemini ويبيّن الأسرع. وإذا اخترت نموذجاً بنفسك يُستخدم وحده بدون بديل، و«تلقائي» يجرّب نموذجاً آخر إذا لم يرد الأول.</li>
-          <li data-k="تعطيل تشغيل">«اقرأ الصورة تلقائياً بعد التصوير»: إذا أوقفته فلن تبدأ القراءة إلا بزر «اقرأ الأرقام».</li>
+          <li data-k="بطيء زحمة موديل">في النافذة نفسها «اختبار السرعة» يجرّب نماذج Gemini ويبيّن الأسرع. وإذا اخترت نموذجاً بنفسك يُستخدم وحده بدون بديل، و«تلقائي» يجرّب نموذجاً آخر إذا لم يرد الأول.</li>
+          <li data-k="تعطيل تشغيل">مفتاح «القراءة التلقائية بعد التصوير» في الإعدادات: إذا أوقفته فلن تبدأ القراءة إلا بزر «اقرأ الأرقام».</li>
         </ul></section>
         <section class="gsec"><h3>الصور</h3><ul>
-          <li data-k="كاميرا جودة مساحة">من الإعدادات تختار حفظ صورة الجهاز مع كل قراءة، والقص التلقائي على الجهاز، وتحسين الإضاءة والتباين.</li>
+          <li data-k="كاميرا جودة مساحة">من مجموعة «القراءة والصور» في الإعدادات تختار حفظ صورة الجهاز مع كل قراءة، والقص التلقائي على الجهاز، وتحسين الإضاءة والتباين.</li>
         </ul></section>
         <section class="gsec"><h3>النسخ الاحتياطي والمشاركة</h3><ul>
-          <li data-k="باك اب حفظ">البيانات محفوظة في هذا الجهاز فقط. «تصدير نسخة» يحفظ ملفاً فيه القراءات والنتائج والصور، فاحتفظ به في مكان آمن.</li>
+          <li data-k="باك اب حفظ">البيانات محفوظة في هذا الجهاز فقط. من الإعدادات افتح «نسخة احتياطية»: «تصدير نسخة» يحفظ ملفاً فيه القراءات والنتائج والصور، فاحتفظ به في مكان آمن.</li>
           <li data-k="استرجاع ارجاع جهاز جديد نقل">«استيراد نسخة» يدمج الملف مع الموجود، والمكرر يبقى منه الأحدث تعديلاً.</li>
           <li data-k="ازالة فقدان ضياع">في الآيفون: حذف التطبيق من الشاشة الرئيسية يمسح بياناته. صدّر نسخة احتياطية قبل ذلك.</li>
-          <li data-k="ارسال صديق">«مشاركة التطبيق» يرسل الرابط مع طريقة الإضافة إلى الشاشة الرئيسية. كل جهاز يحفظ بياناته ومفتاحه الخاص.</li>
+          <li data-k="ارسال صديق">«مشاركة التطبيق» في الإعدادات يرسل الرابط مع طريقة الإضافة إلى الشاشة الرئيسية. كل جهاز يحفظ بياناته ومفتاحه الخاص.</li>
         </ul></section>
         <section class="gsec"><h3>التحديث</h3><ul>
           <li data-k="نسخة جديدة ابديت">عند توفر إصدار جديد يظهر في أعلى الشاشة شريط «يتوفر إصدار جديد». اضغط «تحديث» ولن تتأثر بياناتك، أو أخفِه بزر الإغلاق.</li>
@@ -844,25 +808,14 @@ body.noNav .upd{display:none}
           <li data-k="تكميل مرادف">يفهم البحث الكلمات المتقاربة، مثل حذف ومسح وإزالة. وأثناء الكتابة يظهر باقي الكلمة باهتاً: اضغط عليه أو على زر البحث في لوحة المفاتيح لإكمالها، أو أكمل الكتابة.</li>
         </ul></section>
         <section class="gsec"><h3>حذف البيانات</h3><ul>
-          <li data-k="مسح تصفير">في آخر الإعدادات تحذف بيانات الضغط أو السكر أو المختبر كل نوع وحده، وبجانبه عدد المحفوظ، أو «حذف كل البيانات».</li>
+          <li data-k="مسح تصفير">من الإعدادات افتح «حذف البيانات» لتحذف بيانات الضغط أو السكر أو المختبر كل نوع وحده، وبجانبه عدد المحفوظ، أو «حذف كل البيانات».</li>
           <li>يطلب التطبيق التأكيد مرتين، ولا يمكن الاسترجاع بعد الحذف إلا من نسخة احتياطية.</li>
         </ul></section>
         <section class="gsec"><h3>تنبيه</h3><ul>
           <li data-k="دكتور تشخيص">التصنيف والملخص استرشاديان ولا يغنيان عن استشارة الطبيب.</li>
         </ul></section>
         </div>
-      </details>
-    </div>
-
-    <div class="card">
-      <h2>حذف البيانات</h2>
-      <div class="delrow"><i style="background:#FF6B6B"></i><div><b>بيانات الضغط</b><span id="dn-bp"></span></div><button class="btn ghost delb" data-del="bp" aria-label="حذف بيانات الضغط"><svg class="i"><use href="#i-trash"/></svg>حذف</button></div>
-      <div class="delrow"><i style="background:#4DA3FF"></i><div><b>بيانات السكر</b><span id="dn-su"></span></div><button class="btn ghost delb" data-del="su" aria-label="حذف بيانات السكر"><svg class="i"><use href="#i-trash"/></svg>حذف</button></div>
-      <div class="delrow"><i style="background:#3A357D"></i><div><b>بيانات المختبر</b><span id="dn-lab"></span></div><button class="btn ghost delb" data-del="lab" aria-label="حذف بيانات المختبر"><svg class="i"><use href="#i-trash"/></svg>حذف</button></div>
-      <button class="btn danger" id="bWipe" style="width:100%;margin-top:12px"><svg class="i"><use href="#i-trash"/></svg>حذف كل البيانات</button>
-    </div>
-    <p class="ver">مؤشرات · الإصدار <span class="num" id="appVer"></span></p>
-    </div>
+    </div></div>
   </section>
 </main>
 
@@ -950,6 +903,81 @@ body.noNav .upd{display:none}
   </div>
 </div>
 
+<!-- نوافذ الإعدادات: قسم واحد يظهر حسب السطر -->
+<div class="sheet" id="setw" role="dialog" aria-modal="true" aria-labelledby="setwT">
+  <div class="panel" tabindex="-1">
+    <div class="grab"></div>
+    <div class="ph"><h3 id="setwT"></h3><button type="button" class="x" data-setx aria-label="إغلاق"><svg class="i sm"><use href="#i-x"/></svg></button></div>
+    <div data-sw="name">
+      <label class="f" for="sName">يظهر في أعلى السجل وفي التقارير</label>
+      <input class="inp" id="sName" placeholder="مثال: محمد" maxlength="60" enterkeyhint="done" autocomplete="off">
+      <button type="button" class="btn" id="sNameSave" style="width:100%;margin-top:12px">حفظ</button>
+    </div>
+    <div data-sw="cond">
+      <div class="chips" id="sCond">
+        <button class="chip" data-c="bp">الضغط فقط</button>
+        <button class="chip" data-c="dm">السكري</button>
+        <button class="chip" data-c="both">الضغط والسكري</button>
+        <button class="chip" data-c="watch">مراقبة فقط</button>
+      </div>
+      <p class="ptxt" id="sCondInfo" style="margin-top:10px"></p>
+    </div>
+    <div data-sw="key">
+      <p class="ptxt">يرسل التطبيق صورة شاشة الجهاز أو ورقة المختبر إلى خدمة ذكاء اصطناعي تقرأ الأرقام، ويستخدمها أيضاً لملخص زيارة المختبر. اختر الخدمة وأدخل مفتاحها مرة واحدة:</p>
+      <div class="chips" id="sProv" style="margin-bottom:12px">
+        <button class="chip" data-p="gemini">Gemini (مجاني)</button>
+        <button class="chip" data-p="claude">Claude (مدفوع)</button>
+      </div>
+      <div id="pGemini">
+        <ol class="steps small">
+          <li>افتح <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> وسجّل الدخول بحساب Google.</li>
+          <li>اضغط <b>Create API key</b>، وإذا طُلب منك مشروع فاختر الموجود أو أنشئ مشروعاً جديداً.</li>
+          <li>انسخ المفتاح والصقه هنا، ثم اضغط <b>حفظ واختبار</b>.</li>
+        </ol>
+        <p class="ptxt">مجاني. في الباقة المجانية قد تستخدم Google الصور المرسلة لتحسين خدماتها. صورة الجهاز لا تحتوي إلا على شاشته، أما ورقة المختبر فقد تحتوي على اسمك، فغطّه قبل التصوير إذا أردت.</p>
+      </div>
+      <div id="pClaude">
+        <ol class="steps small">
+          <li>افتح <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> وأنشئ حساباً.</li>
+          <li>من <b>Billing</b> اشحن رصيداً ببطاقة (أقل شحنة عادةً 5 دولارات، وتكفي لأكثر من ألف قراءة).</li>
+          <li>من <b>API Keys</b> اضغط <b>Create Key</b>، وانسخه والصقه هنا، ثم اضغط <b>حفظ واختبار</b>.</li>
+        </ol>
+        <p class="ptxt">مدفوع بتكلفة بسيطة جداً لكل صورة. لا تدرّب Anthropic نماذجها على بيانات الـ API.</p>
+      </div>
+      <label class="f" id="sKeyLbl" for="sKey">المفتاح</label>
+      <input class="inp" id="sKey" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr">
+      <div class="btnrow" style="margin-top:10px">
+        <button class="btn" id="sKeySave">حفظ واختبار</button>
+        <button class="btn ghost" id="sKeyDel">مسح المفتاح</button>
+      </div>
+      <div class="status" id="sKeyStatus"></div>
+      <div id="gemModelBox" style="margin-top:14px">
+        <label class="f" for="sGemModel">نموذج Gemini</label>
+        <select class="inp" id="sGemModel" dir="ltr"></select>
+        <button class="btn light" id="sSpeed" style="width:100%;margin-top:10px"><svg class="i"><use href="#i-bolt"/></svg>اختبار السرعة</button>
+        <div id="sSpeedOut"></div>
+      </div>
+      <p class="ptxt" style="margin:14px 0 0">المفاتيح تبقى في جهازك فقط. النموذج المستخدم: <span id="sModel" class="num">—</span></p>
+    </div>
+    <div data-sw="backup">
+      <p class="ptxt">البيانات محفوظة في هذا الجهاز فقط. صدّر نسخة احتياطية من وقت لآخر واحفظها في الملفات أو iCloud أو Drive.</p>
+      <div class="btnrow" style="flex-wrap:wrap">
+        <button class="btn" id="bExport"><svg class="i"><use href="#i-down"/></svg>تصدير نسخة</button>
+        <button class="btn light" id="bImport"><svg class="i"><use href="#i-up"/></svg>استيراد نسخة</button>
+      </div>
+      <input type="file" id="bFile" accept=".json,application/json" class="hide">
+      <p class="ptxt" id="bInfo" style="margin:10px 0 0"></p>
+    </div>
+    <div data-sw="del">
+      <div class="delrow"><i style="background:#FF6B6B"></i><div><b>بيانات الضغط</b><span id="dn-bp"></span></div><button class="btn ghost delb" data-del="bp" aria-label="حذف بيانات الضغط"><svg class="i"><use href="#i-trash"/></svg>حذف</button></div>
+      <div class="delrow"><i style="background:#4DA3FF"></i><div><b>بيانات السكر</b><span id="dn-su"></span></div><button class="btn ghost delb" data-del="su" aria-label="حذف بيانات السكر"><svg class="i"><use href="#i-trash"/></svg>حذف</button></div>
+      <div class="delrow"><i style="background:#3A357D"></i><div><b>بيانات المختبر</b><span id="dn-lab"></span></div><button class="btn ghost delb" data-del="lab" aria-label="حذف بيانات المختبر"><svg class="i"><use href="#i-trash"/></svg>حذف</button></div>
+      <button class="btn danger" id="bWipe" style="width:100%;margin-top:12px"><svg class="i"><use href="#i-trash"/></svg>حذف كل البيانات</button>
+    </div>
+    <button type="button" class="btn ghost" data-setx style="width:100%;margin-top:12px">إغلاق</button>
+  </div>
+</div>
+
 <!-- إضافة نتائج مختبر -->
 <div class="sheet" id="labAdd">
   <div class="panel">
@@ -1008,9 +1036,9 @@ body.noNav .upd{display:none}
 
 <script>
 'use strict';
-const APP_VERSION = '6.5';
+const APP_VERSION = '6.6';
 /* مثل رقم الكاش في sw.js (daghti-vN)، ويُرفع معه في كل تسليم */
-const APP_BUILD = 15;
+const APP_BUILD = 16;
 const APP_URL = 'https://khalidmaz.github.io/daghti/';
 const LS_REC = 'daghti.records.v1';
 const LS_SUG = 'daghti.sugar.v1';
@@ -1210,7 +1238,7 @@ let curView='home';
 function showView(v){
   curView=v;
   document.querySelectorAll('.view').forEach(e=>e.classList.toggle('active', e.id==='v-'+v));
-  const nv=/^lab-/.test(v)?'home':v;
+  const nv=/^lab-/.test(v)?'home':v==='guide'?'settings':v;
   document.querySelectorAll('nav.bar button[data-v]').forEach(b=>b.classList.toggle('active', b.dataset.v===nv));
   document.body.classList.toggle('noNav', v==='lab-review');
   if(v==='home') renderHome();
@@ -1816,7 +1844,8 @@ document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return;
   if($('labPick').classList.contains('open')) return closePicker();
   if($('labAdd').classList.contains('open')) return closeLabAdd();
   if($('detail').classList.contains('open')) closeDetail(); else if($('entry').classList.contains('open')) closeEntry();
-  else if(/^lab-/.test(curView)) goBack(); });
+  else if($('setw').classList.contains('open')) closeSet();
+  else if(/^lab-/.test(curView)||(curView==='guide'&&document.activeElement!==$('gQ'))) goBack(); });
 
 /* السحب للأسفل لإغلاق النافذة */
 function sheetDrag(sheet, close){
@@ -2217,7 +2246,9 @@ const COND_INFO={
   watch:'تظهر التبويبات الثلاثة، وتُصنَّف قراءات السكر حسب الحدود الطبيعية.'
 };
 function renderSettings(){
-  $('sName').value=settings.name||'';
+  $('sName').value=settings.name||''; $('svName').textContent=settings.name||'غير مكتوب';
+  $('svCond').textContent={bp:'الضغط فقط',dm:'السكري',both:'الضغط والسكري',watch:'مراقبة فقط'}[settings.cond];
+  $('svProv').textContent=provName(); $('svKey').textContent=curKey()?'محفوظ':'لا يوجد مفتاح';
   document.querySelectorAll('#sCond .chip').forEach(c=>{const on=c.dataset.c===settings.cond; c.classList.toggle('on',on); c.setAttribute('aria-pressed',on);});
   $('sCondInfo').textContent=COND_INFO[settings.cond]+' لا تُحذف أي قراءات عند التغيير.';
   $('sUnitBox').classList.toggle('hide', settings.cond==='bp');
@@ -2298,7 +2329,42 @@ $('sSpeed').onclick=async()=>{
 
 $('sProv').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return;
   settings.provider=b.dataset.p; saveSettings(); clearStatus($('sKeyStatus')); renderSettings();});
-$('sName').addEventListener('change',()=>{settings.name=$('sName').value.trim().slice(0,60); saveSettings(); renderHome(); toast('تم الحفظ');});
+function saveName(){ const n=$('sName').value.trim().slice(0,60); if(n===(settings.name||'')) return; settings.name=n; saveSettings(); renderHome(); renderSettings(); toast('تم الحفظ'); }
+$('sName').addEventListener('change',saveName);
+$('sName').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); closeSet(); } });
+$('sNameSave').onclick=()=>closeSet();
+
+/* نوافذ الإعدادات (6.6): كل بند سطر، وتفاصيله هنا. بند جديد = سطر و data-sw بنفس الاسم.
+   النافذة لها خطوة في السجل، و popstate هو الذي يخفيها، فالرجوع يبقى في الإعدادات */
+const SET_T={name:'الاسم',cond:'ما الذي تتابعه؟',key:'خدمة القراءة والمفتاح',backup:'نسخة احتياطية',del:'حذف البيانات'};
+let setOpen='', setClosing=false, setFrom=null;
+const setBg=on=>{ document.querySelector('main').inert=on; document.querySelector('nav.bar').inert=on; };
+function openSet(k,from){
+  if(setOpen||!SET_T[k]) return;
+  setOpen=k; setClosing=false; setFrom=from||null; renderSettings();
+  if(k==='key'&&!$('sKeySave').disabled) clearStatus($('sKeyStatus'));
+  try{ history.pushState({set:1},''); }catch(e){}
+  const w=$('setw'), p=w.querySelector('.panel');
+  $('setwT').textContent=SET_T[k]; w.querySelectorAll('[data-sw]').forEach(d=>d.classList.toggle('on',d.dataset.sw===k));
+  setBg(true); w.classList.add('open'); p.scrollTop=0;
+  if(k==='name') $('sName').focus(); else p.focus({preventScroll:true});
+}
+function closeSet(){ if(!setOpen||setClosing) return; setClosing=true; if(setOpen==='name') saveName(); if(document.activeElement) document.activeElement.blur();
+  history.back(); setTimeout(()=>{ if(setOpen&&setClosing) hideSet(); },600); }
+function hideSet(){ if(setOpen==='name') saveName(); setOpen=''; setClosing=false; $('setw').classList.remove('open'); $('setw').style.cssText=''; setBg(false); if(setFrom) setFrom.focus({preventScroll:true}); setFrom=null; }
+document.querySelectorAll('#v-settings [data-set]').forEach(b=>b.addEventListener('click',()=>openSet(b.dataset.set,b)));
+$('setw').addEventListener('click',e=>{ if(e.target===$('setw')||e.target.closest('[data-setx]')) closeSet(); });
+sheetDrag($('setw'),closeSet);
+$('bGuide').onclick=()=>goSub('guide');
+/* لوحة المفاتيح في الآيفون تغطي أسفل النافذة: نحصرها في الجزء الظاهر. ونعيد الحساب على دفعات لأن iOS لا يبلّغ دائماً */
+function setFit(){
+  const w=$('setw'), vv=window.visualViewport; if(!vv||!setOpen) return;
+  const kb=/^(INPUT|SELECT)$/.test((document.activeElement||{}).tagName||'')&&window.innerHeight-vv.height>120&&vv.scale<1.05;
+  w.style.cssText=kb?'top:'+vv.offsetTop+'px;bottom:auto;height:'+vv.height+'px':'';
+}
+const setFits=()=>[60,150,300,500,800,1200,1600].forEach(t=>setTimeout(setFit,t));
+$('setw').addEventListener('focusin',setFits); $('setw').addEventListener('focusout',setFits);
+if(window.visualViewport){ visualViewport.addEventListener('resize',setFit); visualViewport.addEventListener('scroll',setFit); }
 $('sAuto').addEventListener('change',()=>{settings.autoRead=$('sAuto').checked; saveSettings();});
 $('sPhotos').addEventListener('change',()=>{settings.keepPhotos=$('sPhotos').checked; saveSettings();});
 $('sKeySave').onclick=async()=>{
@@ -2773,7 +2839,7 @@ function onLabListClick(e){
 }
 
 /* ---------- التنقل داخل المختبر ---------- */
-const SUBV={'lab-test':()=>renderTest(),'lab-visit':()=>renderVisit(),'lab-compare':()=>renderCompare(),'lab-review':()=>renderReview()};
+const SUBV={'lab-test':()=>renderTest(),'lab-visit':()=>renderVisit(),'lab-compare':()=>renderCompare(),'lab-review':()=>renderReview(),'guide':()=>{ setCbar('دليل الاستخدام'); Guide.reset(); }};
 let navStack=[];
 function goSub(v){
   navStack.push({v:curView, y:window.scrollY});
@@ -2784,6 +2850,11 @@ function goBack(){ if(navStack.length) history.back(); else showView('home'); }
 let skipPop=false;
 window.addEventListener('popstate',async()=>{
   if(instOpen){ hideInst(); return; }
+  if(setOpen){
+    /* نافذة تأكيد مفتوحة فوق نافذة الإعدادات: الرجوع يلغي التأكيد فقط */
+    if($('dlg').classList.contains('open')&&!setClosing){ try{ history.pushState({set:1},''); }catch(e){} $('dlgB').lastElementChild.click(); return; }
+    hideSet(); return;
+  }
   if(skipPop){ skipPop=false; return; }
   if(curView==='lab-review' && draftDirty){
     try{ history.pushState({sub:'lab-review'},''); }catch(e){}
@@ -2889,7 +2960,7 @@ function setCbar(title, side){
 }
 function updateCbar(){
   let on=false;
-  if(/^lab-/.test(curView)){ const v=$('v-'+curView); const big=v&&v.querySelector('[data-cbt]'), tg=big||(v&&v.querySelector('.top .sh'));
+  if(/^(lab-|guide$)/.test(curView)){ const v=$('v-'+curView); const big=v&&v.querySelector('[data-cbt]'), tg=big||(v&&v.querySelector('.top .sh'));
     /* صفحة الفحص: يظهر لما يدخل الرقم الكبير تحت الشريط. الباقي: لما يختفي العنوان */
     if(tg&&cbar.innerHTML){ on=tg.getBoundingClientRect().bottom < (big?cbar.offsetHeight:0); } }
   if(on!==cbar.classList.contains('show')){ cbar.classList.toggle('show',on); cbar.setAttribute('aria-hidden',on?'false':'true'); const b=cbar.querySelector('.bk'); if(b) b.tabIndex=on?0:-1; }
@@ -3029,7 +3100,7 @@ function closeViewer(){ $('viewer').classList.remove('open'); if(viewerUrl){URL.
 function labLine(t){ const st=labStatus(t); return tName(t)+' ('+(tEn(t)||t.name)+'): '+valTxt(t)+(t.unit?' '+t.unit:'')+(fmtRange(t.lo,t.hi)?' [ref '+fmtRange(t.lo,t.hi)+']':'')+' = '+st.l; }
 async function runSummary(){
   const v=labs.find(x=>x.id===curVisitId); if(!v||sumBusy) return;
-  if(!curKey()) return alertBox('ملخص الزيارة','يحتاج الملخص مفتاح '+provName()+'. أضفه من الإعدادات في «القراءة التلقائية للأرقام».');
+  if(!curKey()) return alertBox('ملخص الزيارة','يحتاج الملخص مفتاح '+provName()+'. أضفه من الإعدادات في «خدمة القراءة والمفتاح».');
   if(v.sum && !await confirmBox('ملخص جديد','سيُستبدل الملخص الحالي بملخص جديد. هل تريد المتابعة؟','متابعة','')) return;
   const prevLines=[]; v.tests.forEach(t=>{ const p=prevOf(v,t); if(p){ const p2=prevOf(p.v,p.t); prevLines.push(tName(t)+': '+fDate(p.v.t)+' '+valTxt(p.t)+(p.t.unit?' '+p.t.unit:'')+(p2?' ; '+fDate(p2.v.t)+' '+valTxt(p2.t)+(p2.t.unit?' '+p2.t.unit:''):'')); } });
   const L=sumLists(v), outs=v.tests.filter(t=>isOut(labStatus(t)));
@@ -3856,6 +3927,7 @@ const Guide={
     const inp=$('gQ'); inp.value+=this.rest; this.q=inp.value; this.rest='';
     inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); this.apply(); return true;
   },
+  reset(){ this.q=''; this.rest=''; $('gQ').value=''; this.apply(); },
   init(){
     const inp=$('gQ'), gh=$('gGh'), cnt={};
     const put=(w,k)=>{ const n=this.norm(w); (cnt[n]=cnt[n]||{w,n,c:0}).c+=k; };
