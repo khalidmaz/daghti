@@ -489,6 +489,74 @@ select.fin option{color:#16161D}
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation-duration:0s!important} }
 @media (max-width:430px){.row{gap:10px;padding:8px 16px}.row .t{width:54px;font-size:14px}.row .v{font-size:21px}.row .ps{font-size:14px;column-gap:5px}.row .nt{padding-inline-start:64px}}
 @media (max-width:380px){.row .ps{flex-direction:column;align-items:flex-start}.row .ps .sep{display:none}}
+/* بحث الدليل */
+.gbody.srch{min-height:75dvh}
+.gsearch{display:flex;align-items:center;gap:10px;height:48px;padding-inline:14px 2px;margin-top:14px;border:1.5px solid #E2E2E8;border-radius:12px;background:#fff;scroll-margin-top:calc(var(--sat) + 10px)}
+.gsearch:focus-within{border-color:var(--navy)}
+.gsearch>.i{width:18px;height:18px;color:var(--muted)}
+.gsearch .clr{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
+.gfield{position:relative;flex:1;min-width:0;height:100%;display:flex;align-items:center}
+.gfield input{width:100%;height:100%;border:0;padding:0;margin:0;background:transparent;outline:none!important;-webkit-appearance:none;appearance:none}
+.gfield input::-webkit-search-cancel-button,.gfield input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.gfield input.ghosting{color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent}
+.gghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;font-size:16px;white-space:pre;overflow:hidden;pointer-events:none}
+.gghost .gc{position:relative;width:0;height:20px;flex:none}
+.gghost .gc::before{content:'';position:absolute;inset-block:0;left:-1px;width:2px;border-radius:1px;background:var(--text);animation:gcblink 1.1s steps(1) infinite}
+@keyframes gcblink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.gghost .gr{color:var(--muted);opacity:.6;pointer-events:auto;cursor:pointer}
+.guide-box .gmsg{margin-top:14px}
+.gsec ul{margin:0;padding-inline-start:18px}
+.gsec li{font-size:14px;line-height:1.8;color:var(--text2);margin:0 0 6px;overflow-wrap:anywhere}
+.gsec li::marker{color:#B4B4BF}
+.gsec[hidden],.gsec li[hidden]{display:none}
+
+/* شريط الإصدار الجديد */
+.upd{position:fixed;top:calc(var(--sat) + 8px);left:calc(12px + var(--sal));right:calc(12px + var(--sar));max-width:480px;margin-inline:auto;z-index:45;display:none;align-items:center;gap:8px;min-height:56px;padding:6px 6px 6px 6px;padding-inline-start:16px;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(10,10,30,.28);font-size:15px;font-weight:600}
+.upd.show{display:flex}
+body.noNav .upd{display:none}
+.upd span{flex:1;min-width:0}
+.upd .btn{min-height:44px;font-size:15px;flex:none}
+.upd .xx{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
+
+/* صفحة تثبيت التطبيق */
+.inst{position:fixed;inset:0;z-index:75;background:var(--bg);display:none;align-items:center;justify-content:center}
+.inst.open{display:flex}
+.instbox{width:100%;max-width:460px;height:100%;max-height:100dvh;background:var(--bg);display:flex;flex-direction:column;padding:calc(12px + var(--sat)) calc(20px + var(--sar)) calc(16px + var(--sab)) calc(20px + var(--sal));overflow-y:auto;overscroll-behavior:contain;outline:none}
+@media (min-width:600px) and (min-height:600px){.inst{padding:18px;background:rgba(10,10,30,.55)}.instbox{height:auto;max-height:92dvh;border-radius:24px}}
+.insttop{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:15px;font-weight:600}
+.instlater{min-height:44px;min-width:64px;padding:0 8px;margin-inline-end:-8px;font-size:15px;font-weight:600}
+.instbody{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-top:8px}
+.instbody>.instart:first-child{margin-top:auto}
+.instnum{margin-top:auto;width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;font-size:28px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.instart{width:min(260px,66vw);height:auto;aspect-ratio:230/250;direction:ltr;flex:none}
+.instart *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.instart .ph{stroke:var(--muted);stroke-width:2.2}
+.instart .ln{stroke:#DCDCE5;stroke-width:6}
+.instart .ic{stroke:var(--text);stroke-width:2.2}
+.instart .hl{stroke:var(--coral);stroke-width:3}
+.instart .ar{stroke:var(--navy);stroke-width:3.4}
+.instart .fillp{fill:#EEEDF7!important;stroke:none}
+.instart .t{font:600 12px var(--font);fill:var(--text)!important;stroke:none!important}
+.instart .tb{font:700 13px var(--font);fill:var(--navy)!important;stroke:none!important}
+.insttexts{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.instsay{margin:0;font-size:20px;line-height:1.6;font-weight:600;max-width:360px}
+.instnote{margin:-4px 0 0;font-size:14px;line-height:1.6;color:var(--muted);max-width:340px}
+.instdots{display:flex;gap:7px}
+.instdots i{width:8px;height:8px;border-radius:4px;background:#D4D4DE;transition:width .2s ease,background-color .2s ease}
+.instdots i.on{width:20px;background:var(--navy)}
+.instacts{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:12px}
+.instacts .btn{width:100%;min-height:52px;font-size:18px;font-weight:600}
+.instacts .btn.ghost{min-height:46px;font-size:16px}
+.instbody.swap{animation:instf .22s ease}
+@keyframes instf{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (orientation:landscape) and (max-height:520px){
+  .instbox{max-width:820px}
+  .instbody{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"num art" "texts art" "actions art";align-content:center;justify-items:start;column-gap:28px;row-gap:10px;text-align:start}
+  .instnum{grid-area:num;width:48px;height:48px;font-size:24px;margin-top:0}
+  .instart{grid-area:art;width:auto;height:min(240px,62dvh)}
+  .insttexts{grid-area:texts;align-items:flex-start;max-width:420px}
+  .instacts{grid-area:actions;margin-top:4px;max-width:420px}
+}
 </style>
 </head>
 <body>
@@ -650,6 +718,12 @@ select.fin option{color:#16161D}
     </div>
 
     <div class="card">
+      <h2>تثبيت التطبيق</h2>
+      <p class="ptxt">أضف التطبيق إلى الشاشة الرئيسية ليفتح كأي تطبيق ويعمل بدون إنترنت.</p>
+      <button class="btn light" id="bInst" style="width:100%"><svg class="i"><use href="#i-down"/></svg>طريقة تثبيت التطبيق</button>
+    </div>
+
+    <div class="card">
       <h2>مشاركة التطبيق</h2>
       <p class="ptxt">أرسل رابط التطبيق لمن تريد، مع طريقة إضافته إلى الشاشة الرئيسية. كل جهاز يحفظ بياناته ومفتاحه الخاص.</p>
       <button class="btn light" id="bShare" style="width:100%"><svg class="i"><use href="#i-share"/></svg>مشاركة التطبيق</button>
@@ -669,33 +743,114 @@ select.fin option{color:#16161D}
     <div class="card">
       <details class="guide-box" id="guide">
         <summary>طريقة الاستخدام<svg class="i sm"><use href="#i-chev"/></svg></summary>
-        <h3>تسجيل قراءة</h3>
-        <p>اضغط زر الكاميرا في وسط الشريط السفلي وصوّر شاشة الجهاز بعد القياس، فيقرأ التطبيق الأرقام ويصنّف القراءة. ولإدخال القراءة بنفسك اضغط «إدخال يدوي»، ومن النافذة نفسها يمكنك اختيار صورة من الألبوم.</p>
-        <h3>التبويبات</h3>
-        <p>في أعلى صفحة السجل تبويبات: الضغط والسكر والمختبر. زر الكاميرا والإدخال اليدوي يسجّلان في التبويب المفتوح. وتختار ظهور الضغط والسكر من «ما الذي تتابعه؟» في الإعدادات، والمختبر يظهر دائماً.</p>
-        <h3>تصنيف الضغط</h3>
-        <p>يُصنَّف الضغط حسب الدليل الأوروبي لارتفاع ضغط الدم 2023: مثالي، وطبيعي، وطبيعي مرتفع، ثم ارتفاع من الدرجة 1 و2 و3. الشريط تحت آخر قراءة يبيّن موقعها بين الدرجات، والعلامة البيضاء مكان القراءة. ومتوسط القياس المنزلي يُعد مرتفعاً من 135/85.</p>
-        <h3>تصنيف السكر</h3>
-        <p>اختر وقت القياس (صائم، أو قبل الأكل، أو بعد الأكل بساعتين، أو عشوائي، أو قبل النوم)، لأن الحدود تختلف حسبه. يُصنَّف السكر حسب الجمعية الأمريكية للسكري ADA. في «مراقبة فقط» تُقارن القراءة بالحدود الطبيعية، وفي «السكري» تُقارن بأهداف مريض السكري.</p>
-        <h3>القراءات</h3>
-        <p>القراءات مجمّعة حسب اليوم، وفوق كل مجموعة اسم اليوم وتاريخه وعدد قراءاته. اضغط أي قراءة لعرض تفاصيلها وصورتها، ولتعديلها أو حذفها.</p>
-        <h3>التقرير</h3>
-        <p>اختر الفترة من الأزرار أو من التاريخين، ثم صدّر تقرير PDF للطبيب أو ملف Excel. التقرير يخص التبويب المفتوح: الضغط أو السكر أو المختبر.</p>
-        <p>في رسم الضغط كل عمود قراءة: أسفله الانبساطي وأعلاه الانقباضي، ولونه حسب التصنيف. وإذا زادت القراءات على 60 يصير كل عمود متوسط يوم. والنبض في رسم مستقل تحته.</p>
-        <h3>المختبر</h3>
-        <p>في تبويب «المختبر» اضغط زر الكاميرا وصوّر ورقة النتائج صفحة صفحة، أو اختر صورها من الألبوم، ثم اضغط «اقرأ النتائج»، أو اختر ملف PDF فتبدأ قراءته وحده. يقرأ التطبيق كل الفحوصات ويعرضها في صفحة «مراجعة النتائج» لتطابقها مع الورقة وتصحح أي خطأ قبل الحفظ. ولإدخالها بنفسك اضغط «إدخال يدوي» ثم «إضافة فحص».</p>
-        <p>بعد القراءة يتحقق التطبيق بنفسه: يفحص كل نتيجة، ثم يراجع الذكاء الاصطناعي القائمة مع الورقة سطراً سطراً فيصحح الأخطاء ويضيف الناقص، ثم يبحث مرة أخيرة عن أي نتيجة لم تُقرأ. إذا اكتمل كل شيء يظهر سطر أخضر في أعلى صفحة المراجعة. وإذا بقيت نتيجة لم يتأكد منها يظهر مربع أحمر يذكرها باسمها وسبب الشك، ويُحاط سطرها بإطار أحمر. صحّح القيمة أو اضغط «النتيجة صحيحة». وإذا لم تكتمل المراجعة (مثل انقطاع الإنترنت) يظهر ذلك مع زر «إعادة التحقق».</p>
-        <p>عند الحفظ مع نتائج غير مؤكدة يسألك التطبيق أولاً، وإذا حفظت تبقى عليها علامة «غير مؤكد»، ويظهر في صفحة الزيارة مربع «نتائج غير مؤكدة» فيه زر «تأكيد» لكل نتيجة، وزر «إخفاء» للتنبيه العام (مثل نتيجة لم تُقرأ). والفحص المكتوب مرتين بوحدتين (مثل السكر التراكمي) يُحفظ مرة واحدة، ويعرف التطبيق أن السطرين لفحص واحد فلا يعدّ أحدهما ناقصاً.</p>
-        <p>ما يحتاج تأكيداً يظهر أيضاً من خارج الزيارة: شريط أصفر «بحاجة تأكيد» في أعلى صفحة المختبر إذا كان في آخر زيارة، ومربع «بحاجة تأكيد» فوق «خارج النطاق» فيه كل نتيجة باسمها وتاريخ زيارتها، وأيقونة تنبيه بجانب الزيارة في قائمة «الزيارات». اضغط أي منها لفتح الزيارة، وتختفي العلامة بعد التأكيد أو الإخفاء.</p>
-        <p>الصفحة الأولى للمختبر تعرض الفحوصات مجمّعة بالفئات (الدهون، والسكر، والكلى، والكبد، وغيرها)، مع آخر نتيجة وتصنيفها، والسهم يبيّن هل زادت أو نقصت عن النتيجة السابقة. وفي الأعلى مربع «خارج النطاق» للفحوصات التي تحتاج انتباهاً في آخر زيارة. وابحث عن أي فحص بالعربي أو الإنجليزي.</p>
-        <p>اضغط أي فحص لعرض رسم تطوره والنطاق الطبيعي وشرح مبسط له. وعند التمرير في صفحة الفحص يبقى في الأعلى شريط صغير فيه زر الرجوع واسم الفحص وآخر نتيجة وتصنيفها.</p>
-        <p>ومن «الزيارات» تفتح أي زيارة، وفيها زر «ملخص الزيارة»: فقرة قصيرة بالذكاء الاصطناعي، ثم ما تحسّن وما ساء: لكل فحص شريط صغير، المنطقة الخضراء فيه النطاق الطبيعي، والدائرة الفارغة النتيجة السابقة، والممتلئة الحالية، وبجانب الاسم هل النتيجة داخل النطاق أو فوقه أو تحته وبكم، وتحت الشريط الرقمان وتاريخ السابقة والنطاق والوحدة، ويراجع التطبيق الملخص مراجعة ثانية ويكتب وصف الفحص من مكتبته، وإذا عدّلت النتائج بعده يظهر تنبيه، ثم معنى كل نتيجة خارج النطاق وأثرها إذا استمرت، ثم أسئلة محددة للطبيب. وفي الزيارة أيضاً زر «مقارنة» يختار تلقائياً الزيارة السابقة التي تشترك معها في أكثر الفحوصات، وزر تقرير PDF للطبيب.</p>
-        <p>في «التقرير» تبويب المختبر لفترة يعرض آخر نتيجة لكل فحص في الفترة مع تاريخها: «خارج النطاق» أولاً، ثم الفئات، ثم الزيارات. وتقرير PDF للفترة بنفس الطريقة، وفي جدوله عمود للتاريخ.</p>
-        <p>التصنيف حسب النطاق المكتوب في ورقة المختبر، وإذا لم يُكتب فحسب النطاق الشائع في مكتبة التطبيق. والسكر التراكمي يُصنَّف حسب الجمعية الأمريكية للسكري ADA. وفيتامين د له درجات ثابتة: أقل من 20 نانوغرام/مل نقص، ومن 20 إلى 29 غير كافٍ، ومن 30 إلى 100 كافٍ. والنطاق يُكتب بالكلمات («أقل من 3.4» و«أكثر من 60») بدل العلامتين، لأنهما تنقلبان في السطر العربي، ويمكنك كتابته كذلك في خانة النطاق في صفحة المراجعة.</p>
-        <h3>حذف البيانات</h3>
-        <p>في آخر الإعدادات تحذف بيانات الضغط أو السكر أو المختبر كل نوع وحده، وبجانبه عدد المحفوظ، أو «حذف كل البيانات». يطلب التطبيق التأكيد مرتين، ولا يمكن الاسترجاع بعد الحذف إلا من نسخة احتياطية.</p>
-        <h3>تنبيه</h3>
-        <p>التصنيف والملخص استرشاديان ولا يغنيان عن استشارة الطبيب.</p>
+        <div class="gbody" id="gBody">
+        <label class="gsearch"><svg class="i"><use href="#i-search"/></svg><span class="gfield"><input id="gQ" type="search" placeholder="ابحث في الدليل" aria-label="ابحث في الدليل" maxlength="40" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false"><span class="gghost" id="gGh" aria-hidden="true"></span></span><button type="button" class="clr hide" id="gQx" aria-label="مسح البحث"><svg class="i sm"><use href="#i-x"/></svg></button></label>
+        <p class="gmsg hide" id="gNear">لا يوجد بند فيه كل الكلمات. هذه أقرب النتائج:</p>
+        <p class="gmsg hide" id="gNone">لا توجد نتائج. جرّب كلمة أخرى.</p>
+        <section class="gsec"><h3>البداية</h3><ul>
+          <li data-k="تنزيل ايفون اندرويد ايباد Safari Chrome">طريقة تثبيت التطبيق: من الإعدادات اضغط «طريقة تثبيت التطبيق» لعرض خطوات مرسومة حسب جهازك لإضافته إلى الشاشة الرئيسية. وتظهر الخطوات وحدها أول مرة تفتح فيها الرابط من متصفح الجوال أو الآيباد، وزر «لاحقاً» يغلقها.</li>
+          <li>التبويبات في أعلى صفحة السجل: الضغط والسكر والمختبر. زر الكاميرا وزر «إدخال يدوي» يسجّلان في التبويب المفتوح.</li>
+          <li data-k="حالة سكري مراقبة">من «ما الذي تتابعه؟» في الإعدادات تختار ظهور الضغط أو السكر أو كليهما. تبويب المختبر يظهر دائماً، ولا تُحذف أي قراءات عند التغيير.</li>
+          <li data-k="بيانات شخصية">الاسم الذي تكتبه في الإعدادات يظهر في أعلى السجل وفي التقارير.</li>
+          <li data-k="اوفلاين نت اتصال">يعمل التطبيق بدون إنترنت، ما عدا القراءة التلقائية والملخص والتحديث.</li>
+        </ul></section>
+        <section class="gsec"><h3>تسجيل قراءة الضغط أو السكر</h3><ul>
+          <li data-k="تصوير جديدة">اضغط زر الكاميرا في وسط الشريط السفلي وصوّر شاشة الجهاز بعد القياس. يقرأ التطبيق الأرقام ويصنّف القراءة، فطابقها مع الجهاز ثم اضغط «حفظ القراءة».</li>
+          <li data-k="البوم كتابة">«إدخال يدوي»: اكتب الأرقام بنفسك. ومن النافذة نفسها يمكنك تصوير الجهاز أو اختيار صورة «من الصور».</li>
+          <li data-k="وقت يوم">التاريخ والساعة يؤخذان من الصورة أو من وقت الإدخال، ويمكنك تغييرهما قبل الحفظ.</li>
+          <li data-k="علاج تعليق">في الضغط ملاحظات سريعة، مثل «قبل الدواء» و«يد يمين»، تختارها بضغطة. وفي الضغط والسكر خانة ملاحظة تكتب فيها ما تريد.</li>
+          <li data-k="صيام وجبة">في السكر اختر وقت القياس: صائم، أو قبل الأكل، أو بعد الأكل بساعتين، أو عشوائي، أو قبل النوم. الحدود تختلف حسبه.</li>
+          <li data-k="قطع اقتصاص">«تعديل القص»: اسحب الزوايا لتحديد الجهاز في الصورة، أو اضغط «الصورة كاملة».</li>
+          <li data-k="اعادة محاولة">«اقرأ الأرقام» يعيد القراءة من الصورة نفسها بدون تصوير جديد.</li>
+          <li data-k="زحمة فشل خطا مشكلة عطل 503 Gemini بطيء">إذا ظهر أن الخدمة مشغولة أو لم ترد: انتظر دقيقة واضغط «اقرأ الأرقام» مرة أخرى، أو اكتب الأرقام بنفسك واحفظ، وتُحفظ الصورة مع القراءة.</li>
+          <li data-k="الغاء">زر «إيقاف» يظهر بعد ثوانٍ من بدء القراءة لتوقفها وتكتب الأرقام بنفسك.</li>
+        </ul></section>
+        <section class="gsec"><h3>تصنيف الضغط</h3><ul>
+          <li data-k="درجات الوان ESH">يُصنَّف الضغط حسب الدليل الأوروبي لارتفاع ضغط الدم 2023: مثالي، وطبيعي، وطبيعي مرتفع، ثم ارتفاع من الدرجة 1 و2 و3.</li>
+          <li>الشريط تحت آخر قراءة يبيّن موقعها بين الدرجات، والعلامة البيضاء مكان القراءة.</li>
+          <li data-k="بيت معدل حد">متوسط القياس المنزلي يُعد مرتفعاً من 135/85.</li>
+          <li data-k="خطر طوارئ تحذير">عند حفظ قراءة ضغط مرتفعة جداً (180/110 أو أعلى) يظهر تنبيه بما يجب فعله.</li>
+        </ul></section>
+        <section class="gsec"><h3>تصنيف السكر</h3><ul>
+          <li data-k="درجات هدف">يُصنَّف السكر حسب الجمعية الأمريكية للسكري ADA. في «مراقبة فقط» تُقارن القراءة بالحدود الطبيعية، وفي «السكري» تُقارن بأهداف مريض السكري.</li>
+          <li data-k="mmol mg">وحدة السكر: ملمول/لتر أو ملغ/دسل، وتغيّرها من الإعدادات أو من نافذة الإدخال.</li>
+          <li data-k="هبوط نزول خطر طوارئ تحذير">عند حفظ قراءة سكر منخفضة جداً يظهر تنبيه بما يجب فعله.</li>
+        </ul></section>
+        <section class="gsec"><h3>السجل</h3><ul>
+          <li data-k="قائمة سابقة">القراءات مجمّعة حسب اليوم، وفوق كل مجموعة اسم اليوم وتاريخه وعدد قراءاته.</li>
+          <li data-k="مسح تغيير">اضغط أي قراءة لعرض تفاصيلها وصورتها، ومنها زر «تعديل» وزر «حذف».</li>
+          <li data-k="خروج رجوع">أي نافذة تُغلق بزر الإغلاق أو بسحبها إلى الأسفل.</li>
+        </ul></section>
+        <section class="gsec"><h3>التقرير</h3><ul>
+          <li data-k="مدة شهر اسبوع">اختر الفترة من الأزرار (7 أيام، 30 يوماً، 3 أشهر، الكل) أو من التاريخين. التقرير يخص التبويب المفتوح: الضغط أو السكر أو المختبر.</li>
+          <li data-k="طباعة دكتور تصدير اكسل مشاركة">«تقرير PDF» ملف جاهز للطبيب، و«ملف Excel» جدول بكل القراءات.</li>
+          <li data-k="بياني منحنى">في رسم الضغط كل عمود قراءة: أسفله الانبساطي وأعلاه الانقباضي، ولونه حسب التصنيف. وإذا زادت القراءات على 60 يصير كل عمود متوسط يوم. والنبض في رسم مستقل تحته.</li>
+          <li>تقرير المختبر لفترة يعرض آخر نتيجة لكل فحص مع تاريخها: «خارج النطاق» أولاً، ثم الفئات، ثم الزيارات. وتقرير PDF بنفس الطريقة، وفي جدوله عمود للتاريخ.</li>
+        </ul></section>
+        <section class="gsec"><h3>المختبر: إضافة النتائج</h3><ul>
+          <li data-k="تحليل تحاليل دم فحص">في تبويب «المختبر» اضغط زر الكاميرا وصوّر ورقة النتائج صفحة صفحة، أو اختر صورها «من الصور»، ثم اضغط «اقرأ النتائج».</li>
+          <li data-k="تحميل كبير">اختر «ملف PDF» فتبدأ قراءته وحده. الحد الأعلى 12 ملفاً في المرة، وحجم ملف PDF حتى 15 ميغابايت.</li>
+          <li data-k="كتابة">لإدخال النتائج بنفسك اضغط «إدخال يدوي» ثم «إضافة فحص»، وابحث عن الفحص بالعربي أو الإنجليزي. وإذا لم تجده فاختر «فحص آخر» واكتب اسمه.</li>
+          <li data-k="تعديل خطا">قبل الحفظ تظهر صفحة «مراجعة النتائج»: صحّح النتيجة أو الوحدة أو النطاق أو التاريخ أو اسم المختبر، واحذف أي سطر، ثم اضغط «حفظ الزيارة».</li>
+          <li data-k="مجهول غير معروف">السطر الأصفر فحص لم يتعرف عليه التطبيق. اكتب اسمه بالعربي أو اختره من المكتبة.</li>
+          <li data-k="خصوصية سرية">إذا كان اسمك أو رقم ملفك في الورقة فيمكنك تغطيته قبل التصوير، لأن الصورة تُرسل إلى خدمة القراءة.</li>
+        </ul></section>
+        <section class="gsec"><h3>المختبر: تحقق التطبيق من القراءة</h3><ul>
+          <li data-k="دقة مراجعة">بعد القراءة يفحص التطبيق كل نتيجة، ثم يراجع الذكاء الاصطناعي القائمة مع الورقة ويصحح الأخطاء ويضيف الناقص، ثم يبحث مرة أخيرة عن أي نتيجة لم تُقرأ.</li>
+          <li data-k="نجاح">السطر الأخضر في أعلى صفحة المراجعة يعني أن التحقق اكتمل.</li>
+          <li data-k="تنبيه خطا">المربع الأحمر يذكر كل نتيجة لم يتأكد منها التطبيق وسبب الشك، ويُحاط سطرها بإطار أحمر. صحّح القيمة أو اضغط «النتيجة صحيحة».</li>
+          <li data-k="فشل">إذا لم تكتمل المراجعة، مثل انقطاع الإنترنت، يظهر ذلك مع زر «إعادة التحقق».</li>
+          <li data-k="شك">إذا حفظت نتائج لم يتأكد منها التطبيق تبقى عليها علامة «غير مؤكد». وفي صفحة الزيارة زر «تأكيد» لكل نتيجة، وزر «إخفاء» للتنبيه العام.</li>
+          <li>النتائج التي تحتاج تأكيداً تظهر أيضاً في صفحة المختبر الأولى: شريط أصفر في الأعلى، أو مربع «بحاجة تأكيد»، أو أيقونة تنبيه بجانب الزيارة. اضغطها لفتح الزيارة.</li>
+          <li data-k="مكرر تكرار HbA1c">الفحص المكتوب مرتين بوحدتين، مثل السكر التراكمي، يُحفظ مرة واحدة.</li>
+        </ul></section>
+        <section class="gsec"><h3>المختبر: عرض النتائج</h3><ul>
+          <li data-k="كوليسترول فيتامين قائمة">الصفحة الأولى تعرض الفحوصات مجمّعة بالفئات (الدهون، والسكر، والكلى، والكبد، وغيرها) مع آخر نتيجة وتصنيفها. والسهم يبيّن هل زادت أو نقصت عن السابقة.</li>
+          <li data-k="مرتفع منخفض">مربع «خارج النطاق» في الأعلى فيه الفحوصات التي تحتاج انتباهاً في آخر زيارة.</li>
+          <li data-k="ايجاد">حقل البحث يجد أي فحص باسمه العربي أو الإنجليزي.</li>
+          <li data-k="بياني معنى تاريخ">اضغط أي فحص لعرض رسم تطوره والنطاق الطبيعي ونتائجه السابقة وشرح مبسط له.</li>
+          <li>عند التمرير في الصفحات الداخلية يبقى في الأعلى شريط صغير فيه زر الرجوع والعنوان.</li>
+          <li data-k="طبيعي حدود HbA1c">التصنيف حسب النطاق المكتوب في ورقة المختبر، وإذا لم يُكتب فحسب النطاق الشائع في مكتبة التطبيق. والسكر التراكمي حسب الجمعية الأمريكية للسكري ADA.</li>
+          <li data-k="vitamin D">فيتامين د له درجات ثابتة: أقل من 20 نانوغرام/مل نقص، ومن 20 إلى 29 غير كافٍ، ومن 30 إلى 100 كافٍ.</li>
+          <li data-k="حدود علامة">النطاق يُكتب بالكلمات، مثل «أقل من 3.4» و«أكثر من 60»، ويمكنك كتابته كذلك في صفحة المراجعة.</li>
+        </ul></section>
+        <section class="gsec"><h3>المختبر: الزيارات والملخص والمقارنة</h3><ul>
+          <li data-k="تاريخ دكتور صورة">من «الزيارات» تفتح أي زيارة، وفيها نتائجها والورقة الأصلية، وزر «تعديل الزيارة» وزر «حذف الزيارة»، وزر PDF للطبيب.</li>
+          <li data-k="تلخيص تحليل شرح دكتور">«ملخص الزيارة»: فقرة قصيرة بالذكاء الاصطناعي، ثم ما تحسّن وما ساء، ثم معنى كل نتيجة خارج النطاق وأثرها إذا استمرت، ثم أسئلة للطبيب.</li>
+          <li data-k="رسم">في الملخص شريط صغير لكل فحص: المنطقة الخضراء النطاق الطبيعي، والدائرة الفارغة النتيجة السابقة، والممتلئة الحالية.</li>
+          <li data-k="قديم">يراجع التطبيق الملخص مراجعة ثانية. وإذا عدّلت النتائج بعده يظهر تنبيه، فاضغط «ملخص جديد».</li>
+          <li data-k="فرق قارن">«مقارنة» تختار تلقائياً الزيارة السابقة التي تشترك مع هذه الزيارة في أكثر الفحوصات، ويمكنك تغيير الزيارتين. «ما تغيّر» يعرض ما تحسّن وما ساء، و«الكل» يعرض كل الفحوصات. وتظهر من زيارتين فأكثر.</li>
+        </ul></section>
+        <section class="gsec"><h3>القراءة التلقائية ومفتاحها</h3><ul>
+          <li data-k="API ذكاء اصطناعي جيميني كلود اشتراك">اختر الخدمة في الإعدادات: Gemini (مجاني) أو Claude (مدفوع)، واتبع الخطوات المكتوبة للحصول على المفتاح، ثم الصقه واضغط «حفظ واختبار».</li>
+          <li data-k="خصوصية حذف">المفاتيح تبقى في جهازك فقط، ولا تدخل في النسخة الاحتياطية. وزر «مسح المفتاح» يزيله.</li>
+          <li data-k="بطيء زحمة موديل">«اختبار السرعة» يجرّب نماذج Gemini ويبيّن الأسرع. وإذا اخترت نموذجاً بنفسك يُستخدم وحده بدون بديل، و«تلقائي» يجرّب نموذجاً آخر إذا لم يرد الأول.</li>
+          <li data-k="تعطيل تشغيل">«اقرأ الصورة تلقائياً بعد التصوير»: إذا أوقفته فلن تبدأ القراءة إلا بزر «اقرأ الأرقام».</li>
+        </ul></section>
+        <section class="gsec"><h3>الصور</h3><ul>
+          <li data-k="كاميرا جودة مساحة">من الإعدادات تختار حفظ صورة الجهاز مع كل قراءة، والقص التلقائي على الجهاز، وتحسين الإضاءة والتباين.</li>
+        </ul></section>
+        <section class="gsec"><h3>النسخ الاحتياطي والمشاركة</h3><ul>
+          <li data-k="باك اب حفظ">البيانات محفوظة في هذا الجهاز فقط. «تصدير نسخة» يحفظ ملفاً فيه القراءات والنتائج والصور، فاحتفظ به في مكان آمن.</li>
+          <li data-k="استرجاع ارجاع جهاز جديد نقل">«استيراد نسخة» يدمج الملف مع الموجود، والمكرر يبقى منه الأحدث تعديلاً.</li>
+          <li data-k="ازالة فقدان ضياع">في الآيفون: حذف التطبيق من الشاشة الرئيسية يمسح بياناته. صدّر نسخة احتياطية قبل ذلك.</li>
+          <li data-k="ارسال صديق">«مشاركة التطبيق» يرسل الرابط مع طريقة الإضافة إلى الشاشة الرئيسية. كل جهاز يحفظ بياناته ومفتاحه الخاص.</li>
+        </ul></section>
+        <section class="gsec"><h3>التحديث</h3><ul>
+          <li data-k="نسخة جديدة ابديت">عند توفر إصدار جديد يظهر في أعلى الشاشة شريط «يتوفر إصدار جديد». اضغط «تحديث» ولن تتأثر بياناتك، أو أخفِه بزر الإغلاق.</li>
+          <li data-k="نسخة">رقم الإصدار مكتوب في آخر صفحة الإعدادات.</li>
+        </ul></section>
+        <section class="gsec"><h3>البحث في الدليل</h3><ul>
+          <li data-k="تكميل مرادف">يفهم البحث الكلمات المتقاربة، مثل حذف ومسح وإزالة. وأثناء الكتابة يظهر باقي الكلمة باهتاً: اضغط عليه أو على زر البحث في لوحة المفاتيح لإكمالها، أو أكمل الكتابة.</li>
+        </ul></section>
+        <section class="gsec"><h3>حذف البيانات</h3><ul>
+          <li data-k="مسح تصفير">في آخر الإعدادات تحذف بيانات الضغط أو السكر أو المختبر كل نوع وحده، وبجانبه عدد المحفوظ، أو «حذف كل البيانات».</li>
+          <li>يطلب التطبيق التأكيد مرتين، ولا يمكن الاسترجاع بعد الحذف إلا من نسخة احتياطية.</li>
+        </ul></section>
+        <section class="gsec"><h3>تنبيه</h3><ul>
+          <li data-k="دكتور تشخيص">التصنيف والملخص استرشاديان ولا يغنيان عن استشارة الطبيب.</li>
+        </ul></section>
+        </div>
       </details>
     </div>
 
@@ -841,12 +996,21 @@ select.fin option{color:#16161D}
   </div>
 </div>
 
+<div class="upd" id="upd" role="status"><span>يتوفر إصدار جديد</span><button type="button" class="btn" id="updGo">تحديث</button><button type="button" class="xx" id="updX" aria-label="إخفاء"><svg class="i sm"><use href="#i-x"/></svg></button></div>
+
+<div class="inst" id="inst" role="dialog" aria-modal="true" aria-labelledby="instT"><div class="instbox" id="instBox" tabindex="-1">
+  <div class="insttop"><span id="instT">تثبيت التطبيق</span><button type="button" class="instlater" id="instLater">لاحقاً</button></div>
+  <div class="instbody" id="instBody"></div>
+</div></div>
+
 <div class="dlg" id="dlg"><div class="box"><h4 id="dlgT"></h4><p id="dlgM"></p><div class="btnrow" id="dlgB"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 'use strict';
-const APP_VERSION = '6.4';
+const APP_VERSION = '6.5';
+/* مثل رقم الكاش في sw.js (daghti-vN)، ويُرفع معه في كل تسليم */
+const APP_BUILD = 15;
 const APP_URL = 'https://khalidmaz.github.io/daghti/';
 const LS_REC = 'daghti.records.v1';
 const LS_SUG = 'daghti.sugar.v1';
@@ -2619,6 +2783,7 @@ function goSub(v){
 function goBack(){ if(navStack.length) history.back(); else showView('home'); }
 let skipPop=false;
 window.addEventListener('popstate',async()=>{
+  if(instOpen){ hideInst(); return; }
   if(skipPop){ skipPop=false; return; }
   if(curView==='lab-review' && draftDirty){
     try{ history.pushState({sub:'lab-review'},''); }catch(e){}
@@ -3593,6 +3758,249 @@ function labCsv(vs){
 }
 
 $('vwClose').onclick=closeViewer; $('viewer').addEventListener('click',e=>{ if(e.target===$('viewer')) closeViewer(); });
+
+/* ---------- البحث في الدليل (6.5) ----------
+   يفهم المرادفات واللهجة (SYN)، ويصحح خطأ حرف واحد، ويكمّل الكلمة كنص باهت. المطابقة من أول الكلمة (بعد إزالة «و» و«ال») حتى لا يطابق «ضغط» كلمة «اضغط» */
+const Guide={
+  q:'', rest:'', vocab:[],
+  SYN:[
+    'حذف احذف مسح امسح شطب إزالة أزل شيل تخلص',
+    'إضافة أضف إدخال أدخل تسجيل زيد حط',
+    'تعديل عدل تغيير تصحيح صحح بدل',
+    'مشاركة شارك إرسال أرسل ابعث دز واتساب',
+    'صورة صور كاميرا تصوير ألبوم',
+    'مختبر تحليل تحاليل فحص فحوصات',
+    'سكر سكري جلوكوز غلوكوز',
+    'ضغط انقباضي انبساطي',
+    'نبض نبضات قلب',
+    'تقرير تقارير PDF Excel إكسل طباعة',
+    'نسخة احتياطية تصدير استيراد استرجاع باك',
+    'مفتاح API Gemini جيميني Claude كلود',
+    'نموذج نماذج موديل',
+    'مشغولة زحمة بطيء بطء سرعة تأخير',
+    'تحديث إصدار',
+    'تثبيت تنزيل',
+    'طبيب دكتور',
+    'مقارنة قارن فرق',
+    'ملخص تلخيص',
+    'زيارة زيارات',
+    'بحث ابحث دور',
+    'تنبيه تحذير',
+    'قص اقتصاص قطع',
+    'وحدة ملمول ملغ',
+    'مشكلة عطل خطأ فشل',
+    'دواء علاج'],
+  strip(s){ return String(s||'').replace(/[\u064B-\u0670\u0640]/g,''); },
+  norm(s){ return this.strip(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim(); },
+  words(s){ return this.norm(s).replace(/[^\u0621-\u064Aa-z0-9]+/g,' ').split(' ').filter(Boolean); },
+  syn(){ return this._syn||(this._syn=this.SYN.map(l=>this.words(l))); },
+  base(w){ let b=w; if(b.length>3&&b[0]==='و') b=b.slice(1); const m=b.match(/^(بال|فال|كال|لل|ال)(.{2,})$/); return m?m[2]:b; },
+  /* كل كلمة مع أصلها، وبينها مسافات */
+  hay(s){ return ' '+this.words(s).map(w=>{ const b=this.base(w); return b===w?w:w+' '+b; }).join(' ')+' '; },
+  has(h,t){ return h.includes(' '+t); },
+  dist1(a,b){
+    if(a===b||Math.abs(a.length-b.length)>1) return false;
+    let i=0,j=0,e=0;
+    while(i<a.length&&j<b.length){ if(a[i]===b[j]){i++;j++;continue;} if(++e>1) return false; if(a.length>b.length) i++; else if(b.length>a.length) j++; else {i++;j++;} }
+    return e+(a.length-i)+(b.length-j)<=1;
+  },
+  terms(w,all){
+    const b=this.base(w), set=new Set([w,b]);
+    if(b.length>=5&&/ات$/.test(b)) set.add(b.slice(0,-2)); if(b.length>=4&&/(ه|ها)$/.test(b)) set.add(b.replace(/(ه|ها)$/,''));
+    const own=new Set(set);
+    this.syn().forEach(gr=>{ if(gr.some(t=>t.length>=3?(w.startsWith(t)||b.startsWith(t)||(b.length>=3&&t.startsWith(b))):(w===t||b===t))) gr.forEach(t=>set.add(t)); });
+    const list=[...set].filter(t=>t.length>=2||t===w);
+    if(b.length>=4&&!all.some(h=>list.some(t=>this.has(h,t)))) this.vocab.forEach(x=>{ if(this.dist1(b,x.n)||this.dist1(b,this.base(x.n))) list.push(this.base(x.n)); });
+    return list.map(t=>({t,k:own.has(t)?2:1}));
+  },
+  apply(){
+    const secs=[...document.querySelectorAll('#gBody .gsec')], ws=this.words(this.q);
+    const lis=[...document.querySelectorAll('#gBody .gsec li')], hs=lis.map(li=>li._h||(li._h=this.hay(li.textContent+' '+(li.dataset.k||''))));
+    const tt=secs.map(s=>s._h||(s._h=this.hay(s.querySelector('h3').textContent)));
+    const ts=ws.map(w=>this.terms(w,hs.concat(tt)));
+    const one=(h,l)=>l.reduce((m,x)=>this.has(h,x.t)?Math.max(m,x.k):m,0);
+    const score=h=>ts.filter(l=>one(h,l)).length, pts=h=>ts.reduce((a,l)=>a+one(h,l),0);
+    let any=false, near=false;
+    if(!ws.length){ secs.forEach(s=>s.hidden=false); lis.forEach(li=>li.hidden=false); any=true; }
+    else{
+      const sc=hs.map(score), full=tt.map(h=>ts.every(l=>one(h,l)===2));
+      let need=ws.length;
+      if(!full.some(Boolean)&&!sc.some(x=>x===need)){ need=Math.max(0,...sc); near=need>0; }
+      const pt=hs.map((h,i)=>need>0&&sc[i]>=need?pts(h):-1), top=Math.max(-1,...pt);
+      secs.forEach((s,si)=>{ let n=0;
+        s.querySelectorAll('li').forEach(li=>{ const k=lis.indexOf(li); li.hidden=!(full[si]||(pt[k]>=0&&pt[k]>=top)); if(!li.hidden) n++; });
+        s.hidden=!n; if(n) any=true; });
+    }
+    $('gNear').classList.toggle('hide',!near||!any); $('gNone').classList.toggle('hide',any); $('gQx').classList.toggle('hide',!this.q);
+    $('gBody').classList.toggle('srch',!!this.q);
+    this.ghost();
+  },
+  guess(){
+    const m=this.q.match(/(\S+)$/); if(!m) return '';
+    const t=this.strip(m[1]), n=this.norm(t); if(n.length<2||n==='ال'||t.length!==m[1].length) return '';
+    let best=null; this.vocab.forEach(x=>{ if(x.n.length>n.length&&x.n.startsWith(n)&&(!best||x.c>best.c||(x.c===best.c&&x.n.length<best.n.length))) best=x; });
+    return best?best.w.slice(t.length):'';
+  },
+  ghost(){
+    const gh=$('gGh'), inp=$('gQ');
+    const rest=document.activeElement===inp&&inp.selectionStart===inp.value.length?this.guess():'';
+    this.rest=rest;
+    /* حرف الوصل الخفي (ZWJ): Safari يشكّل كل span وحده، فبدونه تنفصل الكلمة بين المكتوب والباهت */
+    const zj=/[\u0626\u0628\u062A-\u062E\u0633-\u0647\u0649\u064A]$/.test(inp.value)&&/^[\u0621-\u064A]/.test(rest)?'\u200D':'';
+    gh.innerHTML=rest?'<span>'+escapeHtml(inp.value)+zj+'</span><i class="gc"></i><span class="gr">'+zj+escapeHtml(rest)+'</span>':'';
+    if(rest&&inp.scrollWidth>inp.clientWidth){ gh.innerHTML=''; this.rest=''; }
+    inp.classList.toggle('ghosting',!!this.rest);
+  },
+  accept(){
+    if(!this.rest) return false;
+    const inp=$('gQ'); inp.value+=this.rest; this.q=inp.value; this.rest='';
+    inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); this.apply(); return true;
+  },
+  init(){
+    const inp=$('gQ'), gh=$('gGh'), cnt={};
+    const put=(w,k)=>{ const n=this.norm(w); (cnt[n]=cnt[n]||{w,n,c:0}).c+=k; };
+    const add=(s,k)=>this.strip(s).split(/[^\u0621-\u064Aa-zA-Z0-9]+/).forEach(w=>{ if(w.length<3) return; put(w,k); const b=this.base(this.norm(w)); if(b.length>=3&&b.length<w.length) put(w.slice(w.length-b.length),k); });
+    document.querySelectorAll('#gBody .gsec li').forEach(li=>{ add(li.textContent,2); add(li.dataset.k||'',1); });
+    document.querySelectorAll('#gBody .gsec h3').forEach(h=>add(h.textContent,3));
+    this.SYN.forEach(l=>add(l,1));
+    this.vocab=Object.values(cnt);
+    inp.addEventListener('input',()=>{ const first=!this.q&&inp.value; this.q=inp.value; this.apply(); if(first) inp.closest('.gsearch').scrollIntoView({block:'start'}); });
+    inp.addEventListener('focus',()=>this.ghost());
+    inp.addEventListener('blur',()=>{ gh.innerHTML=''; this.rest=''; inp.classList.remove('ghosting'); });
+    ['keyup','click'].forEach(e=>inp.addEventListener(e,()=>this.ghost()));
+    inp.addEventListener('keydown',e=>{
+      if((e.key==='Tab'&&!e.shiftKey)||(e.key==='ArrowLeft'&&inp.selectionStart===inp.value.length)){ if(this.accept()) e.preventDefault(); }
+      else if(e.key==='Enter'){ e.preventDefault(); this.accept(); inp.blur(); }
+    });
+    gh.addEventListener('pointerdown',e=>{ if(e.target.closest('.gr')){ e.preventDefault(); this.accept(); } });
+    gh.addEventListener('mousedown',e=>{ if(e.target.closest('.gr')) e.preventDefault(); });
+    $('gQx').addEventListener('click',e=>{ e.preventDefault(); this.q=''; inp.value=''; this.apply(); inp.focus(); });
+  }
+};
+Guide.init();
+
+/* ---------- صفحة تثبيت التطبيق (6.5) ---------- */
+const LS_INST='daghti.install.seen';
+const INST_SVG=["<rect class=\"ph\" x=\"45\" y=\"6\" width=\"140\" height=\"238\" rx=\"22\"/><line class=\"ln\" x1=\"65\" y1=\"40\" x2=\"165\" y2=\"40\"/><line class=\"ln\" x1=\"65\" y1=\"60\" x2=\"150\" y2=\"60\"/><line class=\"ln\" x1=\"65\" y1=\"80\" x2=\"160\" y2=\"80\"/> <circle class=\"ph\" cx=\"66\" cy=\"214\" r=\"12\"/><path class=\"ic\" d=\"M69 208 l-6 6 l6 6\"/> <rect class=\"ph\" x=\"82\" y=\"200\" width=\"70\" height=\"28\" rx=\"14\"/><path class=\"ic\" d=\"M92 210 a5 5 0 1 0 4 -2 M96 205 v4 h-4\"/><line class=\"ln\" x1=\"104\" y1=\"214\" x2=\"126\" y2=\"214\" style=\"stroke-width:4\"/> <circle class=\"fillp\" cx=\"140\" cy=\"214\" r=\"12\"/><circle class=\"hl\" cx=\"140\" cy=\"214\" r=\"12\"/><path class=\"ic\" d=\"M134 209 h12 M134 214 h12 M134 219 h12\"/> <circle class=\"ph\" cx=\"168\" cy=\"214\" r=\"12\"/><rect class=\"ic\" x=\"163\" y=\"209\" width=\"8\" height=\"8\" rx=\"2\"/><path class=\"ic\" d=\"M166 206 h6 a2 2 0 0 1 2 2 v6\"/> <path class=\"ar\" d=\"M120 150 C132 170 138 185 140 197\"/><path class=\"ar\" d=\"M132 190 L140 200 L147 190\"/>", "<rect class=\"ph\" x=\"45\" y=\"6\" width=\"140\" height=\"238\" rx=\"22\"/><rect class=\"ph\" x=\"55\" y=\"110\" width=\"120\" height=\"120\" rx=\"14\"/> <rect class=\"fillp\" x=\"62\" y=\"118\" width=\"106\" height=\"30\" rx=\"8\"/><rect class=\"hl\" x=\"62\" y=\"118\" width=\"106\" height=\"30\" rx=\"8\"/> <path class=\"ic\" d=\"M148 128 v12 h10 v-12\"/><path class=\"ic\" d=\"M153 124 v10 M149 127 l4 -4 l4 4\"/><text class=\"tb\" x=\"140\" y=\"138\" text-anchor=\"end\">مشاركة</text> <line class=\"ln\" x1=\"70\" y1=\"168\" x2=\"160\" y2=\"168\" style=\"stroke-width:4\"/><line class=\"ln\" x1=\"70\" y1=\"190\" x2=\"150\" y2=\"190\" style=\"stroke-width:4\"/><line class=\"ln\" x1=\"70\" y1=\"212\" x2=\"155\" y2=\"212\" style=\"stroke-width:4\"/> <path class=\"ar\" d=\"M20 90 C35 110 45 122 58 130\"/><path class=\"ar\" d=\"M47 135 L59 131 L53 120\"/>", "<rect class=\"ph\" x=\"45\" y=\"6\" width=\"140\" height=\"238\" rx=\"22\"/><rect class=\"ph\" x=\"52\" y=\"70\" width=\"126\" height=\"166\" rx=\"14\"/> <line class=\"ln\" x1=\"62\" y1=\"92\" x2=\"168\" y2=\"92\" style=\"stroke-width:4\"/><line class=\"ln\" x1=\"62\" y1=\"116\" x2=\"150\" y2=\"116\" style=\"stroke-width:4\"/> <rect class=\"fillp\" x=\"58\" y=\"130\" width=\"114\" height=\"44\" rx=\"8\"/><rect class=\"hl\" x=\"58\" y=\"130\" width=\"114\" height=\"44\" rx=\"8\"/> <rect class=\"ic\" x=\"148\" y=\"144\" width=\"16\" height=\"16\" rx=\"4\"/><path class=\"ic\" d=\"M156 148 v8 M152 152 h8\"/><text class=\"t\" x=\"140\" y=\"148\" text-anchor=\"end\" style=\"font-size:9px\">إضافة إلى</text><text class=\"t\" x=\"140\" y=\"164\" text-anchor=\"end\" style=\"font-size:9px\">الشاشة الرئيسية</text> <line class=\"ln\" x1=\"62\" y1=\"190\" x2=\"160\" y2=\"190\" style=\"stroke-width:4\"/><line class=\"ln\" x1=\"62\" y1=\"212\" x2=\"140\" y2=\"212\" style=\"stroke-width:4\"/> <path class=\"ar\" d=\"M18 200 C30 180 42 168 55 158\"/><path class=\"ar\" d=\"M43 155 L56 157 L53 170\"/>", "<rect class=\"ph\" x=\"45\" y=\"6\" width=\"140\" height=\"238\" rx=\"22\"/> <rect class=\"fillp\" x=\"52\" y=\"24\" width=\"44\" height=\"26\" rx=\"8\"/><rect class=\"hl\" x=\"52\" y=\"24\" width=\"44\" height=\"26\" rx=\"8\"/><text class=\"tb\" x=\"74\" y=\"42\" text-anchor=\"middle\">إضافة</text><text class=\"t\" x=\"170\" y=\"42\" text-anchor=\"end\" style=\"fill:var(--muted)!important\">إلغاء</text> <rect class=\"ph\" x=\"60\" y=\"66\" width=\"40\" height=\"40\" rx=\"10\"/><text class=\"tb\" x=\"80\" y=\"91\" text-anchor=\"middle\" style=\"font-size:9px\">مؤشرات</text><line class=\"ln\" x1=\"112\" y1=\"78\" x2=\"168\" y2=\"78\" style=\"stroke-width:4\"/><line class=\"ln\" x1=\"112\" y1=\"96\" x2=\"150\" y2=\"96\" style=\"stroke-width:4\"/> <path class=\"ar\" d=\"M120 150 C110 120 100 80 98 56\"/><path class=\"ar\" d=\"M90 66 L98 54 L106 66\"/>", "<rect class=\"ph\" x=\"10\" y=\"40\" width=\"210\" height=\"160\" rx=\"16\"/><rect class=\"ph\" x=\"60\" y=\"52\" width=\"110\" height=\"20\" rx=\"10\"/> <circle class=\"fillp\" cx=\"198\" cy=\"62\" r=\"15\"/><circle class=\"hl\" cx=\"198\" cy=\"62\" r=\"15\"/><path class=\"ic\" d=\"M192 60 v10 h12 v-10\"/><path class=\"ic\" d=\"M198 56 v9 M194 59 l4 -4 l4 4\"/> <line class=\"ln\" x1=\"30\" y1=\"100\" x2=\"190\" y2=\"100\"/><line class=\"ln\" x1=\"30\" y1=\"124\" x2=\"160\" y2=\"124\"/><line class=\"ln\" x1=\"30\" y1=\"148\" x2=\"180\" y2=\"148\"/> <path class=\"ar\" d=\"M170 160 C185 130 195 100 198 82\"/><path class=\"ar\" d=\"M189 90 L198 79 L206 91\"/>", "<rect class=\"ph\" x=\"10\" y=\"40\" width=\"210\" height=\"160\" rx=\"16\"/><rect class=\"ph\" x=\"100\" y=\"56\" width=\"110\" height=\"136\" rx=\"12\"/> <rect class=\"fillp\" x=\"106\" y=\"114\" width=\"98\" height=\"42\" rx=\"8\"/><rect class=\"hl\" x=\"106\" y=\"114\" width=\"98\" height=\"42\" rx=\"8\"/><text class=\"t\" x=\"196\" y=\"131\" text-anchor=\"end\" style=\"font-size:9px\">إضافة إلى</text><text class=\"t\" x=\"196\" y=\"147\" text-anchor=\"end\" style=\"font-size:9px\">الشاشة الرئيسية</text> <line class=\"ln\" x1=\"112\" y1=\"76\" x2=\"200\" y2=\"76\" style=\"stroke-width:4\"/><line class=\"ln\" x1=\"112\" y1=\"98\" x2=\"190\" y2=\"98\" style=\"stroke-width:4\"/><line class=\"ln\" x1=\"112\" y1=\"172\" x2=\"185\" y2=\"172\" style=\"stroke-width:4\"/> <path class=\"ar\" d=\"M40 170 C60 150 80 140 100 136\"/><path class=\"ar\" d=\"M90 128 L102 136 L91 145\"/>", "<rect class=\"ph\" x=\"45\" y=\"6\" width=\"140\" height=\"238\" rx=\"22\"/><rect class=\"ph\" x=\"62\" y=\"36\" width=\"44\" height=\"44\" rx=\"12\"/><rect class=\"ph\" x=\"124\" y=\"36\" width=\"44\" height=\"44\" rx=\"12\"/><rect class=\"ph\" x=\"62\" y=\"98\" width=\"44\" height=\"44\" rx=\"12\"/> <rect class=\"fillp\" x=\"124\" y=\"98\" width=\"44\" height=\"44\" rx=\"12\"/><rect class=\"hl\" x=\"124\" y=\"98\" width=\"44\" height=\"44\" rx=\"12\"/><text class=\"tb\" x=\"146\" y=\"124\" text-anchor=\"middle\" style=\"font-size:9px\">مؤشرات</text> <path class=\"ar\" d=\"M146 200 v-46\"/><path class=\"ar\" d=\"M138 162 l8 -10 l8 10\"/>", "<rect class=\"ph\" x=\"45\" y=\"6\" width=\"140\" height=\"238\" rx=\"22\"/><rect class=\"ph\" x=\"55\" y=\"22\" width=\"96\" height=\"24\" rx=\"12\"/> <circle class=\"fillp\" cx=\"166\" cy=\"34\" r=\"13\"/><circle class=\"hl\" cx=\"166\" cy=\"34\" r=\"13\"/><circle class=\"ic\" cx=\"166\" cy=\"28\" r=\"1.6\"/><circle class=\"ic\" cx=\"166\" cy=\"34\" r=\"1.6\"/><circle class=\"ic\" cx=\"166\" cy=\"40\" r=\"1.6\"/> <line class=\"ln\" x1=\"65\" y1=\"80\" x2=\"165\" y2=\"80\"/><line class=\"ln\" x1=\"65\" y1=\"100\" x2=\"150\" y2=\"100\"/> <path class=\"ar\" d=\"M140 120 C150 90 160 70 165 54\"/><path class=\"ar\" d=\"M156 61 L166 50 L173 63\"/>", "<rect class=\"ph\" x=\"45\" y=\"6\" width=\"140\" height=\"238\" rx=\"22\"/><rect class=\"ph\" x=\"80\" y=\"18\" width=\"98\" height=\"150\" rx=\"10\"/> <line class=\"ln\" x1=\"90\" y1=\"38\" x2=\"168\" y2=\"38\" style=\"stroke-width:4\"/><line class=\"ln\" x1=\"90\" y1=\"60\" x2=\"160\" y2=\"60\" style=\"stroke-width:4\"/> <rect class=\"fillp\" x=\"85\" y=\"76\" width=\"88\" height=\"28\" rx=\"7\"/><rect class=\"hl\" x=\"85\" y=\"76\" width=\"88\" height=\"28\" rx=\"7\"/><text class=\"t\" x=\"168\" y=\"94\" text-anchor=\"end\" style=\"font-size:11px\">تثبيت التطبيق</text> <line class=\"ln\" x1=\"90\" y1=\"124\" x2=\"165\" y2=\"124\" style=\"stroke-width:4\"/><line class=\"ln\" x1=\"90\" y1=\"146\" x2=\"150\" y2=\"146\" style=\"stroke-width:4\"/> <path class=\"ar\" d=\"M40 140 C55 115 68 100 82 93\"/><path class=\"ar\" d=\"M70 88 L83 92 L76 104\"/>", "<rect class=\"ph\" x=\"45\" y=\"6\" width=\"140\" height=\"238\" rx=\"22\"/><line class=\"ln\" x1=\"65\" y1=\"70\" x2=\"165\" y2=\"70\"/><line class=\"ln\" x1=\"65\" y1=\"92\" x2=\"150\" y2=\"92\"/> <rect class=\"ph\" x=\"55\" y=\"200\" width=\"120\" height=\"30\" rx=\"10\"/> <circle class=\"fillp\" cx=\"156\" cy=\"215\" r=\"15\"/><circle class=\"hl\" cx=\"156\" cy=\"215\" r=\"15\"/><circle class=\"ic\" cx=\"156\" cy=\"215\" r=\"9\"/><path class=\"ic\" d=\"M152 219 l2.5 -6.5 l6 -2.5 l-2.5 6.5 z\"/> <path class=\"ar\" d=\"M190 150 C182 175 172 190 166 198\"/><path class=\"ar\" d=\"M177 196 L165 200 L164 187\"/>"];
+const INST_TEXT={
+  ios1: 'اضغط زر الخطوط الثلاثة (≡) بجانب الرابط في أسفل الشاشة',
+  ios1note: 'في الإصدارات الأقدم يظهر زر المشاركة مباشرة في أسفل الشاشة، فاضغطه وانتقل إلى الخطوة 3.',
+  ios2: 'اختر «مشاركة» <bdi>(Share)</bdi>، وشكله مربع وسهم للأعلى',
+  ios3: 'مرّر للأسفل واختر «إضافة إلى الشاشة الرئيسية» <bdi>(Add to Home Screen)</bdi>',
+  ios4: 'اضغط «إضافة» <bdi>(Add)</bdi> في الأعلى، وسيظهر التطبيق في الشاشة الرئيسية',
+  ipad1: 'اضغط زر المشاركة في أعلى الشاشة، وشكله مربع وسهم للأعلى',
+  ipad2: 'اختر «إضافة إلى الشاشة الرئيسية» <bdi>(Add to Home Screen)</bdi>، ثم «إضافة» <bdi>(Add)</bdi>',
+  andPrompt: 'ثبّت التطبيق ليفتح من الشاشة الرئيسية ويعمل بدون إنترنت',
+  and1: 'اضغط زر القائمة (⋮) في أعلى المتصفح',
+  and2: 'اختر «تثبيت التطبيق» <bdi>(Install app)</bdi> أو «إضافة إلى الشاشة الرئيسية»',
+  inapp: 'افتح الرابط في Safari (في الأندرويد: Chrome)، ثم اتبع الخطوات',
+  desk: 'في Chrome أو Edge اضغط زر التثبيت في شريط العنوان. وفي Safari على الماك اختر من قائمة «ملف» «إضافة إلى Dock» <bdi>(Add to Dock)</bdi>'
+};
+let instPrompt=null, instSteps=[], instPos=0, instOpen=false, instClosing=false;
+const instSeen=()=>{ try{ localStorage.setItem(LS_INST,'1'); }catch(e){} };
+function isStandalone(){ try{ if(matchMedia('(display-mode: standalone)').matches) return true; }catch(e){} return navigator.standalone===true; }
+function instPlatform(){
+  const ua=navigator.userAgent||'';
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&(navigator.maxTouchPoints||0)>1), ios=/iPhone|iPod/.test(ua), android=/Android/i.test(ua);
+  const inApp=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Snapchat|Line\/|TikTok|musical_ly|Twitter|LinkedInApp|GSA\//.test(ua)||(android&&/; wv\)/.test(ua))||((ios||ipad)&&/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua));
+  return {ios,ipad,android,inApp,mobile:ios||ipad||android};
+}
+function buildInst(){
+  const p=instPlatform(), T=INST_TEXT, out=[];
+  if(p.inApp) out.push({art:9,text:T.inapp,copy:true});
+  if(p.ipad) out.push({art:4,text:T.ipad1},{art:5,text:T.ipad2});
+  else if(p.ios) out.push({art:0,text:T.ios1,note:T.ios1note},{art:1,text:T.ios2},{art:2,text:T.ios3},{art:3,text:T.ios4});
+  else if(instPrompt) out.push({art:6,text:T.andPrompt,prompt:true});
+  else if(p.android) out.push({art:7,text:T.and1},{art:8,text:T.and2});
+  else out.push({art:6,text:T.desk});
+  return out;
+}
+function renderInst(anim){
+  const st=instSteps[instPos], total=instSteps.length, last=instPos===total-1, B=$('instBody'); if(!st) return;
+  B.innerHTML=(total>1||!st.prompt?'<div class="instnum" aria-hidden="true">'+(instPos+1)+'</div>':'')+
+    '<svg class="instart" viewBox="0 0 230 250" aria-hidden="true" focusable="false">'+INST_SVG[st.art]+'</svg>'+
+    '<div class="insttexts"><p class="instsay">'+st.text+'</p>'+(st.note?'<p class="instnote">'+st.note+'</p>':'')+
+    (total>1?'<div class="instdots" role="img" aria-label="الخطوة '+(instPos+1)+' من '+total+'">'+instSteps.map((_,i)=>'<i class="'+(i===instPos?'on':'')+'"></i>').join('')+'</div>':'')+'</div>'+
+    '<div class="instacts"><button type="button" class="btn" data-i="'+(st.prompt?'prompt':'next')+'">'+(st.prompt?'تثبيت التطبيق':last?'تم':'التالي')+'</button>'+
+    (st.copy?'<button type="button" class="btn ghost" data-i="copy">نسخ الرابط</button>':'')+'</div>';
+  B.classList.remove('swap'); if(anim){ void B.offsetWidth; B.classList.add('swap'); }
+}
+function resetInst(anim){ instSteps=buildInst(); instPos=0; renderInst(anim); }
+function openInst(){
+  if(instOpen) return; instOpen=true; instClosing=false; resetInst(false);
+  try{ history.pushState({inst:1},''); }catch(e){}
+  $('inst').classList.add('open'); $('instBox').scrollTop=0; $('instBox').focus({preventScroll:true});
+}
+/* الإغلاق يرجع خطوة في السجل، و popstate هو الذي يخفي الصفحة */
+function closeInst(){ if(!instOpen||instClosing) return; instClosing=true; instSeen(); history.back(); setTimeout(()=>{ if(instOpen&&instClosing) hideInst(); },600); }
+function hideInst(){ instOpen=false; instClosing=false; instSeen(); $('inst').classList.remove('open'); }
+function instNext(){ if(instPos<instSteps.length-1){ instPos++; renderInst(true); } else closeInst(); }
+function instPrev(){ if(instPos>0){ instPos--; renderInst(true); } }
+$('instLater').onclick=closeInst;
+$('bInst').onclick=openInst;
+$('instBody').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-i]'); if(!b) return;
+  if(b.dataset.i==='next') return instNext();
+  if(b.dataset.i==='copy'){ try{ await navigator.clipboard.writeText(APP_URL); toast('تم نسخ الرابط'); }catch(er){ alertBox('رابط التطبيق',APP_URL); } return; }
+  const ev=instPrompt; instPrompt=null; let ok=false;
+  try{ await ev.prompt(); const r=await ev.userChoice; ok=!!r&&r.outcome==='accepted'; }catch(er){}
+  if(ok) closeInst(); else if(instOpen) resetInst(true);
+});
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); instPrompt=e; if(instOpen) resetInst(false); });
+window.addEventListener('appinstalled',()=>{ instPrompt=null; instSeen(); closeInst(); toast('تم تثبيت التطبيق، افتحه من الشاشة الرئيسية'); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&instOpen&&!$('dlg').classList.contains('open')) closeInst(); });
+(function(){ const box=$('instBox'); let x=null,y=0;
+  box.addEventListener('touchstart',e=>{ x=e.touches[0].clientX; y=e.touches[0].clientY; },{passive:true});
+  box.addEventListener('touchend',e=>{ if(x===null) return; const t=e.changedTouches[0], dx=t.clientX-x, dy=t.clientY-y; x=null;
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5) return; if(dx>0) instNext(); else instPrev(); },{passive:true});
+})();
+setTimeout(()=>{
+  let seen=null; try{ seen=localStorage.getItem(LS_INST); }catch(e){ seen='1'; }
+  if(seen||isStandalone()||!instPlatform().mobile||curView!=='home'||document.querySelector('.sheet.open,.dlg.open')) return;
+  openInst();
+},900);
+
+/* ---------- شريط «يتوفر إصدار جديد» (6.5) ----------
+   يقارن APP_BUILD برقم الكاش في sw.js على الموقع، عند الفتح والرجوع وكل نصف ساعة */
+let updAt=0, updTouch=0, updT=null, updNew=0;
+document.addEventListener('pointerdown',()=>{updTouch=Date.now();},{capture:true,passive:true});
+/* لا تحديث أثناء إدخال أو قراءة أو ملخص، حتى لا يضيع شيء */
+const updBusy=()=>curView==='lab-review'||sumBusy||reading||labAdd.busy||instOpen||!!document.querySelector('.sheet.open,.cropper.open,.dlg.open,.viewer.open');
+async function checkUpdate(timer){
+  if(!navigator.onLine||!/^http/.test(location.protocol)||Date.now()-updAt<5*60000) return;
+  updAt=Date.now();
+  try{
+    const r=await fetch('./sw.js?u='+Date.now(),{cache:'no-store'}); if(!r.ok) return;
+    const m=(await r.text()).match(/daghti-v(\d+)/);
+    if(m&&+m[1]>APP_BUILD){ updNew=+m[1]; showUpd(timer); }
+  }catch(e){ updAt=0; }
+}
+function showUpd(timer){
+  clearTimeout(updT);
+  if(updBusy()||(timer&&Date.now()-updTouch<30000)){ updT=setTimeout(()=>showUpd(timer),5000); return; }
+  $('upd').classList.add('show');
+}
+$('updX').onclick=()=>{ clearTimeout(updT); $('upd').classList.remove('show'); };
+$('updGo').onclick=async()=>{
+  const b=$('updGo'); b.disabled=true; b.textContent='جارٍ التحديث…';
+  const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),20000);
+  try{
+    /* تُنزّل الصفحة الجديدة كاملة ويُتأكد من رقمها قبل إعادة التحميل */
+    const r=await fetch('./index.html?u='+Date.now(),{cache:'no-store',signal:ac.signal}), html=r.ok?await r.text():'';
+    const m=html.match(/APP_BUILD = (\d+)/);
+    if(!m||+m[1]<updNew||!/<\/html>\s*$/.test(html)) throw new Error('not ready');
+    if(window.caches) for(const k of (await caches.keys()).filter(k=>k.startsWith('daghti-'))){ const c=await caches.open(k);
+      for(const u of ['./index.html','./']) await c.put(u,new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8'}})); }
+    if(navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).catch(()=>{});
+    while(updBusy()) await new Promise(s=>setTimeout(s,1000));
+    location.reload();
+  }catch(e){ b.disabled=false; b.textContent='تحديث'; toast('تعذّر التحديث الآن. تحقق من الاتصال وحاول مرة أخرى.'); }
+  finally{ clearTimeout(tm); }
+};
+setTimeout(()=>checkUpdate(),1500);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') checkUpdate(); });
+window.addEventListener('pageshow',e=>{ if(e.persisted) checkUpdate(); });
+setInterval(()=>{ if(document.visibilityState==='visible') checkUpdate(true); },30*60000);
 
 /* ---------- تشغيل ---------- */
 renderHome();
