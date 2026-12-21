@@ -1,6 +1,6 @@
 // مؤشرات (daghti) - Service Worker
-// ارفع رقم الكاش مع كل تحديث
-const CACHE_NAME = 'daghti-v14';
+// ارفع رقم الكاش مع كل تحديث، ومعه APP_BUILD في index.html (نفس الرقم)
+const CACHE_NAME = 'daghti-v15';
 const ASSETS = [
   './',
   './index.html',
@@ -11,13 +11,13 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('daghti-') && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -27,6 +27,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // لا نتدخل في طلبات Gemini
+  if (url.searchParams.has('u')) return; // فحص الإصدار الجديد يذهب للشبكة دائماً
 
   // الصفحة: الشبكة أولاً ثم الكاش (حتى تصل التحديثات بسرعة)
   if (req.mode === 'navigate') {
