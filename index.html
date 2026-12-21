@@ -257,6 +257,10 @@ label.srow{cursor:pointer}
 .sw:checked::before{transform:translateX(-20px)}
 #setw .panel{outline:none;max-height:96%}
 @media (min-width:700px){#setw .panel{max-width:560px}}
+.qst{font-size:16px;font-weight:600;margin:4px 0 10px}
+#sDmBox{margin-top:20px}
+.qopts{display:flex;gap:8px}
+.qopts .chip{flex:1;min-height:48px;border-radius:12px;padding:0 8px;font-size:16px;justify-content:center}
 #setw [data-sw]{display:none}
 #setw [data-sw].on{display:block}
 .ver{text-align:center;font-size:13px;color:var(--muted);margin:20px 0 0}
@@ -676,7 +680,7 @@ body.noNav .upd{display:none}
     <h2 class="grph">الأساسيات</h2>
     <div class="sgrp">
       <button type="button" class="srow" data-set="name"><span class="sib"><svg class="i"><use href="#i-user"/></svg></span><span class="st">الاسم</span><span class="sv" id="svName"></span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
-      <button type="button" class="srow" data-set="cond"><span class="sib"><svg class="i"><use href="#i-heartpulse"/></svg></span><span class="st">ما الذي تتابعه؟</span><span class="sv" id="svCond"></span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" data-set="cond"><span class="sib"><svg class="i"><use href="#i-heartpulse"/></svg></span><span class="st">ماذا تسجّل؟<small id="svDm"></small></span><span class="sv" id="svCond"></span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
       <div class="srow sgw" id="sUnitBox"><span class="sib"><svg class="i"><use href="#i-drop"/></svg></span><span class="st" id="sUnitLbl">وحدة السكر</span><div class="sseg" id="sUnit" role="group" aria-labelledby="sUnitLbl"><button type="button" class="chip" data-u="mmol">ملمول/لتر</button><button type="button" class="chip" data-u="mg">ملغ/دسل</button></div></div>
     </div>
     <h2 class="grph">القراءة والصور</h2>
@@ -713,7 +717,7 @@ body.noNav .upd{display:none}
         <section class="gsec"><h3>البداية</h3><ul>
           <li data-k="تنزيل ايفون اندرويد ايباد Safari Chrome">طريقة تثبيت التطبيق: من الإعدادات اضغط «طريقة تثبيت التطبيق» لعرض خطوات مرسومة حسب جهازك لإضافته إلى الشاشة الرئيسية. وتظهر الخطوات وحدها أول مرة تفتح فيها الرابط من متصفح الجوال أو الآيباد، وزر «لاحقاً» يغلقها.</li>
           <li>التبويبات في أعلى صفحة السجل: الضغط والسكر والمختبر. زر الكاميرا وزر «إدخال يدوي» يسجّلان في التبويب المفتوح.</li>
-          <li data-k="حالة سكري مراقبة">من «ما الذي تتابعه؟» في الإعدادات تختار ظهور الضغط أو السكر أو كليهما. تبويب المختبر يظهر دائماً، ولا تُحذف أي قراءات عند التغيير.</li>
+          <li data-k="حالة سكري مراقبة متابعة">من «ماذا تسجّل؟» في الإعدادات تختار الضغط أو السكر أو كليهما، وتجيب عن سؤال «هل لديك سكري؟». تبويب المختبر يظهر دائماً، ولا تُحذف أي قراءات عند التغيير.</li>
           <li data-k="ضبط خيارات تغيير">كل بند في الإعدادات سطر تظهر حالته بجانبه. المفاتيح ووحدة السكر تتغيّر من السطر نفسه، والبنود التي بجانبها سهم تُفتح بالضغط عليها، والرجوع منها يعيدك إلى الإعدادات.</li>
           <li data-k="بيانات شخصية">الاسم الذي تكتبه في الإعدادات يظهر في أعلى السجل وفي التقارير.</li>
           <li data-k="اوفلاين نت اتصال">يعمل التطبيق بدون إنترنت، ما عدا القراءة التلقائية والملخص والتحديث.</li>
@@ -726,7 +730,7 @@ body.noNav .upd{display:none}
           <li data-k="صيام وجبة">في السكر اختر وقت القياس: صائم، أو قبل الأكل، أو بعد الأكل بساعتين، أو عشوائي، أو قبل النوم. الحدود تختلف حسبه.</li>
           <li data-k="قطع اقتصاص">«تعديل القص»: اسحب الزوايا لتحديد الجهاز في الصورة، أو اضغط «الصورة كاملة».</li>
           <li data-k="اعادة محاولة">«اقرأ الأرقام» يعيد القراءة من الصورة نفسها بدون تصوير جديد.</li>
-          <li data-k="زحمة فشل خطا مشكلة عطل 503 Gemini بطيء">إذا ظهر أن الخدمة مشغولة أو لم ترد: انتظر دقيقة واضغط «اقرأ الأرقام» مرة أخرى، أو اكتب الأرقام بنفسك واحفظ، وتُحفظ الصورة مع القراءة.</li>
+          <li data-k="زحمة فشل خطا مشكلة عطل 503 Gemini بطيء">إذا كان نموذج القراءة مشغولاً يجرّب التطبيق نموذجاً آخر وحده. وإذا ظهر أن الخدمة مشغولة أو لم ترد فالصورة باقية: انتظر دقيقة واضغط «اقرأ الأرقام» مرة أخرى، أو اكتب الأرقام بنفسك واحفظ، وتُحفظ الصورة مع القراءة.</li>
           <li data-k="الغاء">زر «إيقاف» يظهر بعد ثوانٍ من بدء القراءة لتوقفها وتكتب الأرقام بنفسك.</li>
         </ul></section>
         <section class="gsec"><h3>تصنيف الضغط</h3><ul>
@@ -736,7 +740,7 @@ body.noNav .upd{display:none}
           <li data-k="خطر طوارئ تحذير">عند حفظ قراءة ضغط مرتفعة جداً (180/110 أو أعلى) يظهر تنبيه بما يجب فعله.</li>
         </ul></section>
         <section class="gsec"><h3>تصنيف السكر</h3><ul>
-          <li data-k="درجات هدف">يُصنَّف السكر حسب الجمعية الأمريكية للسكري ADA. في «مراقبة فقط» تُقارن القراءة بالحدود الطبيعية، وفي «السكري» تُقارن بأهداف مريض السكري.</li>
+          <li data-k="درجات هدف">يُصنَّف السكر حسب الجمعية الأمريكية للسكري ADA. إذا أجبت «لا» عن سؤال «هل لديك سكري؟» في الإعدادات تُقارن القراءة بالحدود الطبيعية، وإذا أجبت «نعم» تُقارن بأهداف مريض السكري.</li>
           <li data-k="mmol mg">وحدة السكر: ملمول/لتر أو ملغ/دسل، وتغيّرها من الإعدادات أو من نافذة الإدخال.</li>
           <li data-k="هبوط نزول خطر طوارئ تحذير">عند حفظ قراءة سكر منخفضة جداً يظهر تنبيه بما يجب فعله.</li>
         </ul></section>
@@ -788,7 +792,7 @@ body.noNav .upd{display:none}
         <section class="gsec"><h3>القراءة التلقائية ومفتاحها</h3><ul>
           <li data-k="API ذكاء اصطناعي جيميني كلود اشتراك">من الإعدادات افتح «خدمة القراءة والمفتاح»، واختر Gemini (مجاني) أو Claude (مدفوع)، واتبع الخطوات المكتوبة للحصول على المفتاح، ثم الصقه واضغط «حفظ واختبار».</li>
           <li data-k="خصوصية حذف">المفاتيح تبقى في جهازك فقط، ولا تدخل في النسخة الاحتياطية. وزر «مسح المفتاح» يزيله.</li>
-          <li data-k="بطيء زحمة موديل">في النافذة نفسها «اختبار السرعة» يجرّب نماذج Gemini ويبيّن الأسرع. وإذا اخترت نموذجاً بنفسك يُستخدم وحده بدون بديل، و«تلقائي» يجرّب نموذجاً آخر إذا لم يرد الأول.</li>
+          <li data-k="بطيء زحمة موديل">في النافذة نفسها «اختبار السرعة» يجرّب نماذج Gemini ويبيّن الأسرع. وإذا اخترت نموذجاً بنفسك يُستخدم وحده بدون بديل، و«تلقائي» يجرّب حتى ثلاثة نماذج إذا كان الأول مشغولاً.</li>
           <li data-k="تعطيل تشغيل">مفتاح «القراءة التلقائية بعد التصوير» في الإعدادات: إذا أوقفته فلن تبدأ القراءة إلا بزر «اقرأ الأرقام».</li>
         </ul></section>
         <section class="gsec"><h3>الصور</h3><ul>
@@ -801,7 +805,7 @@ body.noNav .upd{display:none}
           <li data-k="ارسال صديق">«مشاركة التطبيق» في الإعدادات يرسل الرابط مع طريقة الإضافة إلى الشاشة الرئيسية. كل جهاز يحفظ بياناته ومفتاحه الخاص.</li>
         </ul></section>
         <section class="gsec"><h3>التحديث</h3><ul>
-          <li data-k="نسخة جديدة ابديت">عند توفر إصدار جديد يظهر في أعلى الشاشة شريط «يتوفر إصدار جديد». اضغط «تحديث» ولن تتأثر بياناتك، أو أخفِه بزر الإغلاق.</li>
+          <li data-k="نسخة جديدة ابديت">عند توفر إصدار جديد يظهر في أعلى الشاشة شريط «يتوفر إصدار جديد». اضغط «تحديث» ولن تتأثر بياناتك، أو أخفِه بزر الإغلاق. وإذا لم يظهر الشريط فأغلق التطبيق وافتحه من جديد.</li>
           <li data-k="نسخة">رقم الإصدار مكتوب في آخر صفحة الإعدادات.</li>
         </ul></section>
         <section class="gsec"><h3>البحث في الدليل</h3><ul>
@@ -914,13 +918,21 @@ body.noNav .upd{display:none}
       <button type="button" class="btn" id="sNameSave" style="width:100%;margin-top:12px">حفظ</button>
     </div>
     <div data-sw="cond">
-      <div class="chips" id="sCond">
-        <button class="chip" data-c="bp">الضغط فقط</button>
-        <button class="chip" data-c="dm">السكري</button>
-        <button class="chip" data-c="both">الضغط والسكري</button>
-        <button class="chip" data-c="watch">مراقبة فقط</button>
+      <p class="qst" id="sCondL">ماذا تريد أن تسجّل؟</p>
+      <div class="qopts" id="sCond" role="group" aria-labelledby="sCondL">
+        <button type="button" class="chip" data-c="bp">الضغط</button>
+        <button type="button" class="chip" data-c="su">السكر</button>
+        <button type="button" class="chip" data-c="all">كلاهما</button>
       </div>
-      <p class="ptxt" id="sCondInfo" style="margin-top:10px"></p>
+      <div id="sDmBox">
+        <p class="qst" id="sDmL">هل لديك سكري؟</p>
+        <div class="qopts" id="sDm" role="group" aria-labelledby="sDmL">
+          <button type="button" class="chip" data-d="1">نعم</button>
+          <button type="button" class="chip" data-d="0">لا</button>
+        </div>
+        <p class="ptxt" id="sDmInfo" style="margin:10px 0 0"></p>
+      </div>
+      <p class="ptxt" style="margin:14px 0 0">تبويب المختبر يظهر دائماً، ولا تُحذف أي قراءات عند التغيير.</p>
     </div>
     <div data-sw="key">
       <p class="ptxt">يرسل التطبيق صورة شاشة الجهاز أو ورقة المختبر إلى خدمة ذكاء اصطناعي تقرأ الأرقام، ويستخدمها أيضاً لملخص زيارة المختبر. اختر الخدمة وأدخل مفتاحها مرة واحدة:</p>
@@ -1036,9 +1048,9 @@ body.noNav .upd{display:none}
 
 <script>
 'use strict';
-const APP_VERSION = '6.6';
+const APP_VERSION = '6.7';
 /* مثل رقم الكاش في sw.js (daghti-vN)، ويُرفع معه في كل تسليم */
-const APP_BUILD = 16;
+const APP_BUILD = 17;
 const APP_URL = 'https://khalidmaz.github.io/daghti/';
 const LS_REC = 'daghti.records.v1';
 const LS_SUG = 'daghti.sugar.v1';
@@ -1047,7 +1059,8 @@ const TAGS = ['بعد الاستيقاظ','قبل الدواء','بعد الدو
 const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const WHEN = {fast:'صائم', pre:'قبل الأكل', post:'بعد الأكل بساعتين', rand:'عشوائي', bed:'قبل النوم'};
 const WHEN_SHORT = {fast:'صائم', pre:'قبل الأكل', post:'بعد الأكل', rand:'عشوائي', bed:'قبل النوم'};
-const CONDS = ['bp','dm','both','watch'];
+/* bp الضغط، dm السكر ولديه سكري، suw السكر وليس لديه، both كلاهما ولديه، watch كلاهما وليس لديه */
+const CONDS = ['bp','dm','suw','both','watch'];
 
 const $ = (id) => document.getElementById(id);
 const I = (n,c) => '<svg class="i'+(c?' '+c:'')+'"><use href="#i-'+n+'"/></svg>';
@@ -1085,7 +1098,7 @@ function saveSugars(){ sugars.sort((a,b)=>b.t-a.t); return saveJSON(LS_SUG, suga
 records.sort((a,b)=>b.t-a.t); sugars.sort((a,b)=>b.t-a.t);
 
 /* التبويبات حسب الحالة */
-const tabs=()=>(settings.cond==='bp'?['bp']:settings.cond==='dm'?['su']:['bp','su']).concat('lab');
+const tabs=()=>(settings.cond==='bp'?['bp']:settings.cond==='dm'||settings.cond==='suw'?['su']:['bp','su']).concat('lab');
 let tab = tabs().includes(settings.tab)?settings.tab:tabs()[0];
 const dmMode=()=>settings.cond==='dm'||settings.cond==='both';
 /* IndexedDB للصور */
@@ -1443,6 +1456,13 @@ async function listGemModels(force){
   return {list:gemListCache};
 }
 async function pickModel(){ const r=await listGemModels(true); if(r.err) return {err:r.err}; if(!r.list.length) return {err:{status:404,body:null}}; return {model:r.list[0]}; }
+/* نموذجان Flash-Lite، ثم Flash العادي محاولة ثالثة إذا كانا مشغولين */
+function gemCands(list){
+  if(!list||!list.length) return ['gemini-flash-lite-latest','gemini-flash-latest'];
+  const c=list.slice(0,2), x=list.slice(2).find(m=>!/lite/.test(m))||list[2]; if(x) c.push(x); return c;
+}
+const gemBusy=r=>(r.status===0&&!!r.aborted)||r.status===429||r.status>=500;
+const busyMsg=(r,keep,btn,self)=>(r.status===429?'وصلت إلى حد الاستخدام المجاني مؤقتاً.':r.status===0?'لم يرد Gemini في الوقت المحدد.':'خدمة Gemini مشغولة الآن.')+' '+keep+' انتظر دقيقة ثم اضغط «'+btn+'»، أو '+self+'.';
 const THINK_MODES={min:{thinkingLevel:'minimal'}, low:{thinkingLevel:'low'}, b0:{thinkingBudget:0}, none:null};
 
 const PROMPT='This is a photo of a home blood pressure monitor display (often a seven-segment LCD, e.g. Omron). '+
@@ -1483,7 +1503,7 @@ async function geminiRead(blob, kind){
   else{
     const l=await listGemModels(false);
     if(userStopped()) return {error:'stopped'};
-    cands=(l.list&&l.list.length)?l.list.slice(0,2):['gemini-flash-lite-latest','gemini-flash-latest'];
+    cands=gemCands(l.list);
   }
   let r=null; diag.tried=[];
   for(const model of cands){
@@ -1495,8 +1515,9 @@ async function geminiRead(blob, kind){
     if(!retry) break;
   }
   diag.status=r.status;
-  if(!r.ok) return {error:gemError(r)};
-  if(!settings.gemModel && gemListCache && diag.model && gemListCache[0]!==diag.model && gemListCache.includes(diag.model)){
+  if(!r.ok) return {error:gemBusy(r)?busyMsg(r,'الصورة باقية هنا.','اقرأ الأرقام','اكتب الأرقام بنفسك واحفظ'):gemError(r)};
+  /* النموذج الثالث احتياطي للزحمة، فلا يصير الأول في المرات القادمة */
+  if(!settings.gemModel && diag.model!==cands[2] && gemListCache && diag.model && gemListCache[0]!==diag.model && gemListCache.includes(diag.model)){
     gemListCache=[diag.model,...gemListCache.filter(m=>m!==diag.model)]; settings.gemList=gemListCache.slice(0,30); saveSettings();
   }
   return parseReading(gemText(r),'Gemini',kind);
@@ -1669,7 +1690,7 @@ async function runRead(){
   const myBlob=entry.blob, kind=entry.kind; diag={}; readAbort=new AbortController();
   const t0=Date.now();
   const tick=()=>{ if(entry.blob!==myBlob) return; const sec=Math.round((Date.now()-t0)/1000);
-    setStatus($('eStatus'),'info','<span class="spin"></span>جارٍ قراءة الأرقام… <span class="num">'+sec+'</span> ث'+
+    setStatus($('eStatus'),'info','<span class="spin"></span>'+(diag.tried&&diag.tried.length?'النموذج مشغول، جارٍ تجربة نموذج آخر…':'جارٍ قراءة الأرقام…')+' <span class="num">'+sec+'</span> ث'+
       (sec>=5?' <button class="btn ghost" id="eStop" style="min-height:36px;padding:0 12px;font-size:13px;margin-inline-start:8px">إيقاف</button>':''));
     const st=$('eStop'); if(st) st.onclick=()=>{ if(readAbort) readAbort.abort(); }; };
   tick(); const iv=setInterval(tick,1000);
@@ -2140,7 +2161,7 @@ function makeReportPdf(su){
       if(su) boxes=[['عدد القراءات',String(st.count)],['متوسط الصائم',st.fast.v?fmtSug(st.fast.v):'—',st.fast.n?nRead(st.fast.n):''],
         ['متوسط بعد الأكل',st.post.v?fmtSug(st.post.v):'—',st.post.n?nRead(st.post.n):''],['متوسط كل القراءات',st.all?fmtSug(st.all):'—'],
         ['أعلى قراءة',st.max?fmtSug(st.max.mg):'—',st.max?fDate(st.max.t):''],['أقل قراءة',st.min?fmtSug(st.min.mg):'—',st.min?fDate(st.min.t):''],
-        [dmMode()?'ضمن الهدف':'ضمن الطبيعي',st.goodPct!=null?st.goodPct+'%':'—'],['الحالة',{bp:'الضغط',dm:'السكري',both:'الضغط والسكري',watch:'مراقبة'}[settings.cond]]];
+        [dmMode()?'ضمن الهدف':'ضمن الطبيعي',st.goodPct!=null?st.goodPct+'%':'—'],['الحالة',{bp:'الضغط',dm:'السكري',both:'الضغط والسكري',watch:'مراقبة',suw:'مراقبة'}[settings.cond]]];
       else boxes=[['عدد القراءات',String(st.count)],['متوسط الضغط',bpTxt(st)],['متوسط النبض',st.pulse?String(st.pulse):'—'],
         ['أعلى قراءة',bpTxt(st.max),st.max?fDate(st.max.t):''],['أقل قراءة',bpTxt(st.min),st.min?fDate(st.min.t):''],['مدى النبض',st.pmin!=null?st.pmin+'–'+st.pmax:'—'],
         ['متوسط الصباح',bpTxt(st.am),nRead(st.am.n)],['متوسط المساء',bpTxt(st.pm),nRead(st.pm.n)]];
@@ -2239,18 +2260,24 @@ $('rCsv').onclick=async()=>{
 };
 
 /* ---------- الإعدادات ---------- */
-const COND_INFO={
-  bp:'يظهر تبويب الضغط مع المختبر.',
-  dm:'يظهر تبويب السكر مع المختبر، وتُقارن قراءات السكر والسكر التراكمي بأهداف مريض السكري.',
-  both:'تظهر التبويبات الثلاثة، وتُقارن قراءات السكر والسكر التراكمي بأهداف مريض السكري.',
-  watch:'تظهر التبويبات الثلاثة، وتُصنَّف قراءات السكر حسب الحدود الطبيعية.'
-};
+const condTrack=()=>settings.cond==='bp'?'bp':settings.cond==='dm'||settings.cond==='suw'?'su':'all';
+/* جواب «هل لديك سكري؟» يبقى محفوظاً إذا اختار الضغط وحده ثم رجع */
+const hasDm=()=>settings.cond==='bp'?settings.hasDm===true:dmMode();
+function setCond(track, dm){
+  settings.hasDm=dm; settings.cond=track==='bp'?'bp':track==='su'?(dm?'dm':'suw'):(dm?'both':'watch');
+  if(!tabs().includes(tab)){ tab=tabs()[0]; settings.tab=tab; }
+  saveSettings(); renderSettings(); renderHome(); toast('تم حفظ الاختيار');
+}
 function renderSettings(){
   $('sName').value=settings.name||''; $('svName').textContent=settings.name||'غير مكتوب';
-  $('svCond').textContent={bp:'الضغط فقط',dm:'السكري',both:'الضغط والسكري',watch:'مراقبة فقط'}[settings.cond];
+  const tr=condTrack(), dmOn=hasDm();
+  $('svCond').textContent={bp:'الضغط',su:'السكر',all:'الضغط والسكر'}[tr];
+  $('svDm').textContent=tr==='bp'?'':dmOn?'لديك سكري':'ليس لديك سكري'; $('svDm').classList.toggle('hide',tr==='bp');
   $('svProv').textContent=provName(); $('svKey').textContent=curKey()?'محفوظ':'لا يوجد مفتاح';
-  document.querySelectorAll('#sCond .chip').forEach(c=>{const on=c.dataset.c===settings.cond; c.classList.toggle('on',on); c.setAttribute('aria-pressed',on);});
-  $('sCondInfo').textContent=COND_INFO[settings.cond]+' لا تُحذف أي قراءات عند التغيير.';
+  document.querySelectorAll('#sCond .chip').forEach(c=>{const on=c.dataset.c===tr; c.classList.toggle('on',on); c.setAttribute('aria-pressed',on);});
+  document.querySelectorAll('#sDm .chip').forEach(c=>{const on=(c.dataset.d==='1')===dmOn; c.classList.toggle('on',on); c.setAttribute('aria-pressed',on);});
+  $('sDmBox').classList.toggle('hide', tr==='bp');
+  $('sDmInfo').textContent='يحدد الحدود التي تُقارن بها قراءات السكر والسكر التراكمي. الآن: '+(dmOn?'أهداف مريض السكري.':'الحدود الطبيعية لمن ليس لديه سكري.');
   $('sUnitBox').classList.toggle('hide', settings.cond==='bp');
   document.querySelectorAll('#sUnit .chip').forEach(c=>{const on=c.dataset.u===settings.unit; c.classList.toggle('on',on); c.setAttribute('aria-pressed',on);});
   const cl=settings.provider==='claude';
@@ -2282,8 +2309,8 @@ document.addEventListener('click',async e=>{
   else{ const list=k==='bp'?records:sugars, ids=list.map(r=>r.id); if(k==='bp') records=[]; else sugars=[]; if(k==='bp') saveRecords(); else saveSugars(); for(const x of ids) await PhotoDB.del(x); }
   renderHome(); renderSettings(); toast('تم حذف '+name);
 });
-$('sCond').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return;
-  settings.cond=b.dataset.c; if(!tabs().includes(tab)){ tab=tabs()[0]; settings.tab=tab; } saveSettings(); renderSettings(); renderHome(); toast('تم حفظ الاختيار');});
+$('sCond').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(b) setCond(b.dataset.c, hasDm());});
+$('sDm').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(b) setCond(condTrack(), b.dataset.d==='1');});
 $('sUnit').addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b) return;
   settings.unit=b.dataset.u; saveSettings(); renderSettings(); renderHome(); toast('تم تغيير وحدة السكر');});
 $('sGemModel').addEventListener('change',()=>{settings.gemModel=$('sGemModel').value; saveSettings(); $('sModel').textContent=settings.gemModel||'تلقائي (الأسرع)'; toast('تم حفظ النموذج');});
@@ -2336,7 +2363,7 @@ $('sNameSave').onclick=()=>closeSet();
 
 /* نوافذ الإعدادات (6.6): كل بند سطر، وتفاصيله هنا. بند جديد = سطر و data-sw بنفس الاسم.
    النافذة لها خطوة في السجل، و popstate هو الذي يخفيها، فالرجوع يبقى في الإعدادات */
-const SET_T={name:'الاسم',cond:'ما الذي تتابعه؟',key:'خدمة القراءة والمفتاح',backup:'نسخة احتياطية',del:'حذف البيانات'};
+const SET_T={name:'الاسم',cond:'ماذا تسجّل؟',key:'خدمة القراءة والمفتاح',backup:'نسخة احتياطية',del:'حذف البيانات'};
 let setOpen='', setClosing=false, setFrom=null;
 const setBg=on=>{ document.querySelector('main').inert=on; document.querySelector('nav.bar').inert=on; };
 function openSet(k,from){
@@ -2388,7 +2415,7 @@ $('sKeyDel').onclick=async()=>{ if(!await confirmBox('مسح المفتاح','س
 /* مشاركة التطبيق */
 $('bShare').onclick=async()=>{
   const url=(/^https:/.test(location.href) && /github\.io$/.test(location.hostname))?location.origin+location.pathname.replace(/index\.html$/,''):APP_URL;
-  const text='مؤشرات: تطبيق لتسجيل قراءات الضغط والسكر، وحفظ نتائج المختبر ومتابعة تطورها.\nفي الآيفون: افتح الرابط في Safari، ثم اضغط زر المشاركة، واختر «إضافة إلى الشاشة الرئيسية».\nفي أندرويد: افتحه في Chrome، ثم القائمة، واختر «تثبيت التطبيق».';
+  const text='مؤشرات: تطبيق لتسجيل قراءات الضغط والسكر، وحفظ نتائج المختبر ومتابعة تطورها.\nفي الآيفون: افتح الرابط في Safari، واضغط زر الخطوط الثلاثة (≡) بجانب الرابط، ثم «مشاركة» (Share)، ثم «إضافة إلى الشاشة الرئيسية» (Add to Home Screen). إذا لم تجد (≡) فاضغط زر المشاركة مباشرة.\nفي الآيباد: افتحه في Safari، واضغط زر المشاركة في أعلى الشاشة، ثم «إضافة إلى الشاشة الرئيسية».\nفي أندرويد: افتحه في Chrome، ثم القائمة، واختر «تثبيت التطبيق» (Install app).';
   if(navigator.share){
     try{ await navigator.share({title:'مؤشرات', text, url}); return; }
     catch(e){ if(e && e.name==='AbortError') return; }
@@ -3160,7 +3187,7 @@ async function gemParts(parts, o){
   const gp=parts.map(p=>p.text!=null?{text:p.text}:{inlineData:{mimeType:p.mime,data:p.b64}});
   let cands;
   if(settings.gemModel) cands=[settings.gemModel];
-  else{ const l=await listGemModels(false); if(userStopped()) return {error:'تم الإيقاف.'}; cands=(l.list&&l.list.length)?l.list.slice(0,2):['gemini-flash-lite-latest','gemini-flash-latest']; }
+  else{ const l=await listGemModels(false); if(userStopped()) return {error:'تم الإيقاف.'}; cands=gemCands(l.list); }
   let r=null; diag.tried=[];
   for(const model of cands){
     r=await gemCall(model,null,o.timeout||45000,null,gp);
@@ -3171,7 +3198,7 @@ async function gemParts(parts, o){
     if(!retry) break;
   }
   diag.status=r.status;
-  if(!r.ok) return {error:gemError(r).replace(/أدخل القراءة يدوياً/g,'أدخل النتائج يدوياً').replace(/الأرقام/g,'النتائج')};
+  if(!r.ok) return {busy:gemBusy(r)&&r, error:gemError(r).replace(/أدخل القراءة يدوياً/g,'أدخل النتائج يدوياً').replace(/الأرقام/g,'النتائج')};
   return {text:gemText(r)};
 }
 async function claudeParts(parts, o){
@@ -3297,7 +3324,7 @@ $('laRead').onclick=async()=>{
   if(labAdd!==my) return;
   renderLabAdd();
   if(stopped){ setStatus($('laStatus'),'info','تم الإيقاف. اضغط «اقرأ النتائج» مرة أخرى، أو أدخلها بنفسك.'); return; }
-  if(r.error){ setStatus($('laStatus'),'err',escapeHtml(r.error)+diagLine()); return; }
+  if(r.error){ setStatus($('laStatus'),'err',escapeHtml(r.busy?busyMsg(r.busy,'الملفات باقية هنا.','اقرأ النتائج','أدخل النتائج بنفسك'):r.error)+diagLine()); return; }
   const p=parseLabJSON(r.json||{});
   if(!p.tests.length){ setStatus($('laStatus'),'err','لم أجد نتائج في الملفات. تأكد أن الصورة واضحة وتظهر فيها الأرقام، أو أدخل النتائج بنفسك.'+diagLine()); return; }
   /* التحقق الذاتي: مراجعة ثانية ثم بحث عن الناقص */
@@ -4034,25 +4061,32 @@ setTimeout(()=>{
 
 /* ---------- شريط «يتوفر إصدار جديد» (6.5) ----------
    يقارن APP_BUILD برقم الكاش في sw.js على الموقع، عند الفتح والرجوع وكل نصف ساعة */
-let updAt=0, updTouch=0, updT=null, updNew=0;
+let updAt=0, updTouch=0, updT=null, updNew=0, updRun=false, updTry=0, updRetT=null, updHid=0;
 document.addEventListener('pointerdown',()=>{updTouch=Date.now();},{capture:true,passive:true});
 /* لا تحديث أثناء إدخال أو قراءة أو ملخص، حتى لا يضيع شيء */
 const updBusy=()=>curView==='lab-review'||sumBusy||reading||labAdd.busy||instOpen||!!document.querySelector('.sheet.open,.cropper.open,.dlg.open,.viewer.open');
+/* الفاصل بين فحصين ناجحين نصف دقيقة. إذا فشل الفحص (الاتصال لا يكون جاهزاً لحظة الرجوع في الآيفون) يعيد المحاولة وحده */
+const UPD_RETRY=[3000,8000,20000,60000];
 async function checkUpdate(timer){
-  if(!navigator.onLine||!/^http/.test(location.protocol)||Date.now()-updAt<5*60000) return;
-  updAt=Date.now();
+  if(!/^http/.test(location.protocol)||updRun||Date.now()-updAt<30000) return;
+  updRun=true; clearTimeout(updRetT);
+  const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),8000); let ok=false;
   try{
-    const r=await fetch('./sw.js?u='+Date.now(),{cache:'no-store'}); if(!r.ok) return;
-    const m=(await r.text()).match(/daghti-v(\d+)/);
-    if(m&&+m[1]>APP_BUILD){ updNew=+m[1]; showUpd(timer); }
-  }catch(e){ updAt=0; }
+    const r=await fetch('./sw.js?u='+Date.now(),{cache:'no-store',signal:ac.signal});
+    const m=r.ok?(await r.text()).match(/daghti-v(\d+)/):null;
+    if(m){ ok=true; updAt=Date.now(); updTry=0;
+      if(+m[1]>APP_BUILD){ if(+m[1]!==updNew) updHid=0; updNew=+m[1]; if(Date.now()-updHid>30*60000) showUpd(timer); } }
+  }catch(e){}
+  clearTimeout(tm); updRun=false;
+  if(!ok&&updTry<UPD_RETRY.length) updRetT=setTimeout(()=>{ if(document.visibilityState==='visible') checkUpdate(timer); },UPD_RETRY[updTry++]);
 }
+const updBack=()=>{ if(document.visibilityState==='visible'){ updTry=0; checkUpdate(); } };
 function showUpd(timer){
   clearTimeout(updT);
   if(updBusy()||(timer&&Date.now()-updTouch<30000)){ updT=setTimeout(()=>showUpd(timer),5000); return; }
   $('upd').classList.add('show');
 }
-$('updX').onclick=()=>{ clearTimeout(updT); $('upd').classList.remove('show'); };
+$('updX').onclick=()=>{ updHid=Date.now(); clearTimeout(updT); $('upd').classList.remove('show'); };
 $('updGo').onclick=async()=>{
   const b=$('updGo'); b.disabled=true; b.textContent='جارٍ التحديث…';
   const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),20000);
@@ -4070,9 +4104,9 @@ $('updGo').onclick=async()=>{
   finally{ clearTimeout(tm); }
 };
 setTimeout(()=>checkUpdate(),1500);
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') checkUpdate(); });
-window.addEventListener('pageshow',e=>{ if(e.persisted) checkUpdate(); });
-setInterval(()=>{ if(document.visibilityState==='visible') checkUpdate(true); },30*60000);
+document.addEventListener('visibilitychange',updBack);
+['pageshow','focus','online'].forEach(n=>window.addEventListener(n,updBack));
+setInterval(()=>{ if(document.visibilityState==='visible'){ updTry=0; checkUpdate(true); } },30*60000);
 
 /* ---------- تشغيل ---------- */
 renderHome();
