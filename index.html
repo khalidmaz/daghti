@@ -652,6 +652,7 @@ button.rgr:active{background:#F4F4F7;transform:none}
 .vpg{position:relative;width:100%;background:#fff;margin-bottom:10px;overflow:hidden}
 .vpg canvas,.viewer .vpg img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:fill;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .viewer .vpg img{height:auto}
+.vpg canvas{position:absolute;inset:0}
 .vwmsg{color:#fff;text-align:center;font-size:16px;line-height:1.8;padding:32px 24px}
 .vwhint{position:absolute;left:0;right:0;bottom:calc(16px + var(--sab));text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}
 .vwhint.show{opacity:1}
@@ -780,7 +781,7 @@ button.rgr:active{background:#F4F4F7;transform:none}
     </div>
     <h2 class="grph">البيانات</h2>
     <div class="sgrp">
-      <button type="button" class="srow" data-set="backup"><span class="sib"><svg class="i"><use href="#i-down"/></svg></span><span class="st">نسخة احتياطية</span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <button type="button" class="srow" data-set="backup"><span class="sib"><svg class="i"><use href="#i-down"/></svg></span><span class="st">نسخة احتياطية<small id="svBk" class="hide"></small></span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
       <button type="button" class="srow" data-set="del"><span class="sib red"><svg class="i"><use href="#i-trash"/></svg></span><span class="st">حذف البيانات</span><svg class="i sm cv" aria-hidden="true"><use href="#i-chev"/></svg></button>
     </div>
     <h2 class="grph">التطبيق</h2>
@@ -841,7 +842,7 @@ button.rgr:active{background:#F4F4F7;transform:none}
         <section class="gsec"><h3>التقرير</h3><ul>
           <li data-k="مدة شهر اسبوع">اختر الفترة من الأزرار (7 أيام، 30 يوماً، 3 أشهر، الكل) أو من التاريخين. التقرير يخص التبويب المفتوح: الضغط أو السكر أو المختبر. وتقرير المختبر يفتح على «آخر زيارة»، واختر فترة أطول لعرض ما قبلها.</li>
           <li data-k="خلاصة مهم">يبدأ التقرير بأهم ما يحتاجه الطبيب: جملة الخلاصة والمتوسطات في الضغط والسكر، والنتائج خارج النطاق في المختبر، ثم الرسم والتفاصيل.</li>
-          <li data-k="طباعة دكتور تصدير اكسل مشاركة">«تقرير PDF» ملف جاهز للطبيب، و«ملف Excel» جدول بكل القراءات.</li>
+          <li data-k="طباعة دكتور تصدير اكسل مشاركة ارسال عرض معاينة">«تقرير PDF» يعرض التقرير داخل التطبيق أولاً، ومنه زر «إرسال» لمشاركته مع الطبيب أو حفظه. و«ملف Excel» جدول بكل القراءات.</li>
           <li data-k="بياني منحنى">في رسم الضغط كل عمود قراءة: أسفله الانبساطي وأعلاه الانقباضي، ولونه حسب التصنيف. وإذا زادت القراءات على 60 يصير كل عمود متوسط يوم. والنبض في رسم مستقل تحته.</li>
           <li>تقرير المختبر لفترة يعرض آخر نتيجة لكل فحص مع تاريخها: «خارج النطاق» أولاً، ثم الفئات، ثم الزيارات. وتقرير PDF جدول مثل ورقة المختبر: الفحص والنتيجة والنطاق والنتيجة السابقة، والنجمة (*) بجانب النطاق تعني أنه من التطبيق وليس من الورقة.</li>
         </ul></section>
@@ -849,7 +850,7 @@ button.rgr:active{background:#F4F4F7;transform:none}
           <li data-k="تحليل تحاليل دم فحص">في تبويب «المختبر» اضغط زر الكاميرا وصوّر ورقة النتائج صفحة صفحة، أو اختر صورها «من الصور»، ثم اضغط «اقرأ النتائج».</li>
           <li data-k="تحميل كبير">اختر «ملف PDF» فتبدأ قراءته وحده. الحد الأعلى 12 ملفاً في المرة، وحجم ملف PDF حتى 15 ميغابايت.</li>
           <li data-k="كتابة">لإدخال النتائج بنفسك اضغط «إدخال يدوي» ثم «إضافة فحص»، وابحث عن الفحص بالعربي أو الإنجليزي. وإذا لم تجده فاختر «فحص آخر» واكتب اسمه.</li>
-          <li data-k="تعديل خطا">قبل الحفظ تظهر صفحة «مراجعة النتائج»: صحّح النتيجة أو الوحدة أو النطاق أو التاريخ أو اسم المختبر، واحذف أي سطر، ثم اضغط «حفظ الزيارة».</li>
+          <li data-k="تعديل خطا">قبل الحفظ تظهر صفحة «مراجعة النتائج»: صحّح النتيجة أو الوحدة أو النطاق أو التاريخ أو اسم المختبر، واحذف أي سطر، ثم اضغط «حفظ الزيارة». والتاريخ الذي يقرؤه التطبيق هو تاريخ صدور النتيجة المكتوب في الورقة، لا تاريخ أخذ العينة أو الطباعة.</li>
           <li data-k="مجهول غير معروف">السطر الأصفر فحص لم يتعرف عليه التطبيق. اكتب اسمه بالعربي أو اختره من المكتبة.</li>
           <li data-k="خصوصية سرية">إذا كان اسمك أو رقم ملفك في الورقة فيمكنك تغطيته قبل التصوير، لأن الصورة تُرسل إلى خدمة القراءة.</li>
         </ul></section>
@@ -878,11 +879,11 @@ button.rgr:active{background:#F4F4F7;transform:none}
           <li data-k="تغيير حد ادنى اعلى">اضغط الفحص واكتب الحد الأدنى أو الأعلى، واترك الخانة فارغة إذا لم يوجد حد، ثم اضغط «حفظ في كل التطبيق». ويمكنك فتح النافذة نفسها من صفحة الفحص بزر «تعديل النطاق».</li>
           <li data-k="دكتور موافقة اعتماد">مفتاح «أكّده الطبيب» يحفظ أن الطبيب راجع النطاق وتاريخ ذلك. وإذا غيّرت الرقم بعده يُلغى التأكيد حتى تفعّله من جديد.</li>
           <li data-k="ارجاع الغاء اصلي">«الرجوع للنطاق الأصلي» يلغي تعديلك.</li>
-          <li data-k="طباعة PDF دكتور">«تقرير PDF للطبيب» ورقة بهذه النطاقات، وفيها خانة يكتب فيها الطبيب النطاق الذي يراه.</li>
+          <li data-k="طباعة PDF دكتور">«تقرير PDF للطبيب» يعرض ورقة بهذه النطاقات، وفيها خانة يكتب فيها الطبيب النطاق الذي يراه، ومنها زر «إرسال».</li>
           <li data-k="اولوية">نطاق الورقة يتقدم دائماً على نطاق التطبيق، والنطاقات التي عدّلتها تدخل في النسخة الاحتياطية.</li>
         </ul></section>
         <section class="gsec"><h3>المختبر: الزيارات والملخص والمقارنة</h3><ul>
-          <li data-k="تاريخ دكتور صورة">من «الزيارات» تفتح أي زيارة، وفيها نتائجها والورقة الأصلية، وزر «تعديل الزيارة» وزر «حذف الزيارة»، وزر «تقرير التطبيق» لملف PDF للطبيب.</li>
+          <li data-k="تاريخ دكتور صورة">من «الزيارات» تفتح أي زيارة، وفيها نتائجها والورقة الأصلية، وزر «تعديل الزيارة» وزر «حذف الزيارة»، وزر «تقرير التطبيق» يعرض تقرير PDF للطبيب، ومنه زر «إرسال».</li>
           <li data-k="اصلية PDF تكبير زووم صفحات ارسال مشاركة">«ورقة المختبر» في أعلى الزيارة يفتح الورقة الأصلية داخل التطبيق بكل صفحاتها. كبّر بإصبعين أو بضغطتين، وزر «إرسال» يرسلها كما هي.</li>
           <li data-k="تلخيص تحليل شرح دكتور">«ملخص الزيارة»: فقرة قصيرة بالذكاء الاصطناعي، ثم ما تحسّن وما ساء، ثم معنى كل نتيجة خارج النطاق وأثرها إذا استمرت، ثم أسئلة للطبيب.</li>
           <li data-k="رسم">في الملخص شريط صغير لكل فحص: المنطقة الخضراء النطاق الطبيعي، والدائرة الفارغة النتيجة السابقة، والممتلئة الحالية.</li>
@@ -899,7 +900,7 @@ button.rgr:active{background:#F4F4F7;transform:none}
           <li data-k="كاميرا جودة مساحة">من مجموعة «القراءة والصور» في الإعدادات تختار حفظ صورة الجهاز مع كل قراءة، والقص التلقائي على الجهاز، وتحسين الإضاءة والتباين.</li>
         </ul></section>
         <section class="gsec"><h3>النسخ الاحتياطي والمشاركة</h3><ul>
-          <li data-k="باك اب حفظ">البيانات محفوظة في هذا الجهاز فقط. من الإعدادات افتح «نسخة احتياطية»: «تصدير نسخة» يحفظ ملفاً فيه القراءات والنتائج والنطاقات التي عدّلتها والصور، فاحتفظ به في مكان آمن.</li>
+          <li data-k="باك اب حفظ">البيانات محفوظة في هذا الجهاز فقط. من الإعدادات افتح «نسخة احتياطية»: «تصدير نسخة» يحفظ ملفاً فيه القراءات والنتائج والنطاقات التي عدّلتها والصور، فاحتفظ به في مكان آمن. وبعد التصدير تظهر رسالة فيها اسم الملف وعدد القراءات والزيارات، وإذا أُلغي الحفظ تظهر «لم تُحفظ النسخة». وتاريخ آخر نسخة مكتوب تحت «نسخة احتياطية» في الإعدادات.</li>
           <li data-k="استرجاع ارجاع جهاز جديد نقل">«استيراد نسخة» يدمج الملف مع الموجود، والمكرر يبقى منه الأحدث تعديلاً.</li>
           <li data-k="ازالة فقدان ضياع">في الآيفون: حذف التطبيق من الشاشة الرئيسية يمسح بياناته. صدّر نسخة احتياطية قبل ذلك.</li>
           <li data-k="ارسال صديق">«مشاركة التطبيق» في الإعدادات يرسل الرابط مع طريقة الإضافة إلى الشاشة الرئيسية. كل جهاز يحفظ بياناته ومفتاحه الخاص.</li>
@@ -1172,9 +1173,9 @@ button.rgr:active{background:#F4F4F7;transform:none}
 
 <script>
 'use strict';
-const APP_VERSION = '6.8';
+const APP_VERSION = '6.9';
 /* مثل رقم الكاش في sw.js (daghti-vN)، ويُرفع معه في كل تسليم */
-const APP_BUILD = 18;
+const APP_BUILD = 19;
 const APP_URL = 'https://khalidmaz.github.io/daghti/';
 const LS_REC = 'daghti.records.v1';
 const LS_SUG = 'daghti.sugar.v1';
@@ -2380,14 +2381,16 @@ function makeReportPdf(su){
   });
   return buildPdf(out,PW,PH);
 }
+/* يرجع ما حدث: shared (تمت المشاركة أو الحفظ)، cancel (أُلغيت)، download (نزل الملف مباشرة) */
 async function shareOrDownload(blob, name){
   const file=new File([blob],name,{type:blob.type});
   if(navigator.canShare && navigator.share){
-    try{ if(navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); return; } }
-    catch(e){ if(e && e.name==='AbortError') return; }
+    try{ if(navigator.canShare({files:[file]})){ await navigator.share({files:[file]}); return 'shared'; } }
+    catch(e){ if(e && e.name==='AbortError') return 'cancel'; }
   }
   const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000);
+  return 'download';
 }
 
 const nowStamp=()=>{const d=new Date();return pad(d.getHours())+'-'+pad(d.getMinutes());};
@@ -2397,7 +2400,7 @@ $('rPdf').onclick=async()=>{
   const su=tab==='su';
   const {recs}=su?sugarData():reportData(); if(!recs.length) return alertBox('التقرير','لا توجد قراءات في الفترة المختارة.');
   const btn=$('rPdf'), old=btn.innerHTML; btn.disabled=true; btn.textContent='جارٍ التجهيز…';
-  try{ await new Promise(r=>setTimeout(r,30)); const b=makeReportPdf(su); await shareOrDownload(b,(su?'تقرير-السكر_':'تقرير-الضغط_')+fileStamp()+'.pdf'); }
+  try{ await new Promise(r=>setTimeout(r,30)); const b=makeReportPdf(su); openReport(b,(su?'تقرير-السكر_':'تقرير-الضغط_')+fileStamp()+'.pdf',su?'تقرير السكر':'تقرير الضغط'); }
   catch(e){ alertBox('خطأ','تعذر إنشاء ملف PDF.'); }
   finally{ btn.disabled=false; btn.innerHTML=old; }
 };
@@ -2451,7 +2454,8 @@ function renderSettings(){
   $('gemModelBox').classList.toggle('hide', cl || !settings.gemKey);
   fillGemSelect();
   $('sCrop').checked=!!settings.autoCrop; $('sEnh').checked=!!settings.enhance;
-  const nb=n=>n?nRead(n):'لا شيء'; $('bInfo').textContent='المحفوظ في هذا الجهاز: الضغط: '+nb(records.length)+'، والسكر: '+nb(sugars.length)+'، والمختبر: '+(labs.length?nVisit(labs.length):'لا شيء')+'.';
+  $('bInfo').textContent='المحفوظ في هذا الجهاز: '+backupCount();
+  { const t=settings.lastBackup, ok=Number.isFinite(t); $('svBk').textContent=ok?'آخر نسخة: '+fDate(t):''; $('svBk').classList.toggle('hide',!ok); }
   { const L=rngList(), d=nDoc(L); $('svRng').textContent=!L.length?'لا يوجد':d===L.length?'مؤكدة':d?'مؤكد '+d+' من '+L.length:nTest(L.length); }
   $('appVer').textContent=APP_VERSION;
   const cnt={bp:records.length, su:sugars.length, lab:labs.length};
@@ -2586,6 +2590,7 @@ $('bShare').onclick=async()=>{
 };
 
 /* النسخ الاحتياطي */
+const backupCount=()=>{ const nb=n=>n?nRead(n):'لا شيء'; return 'الضغط: '+nb(records.length)+'، والسكر: '+nb(sugars.length)+'، والمختبر: '+(labs.length?nVisit(labs.length):'لا شيء')+'.'; };
 $('bExport').onclick=async()=>{
   const btn=$('bExport'); btn.disabled=true;
   try{
@@ -2594,7 +2599,13 @@ $('bExport').onclick=async()=>{
     for(const v of labs){ for(const f of v.files||[]){ const k=fileKey(v.id,f.n); const b=await PhotoDB.get(k); if(b) photos[k]=await blobToDataURL(b); } }
     const s=Object.assign({},settings); delete s.gemKey; delete s.claudeKey;
     const data={app:'daghti', version:3, exported:new Date().toISOString(), settings:s, records, sugars, labs, ranges:RNG, photos};
-    await shareOrDownload(new Blob([JSON.stringify(data)],{type:'application/json'}),'مؤشرات-نسخة-احتياطية_'+isoDate(Date.now())+'_'+nowStamp()+'.json');
+    const base='مؤشرات-نسخة-احتياطية_', tail=isoDate(Date.now())+'_'+nowStamp()+'.json', cnt=backupCount();
+    const how=await shareOrDownload(new Blob([JSON.stringify(data)],{type:'application/json'}),base+tail);
+    if(how==='cancel') alertBox('لم تُحفظ النسخة','أُلغيت العملية قبل حفظ الملف. اضغط «تصدير نسخة» للمحاولة مرة أخرى.');
+    else{
+      settings.lastBackup=Date.now(); saveSettings(); renderSettings();
+      alertBox('تم تصدير النسخة','الملف: '+base+'\n\u2066'+tail+'\u2069\n'+cnt+(how==='download'?'\nتجد الملف في التنزيلات.':''));
+    }
   }catch(e){ alertBox('خطأ','تعذر تصدير النسخة.'); }
   finally{ btn.disabled=false; }
 };
@@ -3479,7 +3490,10 @@ const LAB_PROMPT=()=>'This is a medical laboratory report (one or more pages or 
  'include every line of a complete blood count (each white cell type both as absolute count "#" and as percent "%", RDW-SD, RDW-CV, MPV, PDW, MCHC and similar), corrected calcium, phosphorus, and urine tests whose result is a word such as "Negative". '+
  'If the same test is printed twice in different units (for example HbA1c in % and in mmol/mol, or HbA1c IFCC and NGSP), return BOTH lines exactly as printed; the app merges them. '+
  'If the report has a cumulative or history section with results from earlier dates, return ONLY the results of the current report date and ignore older columns. '+
- 'Also return "date" = the sample collection date (or report date) as YYYY-MM-DD, or null, "lab" = the laboratory or hospital name, or null, and "count" = the total number of printed result lines you found in the whole report (counted before writing the list; a test printed twice in different units counts as two lines). '+
+ 'Also return "date" = the date the results were RELEASED or APPROVED, as YYYY-MM-DD, or null. Look for "Results Approved" (usually printed day.month.year, so 04.11.2026 is 2026-11-04) or for "Released By <name> on <date>" (in that line the date is month/day/year, so 9/17/2026 is 2026-09-17 and 10/28/2026 is 2026-10-28, even when the other dates of the same report are day/month/year). '+
+ 'If there are several release dates, use the latest one. The release date is never earlier than the sample collection or order date; use this to check the order of day and month. '+
+ 'Never use the print date ("Printed On", "Printed By", "Print Date"), the date of birth, or a date from a cumulative or history column. Only if no release or approval date is printed, use the report date, otherwise the sample collection date. '+
+ 'Also return "lab" = the laboratory or hospital name, or null, and "count" = the total number of printed result lines you found in the whole report (counted before writing the list; a test printed twice in different units counts as two lines). '+
  'Respond ONLY with JSON: {"date":string|null,"lab":string|null,"count":number,"tests":[{"name":string,"code":string|null,"value":number|null,"text":string,"unit":string|null,"lo":number|null,"hi":number|null,"range":string|null,"flag":"H"|"L"|null}]}';
 /* القراءة الثانية: يبحث عن النتائج التي لم تُقرأ في المرة الأولى */
 const LAB_PROMPT2=names=>LAB_PROMPT()+'\n\nIMPORTANT: this is a second check. These tests were ALREADY extracted, so do NOT return them again: '+names.join(' | ')+
@@ -3954,7 +3968,7 @@ $('rBody').addEventListener('click',e=>{ if(tab!=='lab') return; const el=e.targ
 async function labPdfFor(vs, btn){
   if(!vs.length) return alertBox('التقرير','لا توجد نتائج مختبر في الفترة المختارة.');
   const old=btn.innerHTML; btn.disabled=true; btn.textContent='جارٍ التجهيز…';
-  try{ await new Promise(r=>setTimeout(r,30)); const b=makeLabPdf(vs); await shareOrDownload(b,'تقرير-المختبر_'+(vs.length===1?isoDate(vs[0].t)+'_'+nowStamp():fileStamp())+'.pdf'); }
+  try{ await new Promise(r=>setTimeout(r,30)); const b=makeLabPdf(vs); openReport(b,'تقرير-المختبر_'+(vs.length===1?isoDate(vs[0].t)+'_'+nowStamp():fileStamp())+'.pdf','تقرير المختبر'+(vs.length===1?' '+fDate(vs[0].t):'')); }
   catch(e){ alertBox('خطأ','تعذر إنشاء ملف PDF.'); }
   finally{ btn.disabled=false; btn.innerHTML=old; }
 }
@@ -4119,7 +4133,7 @@ function renderRanges(){
   }
   P.innerHTML=h+'<p class="note">إذا كُتب النطاق في ورقة قادمة فنطاق الورقة هو المستخدم في نتائجها.</p></div>';
   if($('rgPdf')) $('rgPdf').onclick=async()=>{ const b=$('rgPdf'), old=b.innerHTML; b.disabled=true; b.textContent='جارٍ التجهيز…';
-    try{ await new Promise(r=>setTimeout(r,30)); await shareOrDownload(makeRangesPdf(rngList()),'النطاقات-المرجعية_'+isoDate(Date.now())+'_'+nowStamp()+'.pdf'); }
+    try{ await new Promise(r=>setTimeout(r,30)); openReport(makeRangesPdf(rngList()),'النطاقات-المرجعية_'+isoDate(Date.now())+'_'+nowStamp()+'.pdf','النطاقات المرجعية'); }
     catch(e){ alertBox('خطأ','تعذر إنشاء ملف PDF.'); } finally{ b.disabled=false; b.innerHTML=old; } };
 }
 $('v-lab-ranges').addEventListener('click',e=>{ const b=e.target.closest('[data-rk]'); if(b) openRng(b.dataset.rk); });
@@ -4189,9 +4203,10 @@ function makeRangesPdf(L){
     g.textAlign='left'; g.direction='ltr'; g.fillText((i+1)+' / '+pages.length+'   ·   '+fDate(gen)+' '+isoTime(gen),M,H-M-6*S); return {jpg:dataURLBytes(cv.toDataURL('image/jpeg',0.9)),w:W,h:H}; }),PW,PH);
 }
 
-/* ---------- عارض ورقة المختبر (6.8) ----------
+/* ---------- عارض ورقة المختبر (6.8) وتقارير PDF (6.9) ----------
    PDF أو صور، كل الصفحات تحت بعضها. تكبير بإصبعين أو بضغطتين (أو Ctrl مع العجلة)، وزر إرسال.
-   pdf.js لا تُحمّل إلا عند فتح ملف PDF. الصفحات البعيدة تُفرّغ حتى لا تمتلئ ذاكرة الجوال */
+   pdf.js لا تُحمّل إلا عند فتح ملف PDF. لكل صفحة نسختان (6.9): خفيفة (lo) تبقى طوال فتح الورقة فلا تظهر صفحة بيضاء، ودقيقة (cv) فوقها
+   للصفحات القريبة فقط، وتُفرّغ البعيدة حتى لا تمتلئ ذاكرة الجوال */
 let pdfLib=null, pdfTry=0;
 function loadPdfLib(){
   if(!pdfLib){ const q=pdfTry++?'?r='+pdfTry:'';
@@ -4199,17 +4214,26 @@ function loadPdfLib(){
     pdfLib.catch(()=>{ pdfLib=null; }); }
   return pdfLib;
 }
-let vw=null, vwClosing=false, vwT=null;
+let vw=null, vwClosing=false, vwT=null, vwM=null;
 const vwMsg=h=>{ $('vwMsg').innerHTML=h; $('vwMsg').classList.toggle('hide',!h); };
-async function openSheet(v, n){
-  if(vw) return; const me=vw={z:1,items:[],docs:[],files:[],urls:[]}; vwClosing=false;
-  $('vwP').innerHTML=''; vwMsg('<span class="spin"></span>جارٍ فتح الورقة…'); $('vwSend').disabled=true; $('vwS').scrollTop=0; $('vwTx').textContent='ورقة المختبر '+fDate(v.t);
+function openSheet(v, n){
+  const many=(v.files||[]).length>1;
+  return openDoc('ورقة المختبر '+fDate(v.t),'الورقة',async me=>{
+    const out=[];
+    for(const f of v.files||[]){ const b=await PhotoDB.get(fileKey(v.id,f.n)); if(vw!==me) return out; if(!b) continue;
+      const pdf=f.k==='pdf', type=pdf?'application/pdf':(b.type||'image/jpeg');
+      out.push({n:f.n,pdf,blob:b,file:new File([b],'ورقة-المختبر_'+isoDate(v.t)+(many?'_'+(f.n+1):'')+(pdf?'.pdf':/png/.test(type)?'.png':'.jpg'),{type})}); }
+    return out;
+  },n);
+}
+/* تقارير PDF التي ينشئها التطبيق: تُعرض أولاً، والإرسال من زر «إرسال» */
+const openReport=(blob,name,title)=>openDoc(title,'التقرير',()=>[{n:0,pdf:true,blob,file:new File([blob],name,{type:'application/pdf'})}]);
+async function openDoc(title, what, load, n){
+  if(vw) return; const me=vw={z:1,items:[],docs:[],files:[],urls:[],what,np:0}; vwClosing=false;
+  $('vwP').innerHTML=''; vwMsg('<span class="spin"></span>جارٍ فتح '+what+'…'); $('vwSend').disabled=true; $('vwS').scrollTop=0; $('vwTx').textContent=title;
   try{ history.pushState({vw:1},''); }catch(e){}
   setBg(true); $('viewer').classList.add('open'); vwFit(); $('vwS').focus({preventScroll:true});
-  const many=(v.files||[]).length>1;
-  for(const f of v.files||[]){ const b=await PhotoDB.get(fileKey(v.id,f.n)); if(vw!==me) return; if(!b) continue;
-    const pdf=f.k==='pdf', type=pdf?'application/pdf':(b.type||'image/jpeg');
-    me.files.push({n:f.n,pdf,blob:b,file:new File([b],'ورقة-المختبر_'+isoDate(v.t)+(many?'_'+(f.n+1):'')+(pdf?'.pdf':/png/.test(type)?'.png':'.jpg'),{type})}); }
+  const files=await load(me); if(vw!==me) return; me.files=files;
   if(!me.files.length) return vwMsg('الملف غير موجود في هذا الجهاز.');
   $('vwSend').disabled=false; let bad=0;
   for(const f of me.files){
@@ -4217,9 +4241,9 @@ async function openSheet(v, n){
       if(f.pdf){
         const lib=await loadPdfLib(), data=new Uint8Array(await f.blob.arrayBuffer()); if(vw!==me) return;
         const task=lib.getDocument({data,wasmUrl:new URL('./pdfjs/',document.baseURI).href}); me.docs.push(task);
-        const doc=await task.promise; if(vw!==me) return;
+        const doc=await task.promise; if(vw!==me) return; me.np+=doc.numPages;
         for(let i=1;i<=doc.numPages;i++){ const pg=await doc.getPage(i); if(vw!==me) return; const vp=pg.getViewport({scale:1});
-          const el=document.createElement('div'); el.className='vpg'; el.style.aspectRatio=vp.width+'/'+vp.height; $('vwP').appendChild(el); me.items.push({el,pg,w:vp.width,h:vp.height,f:f.n}); vwMsg(''); vwSoon(0); }
+          const el=document.createElement('div'); el.className='vpg'; el.style.aspectRatio=vp.width+'/'+vp.height; $('vwP').appendChild(el); me.items.push({el,pg,w:vp.width,h:vp.height,f:f.n}); vwMsg(''); vwSoon(0); vwLo(me); }
       }else{
         const u=URL.createObjectURL(f.blob); me.urls.push(u); const el=document.createElement('div'); el.className='vpg'; const im=new Image(); im.alt='صفحة من ورقة المختبر'; im.draggable=false;
         await new Promise((ok,no)=>{ im.onload=ok; im.onerror=no; im.src=u; }); if(vw!==me) return;
@@ -4227,7 +4251,7 @@ async function openSheet(v, n){
       }
     }catch(e){ if(vw!==me) return; bad++; console.warn('sheet',e&&e.message); }
   }
-  if(bad) vwMsg((bad<me.files.length?'تعذر عرض أحد الملفات هنا.':'تعذر عرض الورقة هنا.')+'<br>اضغط «إرسال» لحفظها أو فتحها في تطبيق آخر.');
+  if(bad) vwMsg((bad<me.files.length?'تعذر عرض أحد الملفات هنا.':'تعذر عرض '+what+' هنا.')+'<br>اضغط «إرسال» لحفظ الملف أو فتحه في تطبيق آخر.');
   if(n!=null){ const it=me.items.find(x=>x.f===n); if(it&&it!==me.items[0]) it.el.scrollIntoView({block:'start'}); }
   if(me.items.length){ $('vwHint').classList.add('show'); setTimeout(()=>$('vwHint').classList.remove('show'),2600); }
 }
@@ -4242,23 +4266,50 @@ function vwZoom(z,a,x,y){
   S.scrollLeft+=r.left+a.fx*r.width-x; S.scrollTop+=r.top+a.fy*r.height-y; vwSoon(180);
 }
 const vwToggle=(x,y)=>{ if(vw) vwZoom(vw.z>1.2?1:2.5,vwAnchor(x,y),x,y); };
-function vwSoon(ms){ clearTimeout(vwT); vwT=setTimeout(vwPaint,ms); }
-function vwPaint(){
+/* رسم سريع أثناء الحركة (vwM، لا يُؤجَّل)، ثم رسم دقيق بعد توقفها (vwT) */
+function vwSoon(ms){
+  clearTimeout(vwT); vwT=setTimeout(()=>vwPaint(false),ms);
+  if(!vwM) vwM=setTimeout(()=>{ vwM=null; vwPaint(true); },90);
+}
+const vwDrop=c=>{ if(c){ c.width=c.height=0; c.remove(); } };
+function vwDraw(it, sc){
+  const vp=it.pg.getViewport({scale:sc}), cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height);
+  return {cv, task:it.pg.render({canvas:cv,canvasContext:cv.getContext('2d'),viewport:vp})};
+}
+const vwPgBad=me=>vwMsg('تعذر عرض إحدى الصفحات هنا.<br>اضغط «إرسال» لفتح '+me.what+' في تطبيق آخر.');
+/* النسخة الخفيفة: صفحة بعد صفحة، والأقرب للشاشة أولاً */
+async function vwLo(me){
+  if(me.lo) return; me.lo=true;
+  while(vw===me){
+    const S=$('vwS').getBoundingClientRect(); let it=null, bd=1e9;
+    me.items.forEach(x=>{ if(!x.pg||x.lo||x.loBad) return; const r=x.el.getBoundingClientRect(), d=r.bottom<S.top?S.top-r.bottom:r.top>S.bottom?r.top-S.bottom:0; if(d<bd){ bd=d; it=x; } });
+    if(!it) break;
+    const w=Math.min(vwBase()*Math.min(window.devicePixelRatio||1,2),1000), sc=Math.min(w/it.w, Math.sqrt(1.6e7/me.np/(it.w*it.h)));
+    let d=null;
+    try{ d=vwDraw(it,sc); it.loTask=d.task; await d.task.promise; if(vw!==me){ vwDrop(d.cv); break; } it.lo=d.cv; it.el.prepend(d.cv); }
+    catch(e){ if(d) vwDrop(d.cv); it.loBad=true; if(vw===me){ console.warn('page lo',e&&e.message); if(!it.cv&&!it.task) vwPgBad(me); } }
+    it.loTask=null;
+  }
+  me.lo=false;
+}
+function vwPaint(moving){
   const me=vw; if(!me) return; const S=$('vwS').getBoundingClientRect(), pad=me.z<1.5?S.height:S.height*0.2, dpr=Math.min(window.devicePixelRatio||1,3);
   me.items.forEach(it=>{ if(!it.pg) return; const r=it.el.getBoundingClientRect();
-    if(r.bottom<S.top-pad||r.top>S.bottom+pad){ if(it.task){ it.task.cancel(); it.task=null; } if(it.cv){ it.cv.width=it.cv.height=0; it.cv.remove(); it.cv=null; it.sc=0; } return; }
+    if(r.bottom<S.top-pad||r.top>S.bottom+pad){ if(it.task){ it.task.cancel(); it.task=null; } if(it.cv){ vwDrop(it.cv); it.cv=null; it.sc=0; } return; }
     const sc=Math.min(r.width*dpr/it.w, Math.sqrt(1e7/(it.w*it.h)), 4096/Math.max(it.w,it.h));
+    if(moving&&(it.cv||it.task)) return;
     if((it.cv&&Math.abs(it.sc/sc-1)<0.08)||(it.task&&it.want===sc)) return;
-    if(it.task) it.task.cancel();
-    const vp=it.pg.getViewport({scale:sc}), cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height);
-    const task=it.task=it.pg.render({canvas:cv,canvasContext:cv.getContext('2d'),viewport:vp}); it.want=sc;
-    task.promise.then(()=>{ if(it.task!==task) return; it.task=null; if(vw!==me) return; if(it.cv){ it.cv.width=it.cv.height=0; } it.el.replaceChildren(cv); it.cv=cv; it.sc=sc; })
-      .catch(e=>{ if(it.task===task) it.task=null; if(vw===me&&e&&e.name!=='RenderingCancelledException'){ console.warn('page',e.message); vwMsg('تعذر عرض إحدى الصفحات هنا.<br>اضغط «إرسال» لفتح الورقة في تطبيق آخر.'); } }); });
+    if(it.task){ it.task.cancel(); it.task=null; }
+    const bad=e=>{ if(vw!==me||(e&&e.name==='RenderingCancelledException')) return; console.warn('page',e&&e.message); if(!it.lo&&it.loBad) vwPgBad(me); };
+    let d; try{ d=vwDraw(it,sc); }catch(e){ return bad(e); }
+    const task=it.task=d.task; it.want=sc;
+    task.promise.then(()=>{ if(it.task!==task||vw!==me) return vwDrop(d.cv); it.task=null; const old=it.cv; it.el.append(d.cv); it.cv=d.cv; it.sc=sc; vwDrop(old); })
+      .catch(e=>{ vwDrop(d.cv); if(it.task===task) it.task=null; bad(e); }); });
 }
 function closeViewer(){ if(!vw||vwClosing) return; vwClosing=true; history.back(); setTimeout(()=>{ if(vw&&vwClosing) hideViewer(); },600); }
 function hideViewer(){
-  const me=vw; vw=null; vwClosing=false; clearTimeout(vwT); $('viewer').classList.remove('open'); setBg(false); if(!me) return;
-  me.items.forEach(it=>{ if(it.task) it.task.cancel(); if(it.cv) it.cv.width=it.cv.height=0; }); $('vwP').innerHTML=''; vwMsg('');
+  const me=vw; vw=null; vwClosing=false; clearTimeout(vwT); clearTimeout(vwM); vwM=null; $('viewer').classList.remove('open'); setBg(false); if(!me) return;
+  me.items.forEach(it=>{ if(it.task) it.task.cancel(); if(it.loTask) it.loTask.cancel(); vwDrop(it.cv); vwDrop(it.lo); }); $('vwP').innerHTML=''; vwMsg('');
   me.docs.forEach(d=>{ try{ d.destroy(); }catch(e){} }); me.urls.forEach(u=>URL.revokeObjectURL(u));
 }
 async function shareFiles(files){
