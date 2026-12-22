@@ -1,6 +1,6 @@
 // مؤشرات (daghti) - Service Worker
 // ارفع رقم الكاش مع كل تحديث، ومعه APP_BUILD في index.html (نفس الرقم)
-const CACHE_NAME = 'daghti-v17';
+const CACHE_NAME = 'daghti-v18';
 const ASSETS = [
   './',
   './index.html',
@@ -9,9 +9,18 @@ const ASSETS = [
   './icon-512.png',
   './apple-touch-icon.png'
 ];
+// مكتبة عرض ملفات PDF (نسخة ثابتة 6.5.438). تُنقل من الكاش السابق بدل تنزيلها مع كل تحديث.
+// إذا تغيّرت نسختها يتغيّر اسم المجلد هنا وفي index.html
+// ملفات wasm للأوراق الممسوحة ضوئياً (صور داخل PDF)
+const LIBS = ['pdf.min.mjs', 'pdf.worker.min.mjs', 'jbig2.wasm', 'openjpeg.wasm', 'qcms_bg.wasm'].map((f) => './pdfjs/' + f);
+const addLib = (c, u) => caches.match(u).then((hit) => hit ? c.put(u, hit) : c.add(new Request(u, { cache: 'no-cache' })));
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => 
+    c.addAll(ASSETS.map((u) => new Request(u, { cache: 'no-cache' })))
+      // تعذّر تنزيل المكتبة لا يوقف التحديث، وتُحفظ عند أول استخدام
+      .then(() => Promise.all(LIBS.map((u) => addLib(c, u).catch(() => {}))))
+  ).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
