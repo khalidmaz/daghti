@@ -214,6 +214,8 @@ input[type=date],input[type=time]{min-width:0;max-width:100%;-webkit-appearance:
 @keyframes sp{to{transform:rotate(360deg)}}
 .btnrow{display:flex;gap:8px}
 .btnrow .btn{flex:1}
+.btnrow.col{flex-direction:column}
+.btnrow.col .btn{flex:none;width:100%}
 .dbig{font-size:44px;font-weight:500;line-height:1.2;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .dbig small{font-size:15px;color:var(--muted);font-weight:400}
 .dcat{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:15px;line-height:1.6}
@@ -849,6 +851,7 @@ button.rgr:active{background:#F4F4F7;transform:none}
         <section class="gsec"><h3>المختبر: إضافة النتائج</h3><ul>
           <li data-k="تحليل تحاليل دم فحص">في تبويب «المختبر» اضغط زر الكاميرا وصوّر ورقة النتائج صفحة صفحة، أو اختر صورها «من الصور»، ثم اضغط «اقرأ النتائج».</li>
           <li data-k="تحميل كبير">اختر «ملف PDF» فتبدأ قراءته وحده. الحد الأعلى 12 ملفاً في المرة، وحجم ملف PDF حتى 15 ميغابايت.</li>
+          <li data-k="مكرر تكرار مرتين موجودة سابقة نفس بالغلط">إذا اخترت ورقة محفوظة من قبل ينبهك التطبيق ويذكر تاريخ زيارتها: «فتح الزيارة» يعرضها، و«المتابعة كزيارة جديدة» يكمل الإضافة، و«تراجع» يزيل الورقة ولا يحفظ شيئاً. ملف PDF نفسه يُعرف قبل إرساله، والصور تُعرف بعد قراءة نتائجها.</li>
           <li data-k="كتابة">لإدخال النتائج بنفسك اضغط «إدخال يدوي» ثم «إضافة فحص»، وابحث عن الفحص بالعربي أو الإنجليزي. وإذا لم تجده فاختر «فحص آخر» واكتب اسمه.</li>
           <li data-k="تعديل خطا">قبل الحفظ تظهر صفحة «مراجعة النتائج»: صحّح النتيجة أو الوحدة أو النطاق أو التاريخ أو اسم المختبر، واحذف أي سطر، ثم اضغط «حفظ الزيارة». والتاريخ الذي يقرؤه التطبيق هو تاريخ صدور النتيجة المكتوب في الورقة، لا تاريخ أخذ العينة أو الطباعة.</li>
           <li data-k="مجهول غير معروف">السطر الأصفر فحص لم يتعرف عليه التطبيق. اكتب اسمه بالعربي أو اختره من المكتبة.</li>
@@ -906,7 +909,7 @@ button.rgr:active{background:#F4F4F7;transform:none}
           <li data-k="ارسال صديق">«مشاركة التطبيق» في الإعدادات يرسل الرابط مع طريقة الإضافة إلى الشاشة الرئيسية. كل جهاز يحفظ بياناته ومفتاحه الخاص.</li>
         </ul></section>
         <section class="gsec"><h3>التحديث</h3><ul>
-          <li data-k="نسخة جديدة ابديت">عند توفر إصدار جديد يظهر في أعلى الشاشة شريط «يتوفر إصدار جديد». اضغط «تحديث» ولن تتأثر بياناتك، أو أخفِه بزر الإغلاق. وإذا لم يظهر الشريط فأغلق التطبيق وافتحه من جديد.</li>
+          <li data-k="نسخة جديدة ابديت">عند توفر إصدار جديد يظهر في أعلى الشاشة شريط «يتوفر إصدار جديد» ومعه رقمه. اضغط «تحديث» ولن تتأثر بياناتك، أو أخفِه بزر الإغلاق. وإذا لم يظهر الشريط فأغلق التطبيق وافتحه من جديد.</li>
           <li data-k="نسخة">رقم الإصدار مكتوب في آخر صفحة الإعدادات.</li>
         </ul></section>
         <section class="gsec"><h3>البحث في الدليل</h3><ul>
@@ -1161,7 +1164,7 @@ button.rgr:active{background:#F4F4F7;transform:none}
   </div>
 </div>
 
-<div class="upd" id="upd" role="status"><span>يتوفر إصدار جديد</span><button type="button" class="btn" id="updGo">تحديث</button><button type="button" class="xx" id="updX" aria-label="إخفاء"><svg class="i sm"><use href="#i-x"/></svg></button></div>
+<div class="upd" id="upd" role="status"><span id="updTx">يتوفر إصدار جديد</span><button type="button" class="btn" id="updGo">تحديث</button><button type="button" class="xx" id="updX" aria-label="إخفاء"><svg class="i sm"><use href="#i-x"/></svg></button></div>
 
 <div class="inst" id="inst" role="dialog" aria-modal="true" aria-labelledby="instT"><div class="instbox" id="instBox" tabindex="-1">
   <div class="insttop"><span id="instT">تثبيت التطبيق</span><button type="button" class="instlater" id="instLater">لاحقاً</button></div>
@@ -1173,9 +1176,9 @@ button.rgr:active{background:#F4F4F7;transform:none}
 
 <script>
 'use strict';
-const APP_VERSION = '6.9';
+const APP_VERSION = '6.10';
 /* مثل رقم الكاش في sw.js (daghti-vN)، ويُرفع معه في كل تسليم */
-const APP_BUILD = 19;
+const APP_BUILD = 20;
 const APP_URL = 'https://khalidmaz.github.io/daghti/';
 const LS_REC = 'daghti.records.v1';
 const LS_SUG = 'daghti.sugar.v1';
@@ -1371,7 +1374,7 @@ function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show')
 function dialog(title, msg, buttons, warn){
   return new Promise(res=>{
     $('dlgT').textContent=title; if(warn) $('dlgT').insertAdjacentHTML('afterbegin',I('warn')); $('dlgM').textContent=msg;
-    const b=$('dlgB'); b.innerHTML='';
+    const b=$('dlgB'); b.innerHTML=''; b.classList.toggle('col',buttons.length>2);
     buttons.forEach(bt=>{const e=document.createElement('button');e.className='btn '+(bt.cls||'');e.textContent=bt.text;e.onclick=()=>{$('dlg').classList.remove('open');res(bt.value);};b.appendChild(e);});
     $('dlg').classList.add('open');
   });
@@ -2172,7 +2175,7 @@ function drawBP(ctx,x,y,w,h,recs,F,legend){
   const lo=Math.min(60,Math.floor((Math.min(...items.map(i=>i.dia))-10)/20)*20), hi=Math.max(160,Math.ceil((Math.max(...items.map(i=>i.sys))+10)/20)*20);
   const n=items.length, inset=Math.min(pw*0.04,F*1.2);
   const X=k=>n===1?px+pw/2:px+inset+k/(n-1)*(pw-2*inset), Y=v=>py+ph-(v-lo)/(hi-lo)*ph;
-  ctx.font=F+ff; ctx.fillStyle='#8A8A94'; ctx.strokeStyle='#EEEEF2'; ctx.lineWidth=1; ctx.textBaseline='middle'; ctx.textAlign='right'; ctx.direction='ltr';
+  ctx.font=F+ff; ctx.fillStyle='#8A8A94'; ctx.strokeStyle='#EEEEF2'; ctx.lineWidth=Math.max(1,F/18); ctx.textBaseline='middle'; ctx.textAlign='right'; ctx.direction='ltr';
   const step=(hi-lo)>150?40:20;
   for(let v=Math.ceil(lo/step)*step; v<=hi; v+=step){ ctx.beginPath(); ctx.moveTo(px,Y(v)); ctx.lineTo(px+pw,Y(v)); ctx.stroke(); ctx.fillText(String(v),px-F*0.4,Y(v)); }
   ctx.setLineDash([F*0.45,F*0.4]); ctx.lineWidth=Math.max(1,F/10);
@@ -2222,7 +2225,7 @@ function drawChart(ctx,x,y,w,h,recs,o){
   const t0=recs[0].t, t1=recs[recs.length-1].t, span=Math.max(1,t1-t0);
   const X=(t,r)=>recs.length===1?px+pw/2:(o.ordinal&&r?px+recs.indexOf(r)/(recs.length-1)*pw:px+(t-t0)/span*pw), Y=v=>py+ph-(v-lo)/(hi-lo)*ph;
   if(o.band){ ctx.fillStyle='rgba(22,163,74,.08)'; const b1=Math.max(lo,o.band.lo), b2=Math.min(hi,o.band.hi); if(b2>b1) ctx.fillRect(px,Y(b2),pw,Y(b1)-Y(b2)); }
-  ctx.font=F+ff; ctx.fillStyle='#8A8A94'; ctx.strokeStyle='#EEEEF2'; ctx.lineWidth=1; ctx.textBaseline='middle'; ctx.textAlign='right'; ctx.direction='ltr';
+  ctx.font=F+ff; ctx.fillStyle='#8A8A94'; ctx.strokeStyle='#EEEEF2'; ctx.lineWidth=Math.max(1,F/18); ctx.textBaseline='middle'; ctx.textAlign='right'; ctx.direction='ltr';
   let step=K===1?((hi-lo)>150?40:20):(hi-lo>14*18?72:36);
   for(let v=Math.ceil(lo/step)*step; v<=hi; v+=step){ctx.beginPath();ctx.moveTo(px,Y(v));ctx.lineTo(px+pw,Y(v));ctx.stroke();ctx.fillText(K===1?String(v):String(Math.round(v*K)),px-F*0.4,Y(v));}
   ctx.setLineDash([F*0.45,F*0.4]); ctx.lineWidth=Math.max(1,F/10);
@@ -2251,7 +2254,10 @@ function drawChart(ctx,x,y,w,h,recs,o){
   }
   ctx.restore();
 }
-/* ---------- PDF ---------- */
+/* ---------- PDF ----------
+   PDF_S: دقة صفحات التقارير (6.10: 3 بدل 2، أي 216 نقطة في البوصة). كل لوحة رسم تُفرّغ بعد تحويلها حتى لا تمتلئ ذاكرة الجوال */
+const PDF_S=3;
+const pdfPage=(cv,w,h)=>({jpg:dataURLBytes(cv.toDataURL('image/jpeg',0.9)),w,h});
 function dataURLBytes(d){const b=atob(d.split(',')[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
 function buildPdf(pages, PW, PH){
   // pages: [{jpg:Uint8Array, w, h}]
@@ -2281,7 +2287,7 @@ function buildPdf(pages, PW, PH){
 
 function makeReportPdf(su){
   const {recs, st}=su?sugarData():reportData();
-  const PW=595.28, PH=841.89, S=2, W=Math.round(PW*S), H=Math.round(PH*S), M=36*S, CW=W-2*M;
+  const PW=595.28, PH=841.89, S=PDF_S, W=Math.round(PW*S), H=Math.round(PH*S), M=36*S, CW=W-2*M;
   const ff=getComputedStyle(document.body).fontFamily;
   const font=(sz,b)=>(b?'600 ':'400 ')+(sz*S)+'px '+ff;
   const rowH=25*S, hdH=28*S, iso=t=>'\u2066'+t+'\u2069';
@@ -2301,9 +2307,9 @@ function makeReportPdf(su){
   const firstTop=(su?430:496)*S+(26+16+(lgN-1)*14)*S, otherTop=M+24*S, bottom=H-M-34*S;
   const perFirst=Math.max(0,Math.floor((bottom-firstTop-hdH)/rowH)), perOther=Math.floor((bottom-otherTop-hdH)/rowH);
   const pageRows=[rows.slice(0,perFirst)]; let i=perFirst; while(i<rows.length){pageRows.push(rows.slice(i,i+perOther)); i+=perOther;}
-  const N=pageRows.length, gen=Date.now(), out=[];
+  const N=pageRows.length, gen=Date.now(), out=[], c=document.createElement('canvas');
   pageRows.forEach((pr,pi)=>{
-    const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+    c.width=W; c.height=H; const g=c.getContext('2d');
     g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.direction='rtl'; g.textBaseline='middle';
     let y=M;
     if(pi===0){
@@ -2370,15 +2376,16 @@ function makeReportPdf(su){
           }
           cx2-=cw;
         });
-        g.strokeStyle='#EEEEF2'; g.lineWidth=1; g.beginPath(); g.moveTo(M,y+rowH); g.lineTo(W-M,y+rowH); g.stroke();
+        g.strokeStyle='#EEEEF2'; g.lineWidth=S/2; g.beginPath(); g.moveTo(M,y+rowH); g.lineTo(W-M,y+rowH); g.stroke();
         y+=rowH;
       });
     }
     g.fillStyle='#8A8A94'; g.font=font(8); g.textAlign='right';
     g.fillText(foot,W-M,H-M-6*S);
     g.textAlign='left'; g.direction='ltr'; g.fillText((pi+1)+' / '+N+'   ·   '+fDate(gen)+' '+isoTime(gen),M,H-M-6*S);
-    out.push({jpg:dataURLBytes(c.toDataURL('image/jpeg',0.9)),w:W,h:H});
+    out.push(pdfPage(c,W,H));
   });
+  c.width=c.height=0;
   return buildPdf(out,PW,PH);
 }
 /* يرجع ما حدث: shared (تمت المشاركة أو الحفظ)، cancel (أُلغيت)، download (نزل الملف مباشرة) */
@@ -3226,7 +3233,7 @@ function drawLabChart(ctx,x,y,w,h,g,F,title){
   const b1=ref.lo!=null?Math.max(lo,ref.lo):lo, b2=ref.hi!=null?Math.min(hi,ref.hi):hi;
   if((ref.lo!=null||ref.hi!=null)&&b2>b1){ ctx.fillStyle='rgba(21,128,61,.09)'; ctx.fillRect(px,Y(b2),pw,Y(b1)-Y(b2)); }
   ctx.font=(F*0.92)+ff; ctx.textBaseline='middle'; ctx.textAlign='right'; ctx.direction='ltr';
-  ctx.strokeStyle='#EEEEF2'; ctx.lineWidth=1; ctx.fillStyle='#8A8A94';
+  ctx.strokeStyle='#EEEEF2'; ctx.lineWidth=Math.max(1,F/18); ctx.fillStyle='#8A8A94';
   tk.forEach(v=>{ ctx.beginPath(); ctx.moveTo(px,Y(v)); ctx.lineTo(px+pw,Y(v)); ctx.stroke(); ctx.fillText(tickTxt(v),px-F*0.4,Y(v)); });
   ctx.setLineDash([F*0.4,F*0.35]); ctx.strokeStyle='rgba(21,128,61,.6)';
   [ref.lo,ref.hi].forEach(v=>{ if(v!=null&&v>lo&&v<hi){ ctx.beginPath(); ctx.moveTo(px,Y(v)); ctx.lineTo(px+pw,Y(v)); ctx.stroke(); } });
@@ -3534,6 +3541,62 @@ function dedupeTests(tests){
   tests.length=0; out.forEach(t=>tests.push(t)); return tests;
 }
 
+/* ---------- الورقة المحفوظة من قبل (6.10) ----------
+   أ) ملف PDF مطابق لملف محفوظ (المحتوى، لا الاسم)، قبل إرساله. ب) بعد القراءة: نتائج مطابقة لزيارة محفوظة (صور، أو ملف آخر لنفس الورقة) */
+async function savedPdf(blob){
+  let a=null;
+  for(const v of labs) for(const f of v.files||[]){
+    if(f.k!=='pdf') continue; const b=await PhotoDB.get(fileKey(v.id,f.n)); if(!b||b.size!==blob.size) continue;
+    a=a||new Uint8Array(await blob.arrayBuffer()); const c=new Uint8Array(await b.arrayBuffer());
+    if(a.every((x,i)=>x===c[i])) return v;
+  }
+  return null;
+}
+function sameResult(a,b){
+  if(!Number.isFinite(a.val)||!Number.isFinite(b.val)) return !Number.isFinite(a.val)&&!Number.isFinite(b.val)&&normAr(a.text)===normAr(b.text);
+  const x=inUnit(b,a); if(x==null) return false;
+  return Math.abs(x-a.val)<=Math.abs(a.val)*(nu(a.unit)===nu(b.unit)?1e-6:0.005);
+}
+/* أغلب نتائج الورقة موجودة في زيارة واحدة بنفس القيم. النتيجة أو النتيجتان قد تتكرران صدفة، فيلزم معهما تاريخ قريب */
+function savedVisit(tests, t){
+  let best=null;
+  for(const v of labs){
+    const m=new Map(v.tests.map(x=>[tKey(x),x])), com=tests.filter(x=>m.has(tKey(x))); if(!com.length||com.length<tests.length*0.8) continue;
+    const eq=com.filter(x=>sameResult(x,m.get(tKey(x)))).length, bad=com.length-eq;
+    if(!eq||bad>Math.max(com.length>=5?1:0,Math.floor(com.length*0.1))) continue;
+    if(eq<3&&t&&Math.abs(v.t-t)>15*864e5) continue;
+    if(!best||eq>best.eq) best={v,eq};
+  }
+  return best&&best.v;
+}
+const dupAsk=(msg)=>dialog('ورقة محفوظة من قبل',msg,[{text:'فتح الزيارة',cls:'',value:'open'},{text:'المتابعة كزيارة جديدة',cls:'ghost',value:'go'},{text:'تراجع',cls:'ghost',value:'back'}],true);
+function dupOpen(v){ closeLabAdd(); if(curView==='lab-visit'){ curVisitId=v.id; renderVisit(); showView('lab-visit'); } else openVisit(v.id); }
+/* يزيل الملفات من نافذة الإضافة بعد «تراجع» */
+function dupDrop(my, fs){
+  my.files=my.files.filter(f=>{ if(!fs.includes(f)) return true; if(f.url) URL.revokeObjectURL(f.url); return false; });
+  renderLabAdd(); clearStatus($('laStatus')); toast('أُزيلت الورقة ولم يُحفظ شيء');
+}
+/* يرجع true إذا تكمل القراءة */
+async function dupFiles(my){
+  const hit=[]; my.busy=true; renderLabAdd();
+  try{ for(const f of my.files) if(f.type==='pdf'&&!f.dupOk){ const v=await savedPdf(f.blob); if(v) hit.push({f,v}); } }catch(e){ console.warn('dup',e&&e.message); }
+  my.busy=false; if(labAdd!==my||!$('labAdd').classList.contains('open')) return false;
+  renderLabAdd(); if(!hit.length) return true;
+  const vs=[...new Set(hit.map(h=>h.v))];
+  const a=await dupAsk(vs.length===1?'هذه الورقة محفوظة في زيارة '+visitDate(vs[0])+'.':'هذه الأوراق محفوظة في زيارات:\n'+vs.map(v=>'- '+visitDate(v)).join('\n'));
+  if(a==='go'){ hit.forEach(h=>{ h.f.dupOk=true; }); return true; }
+  if(a==='open') dupOpen(vs[0]); else dupDrop(my,hit.map(h=>h.f));
+  return false;
+}
+async function dupResults(my, p){
+  if(my.files.some(f=>f.dupOk)) return true;
+  const v=savedVisit(p.tests,p.t); if(!v) return true;
+  const a=await dupAsk('نتائج هذه الورقة مطابقة لنتائج محفوظة في زيارة '+visitDate(v)+'.');
+  if(a==='go'){ my.files.forEach(f=>{ f.dupOk=true; }); return true; }
+  if(a==='open') dupOpen(v); else dupDrop(my,my.files.slice());
+  return false;
+}
+
 /* ---------- إضافة نتائج (تصوير أو PDF) ---------- */
 let labAdd={files:[], busy:false};
 function openLabAdd(){
@@ -3569,6 +3632,7 @@ $('laClose').onclick=closeLabAdd; $('laCancel').onclick=closeLabAdd;
 $('laManual').onclick=()=>{ const files=labAdd.files.map(f=>({blob:f.blob,type:f.type})); closeLabAdd(); openReview({files, tests:[]}); };
 $('laRead').onclick=async()=>{
   if(!labAdd.files.length||labAdd.busy) return;
+  if(!await dupFiles(labAdd)) return;
   if(!curKey()){ setStatus($('laStatus'),'info','لقراءة النتائج تلقائياً أضف مفتاح '+provName()+' من <b>الإعدادات</b>. أو اضغط «إدخال النتائج بنفسي».'); return; }
   labAdd.busy=true; renderLabAdd(); diag={}; readAbort=new AbortController();
   const t0=Date.now(), my=labAdd; let phase=1;
@@ -3595,12 +3659,14 @@ $('laRead').onclick=async()=>{
   if(r.error){ setStatus($('laStatus'),'err',escapeHtml(r.busy?busyMsg(r.busy,'الملفات باقية هنا.','اقرأ النتائج','أدخل النتائج بنفسك'):r.error)+diagLine()); return; }
   const p=parseLabJSON(r.json||{});
   if(!p.tests.length){ setStatus($('laStatus'),'err','لم أجد نتائج في الملفات. تأكد أن الصورة واضحة وتظهر فيها الأرقام، أو أدخل النتائج بنفسك.'+diagLine()); return; }
+  if(!await dupResults(my,p)) return;
   /* التحقق الذاتي: مراجعة ثانية ثم بحث عن الناقص */
   my.busy=true; renderLabAdd(); readAbort=new AbortController(); tick(); const iv2=setInterval(tick,1000);
   let vr; try{ vr=await verifyLab(p, parts, ph=>{ phase=ph; tick(); }); }catch(e){ vr={verified:false, vfail:'حدث خطأ أثناء التحقق.', count:p.count, miss:0, fixed:0, added:0, removed:0, extraUns:[]}; }
   clearInterval(iv2); my.busy=false; readAbort=null; diag.sec=Math.round((Date.now()-t0)/1000);
   if(labAdd!==my) return;
   renderLabAdd();
+  if(!await dupResults(my,p)) return; /* مرة ثانية بعد التصحيح */
   const files=my.files.map(f=>({blob:f.blob,type:f.type}));
   closeLabAdd();
   openReview(Object.assign({t:p.t, lab:p.lab, tests:p.tests, files, ai:true, pages:files.length, sec:diag.sec, dup:p.dup||0}, vr, {dup0:p.dup||0}));
@@ -3979,7 +4045,7 @@ function wrapLines(g,text,maxW){
 }
 function makeLabPdf(vs){
   vs=vs.slice().sort((a,b)=>b.t-a.t); const v=vs[0], multi=vs.length>1;
-  const PW=595.28, PH=841.89, S=2, W=Math.round(PW*S), H=Math.round(PH*S), M=36*S, CW=W-2*M;
+  const PW=595.28, PH=841.89, S=PDF_S, W=Math.round(PW*S), H=Math.round(PH*S), M=36*S, CW=W-2*M;
   const ff=getComputedStyle(document.body).fontFamily;
   const font=(sz,b)=>(b?'600 ':'400 ')+(sz*S)+'px '+ff;
   const bottom=H-M-26*S; const pages=[]; let c,g,y;
@@ -4033,7 +4099,7 @@ function makeLabPdf(vs){
     if(multi) cells.push([{t:fDate(x.v.t),z:9,c:'#4A4A55'}]);
     cells.push(p?[{t:pvTxt(p.t,t),z:10,c:'#4A4A55'},{t:fDate(p.v.t),z:8.5,c:'#6B6B76'}]:[{t:'—',z:10,c:'#6B6B76'}]);
     let cx=W-M; cells.forEach((q,i)=>{ const cw=cols[i][2]*S; two(cx,cw,rowH,q[0],q[1]); cx-=cw; });
-    g.strokeStyle='#E6E6EC'; g.lineWidth=1; g.beginPath(); g.moveTo(M,y+rowH); g.lineTo(W-M,y+rowH); g.stroke(); y+=rowH;
+    g.strokeStyle='#E6E6EC'; g.lineWidth=S/2; g.beginPath(); g.moveTo(M,y+rowH); g.lineTo(W-M,y+rowH); g.stroke(); y+=rowH;
   };
   const band=(en,ar,bg,col)=>{ if(y+20*S+rowH>bottom){ newPage(); hdr(); } g.fillStyle=bg; g.fillRect(M,y,CW,20*S); g.fillStyle=col; g.font=font(10,true); g.textAlign='right'; g.fillText('\u2066'+en+'\u2069 · '+ar,W-M-6*S,y+10*S); y+=20*S; };
   hdr();
@@ -4099,7 +4165,7 @@ function makeLabPdf(vs){
   pages.forEach((cv,pi)=>{ const g2=cv.getContext('2d'); g2.direction='rtl'; g2.textBaseline='middle'; g2.fillStyle='#8A8A94'; g2.font=font(8); g2.textAlign='right';
     g2.fillText('التصنيف حسب النطاق المكتوب في ورقة المختبر، أو النطاق الشائع إذا لم يُكتب. استرشادي ولا يغني عن الطبيب.',W-M,H-M-6*S);
     g2.textAlign='left'; g2.direction='ltr'; g2.fillText((pi+1)+' / '+pages.length+'   ·   '+fDate(gen)+' '+isoTime(gen),M,H-M-6*S);
-    out.push({jpg:dataURLBytes(cv.toDataURL('image/jpeg',0.9)),w:W,h:H}); });
+    out.push(pdfPage(cv,W,H)); cv.width=cv.height=0; });
   return buildPdf(out,PW,PH);
 }
 function labCsv(vs){
@@ -4180,7 +4246,7 @@ $('bRng').onclick=()=>goSub('lab-ranges');
 
 /* ورقة النطاقات للطبيب: النطاق المستخدم، وحالته، وخانة فارغة يكتب فيها الطبيب */
 function makeRangesPdf(L){
-  const PW=595.28, PH=841.89, S=2, W=Math.round(PW*S), H=Math.round(PH*S), M=36*S, CW=W-2*M;
+  const PW=595.28, PH=841.89, S=PDF_S, W=Math.round(PW*S), H=Math.round(PH*S), M=36*S, CW=W-2*M;
   const ff=getComputedStyle(document.body).fontFamily, font=(z,b)=>(b?'600 ':'400 ')+(z*S)+'px '+ff;
   const pages=[]; let c,g,y; const rh=46*S, bottom=H-M-26*S;
   const tx=(t,x,yy,z,b,col,maxW,ltr)=>{ t=String(t); g.font=font(z,b); while(g.measureText(t).width>maxW&&z>7){ z-=0.5; g.font=font(z,b); } while(t.length>1&&g.measureText(t).width>maxW) t=t.slice(0,-2)+'…';
@@ -4200,7 +4266,7 @@ function makeRangesPdf(L){
     g.strokeStyle='#E6E6EC'; g.beginPath(); g.moveTo(M,y+rh); g.lineTo(W-M,y+rh); g.stroke(); y+=rh; });
   const gen=Date.now();
   return buildPdf(pages.map((cv,i)=>{ g=cv.getContext('2d'); g.textBaseline='middle'; tx('إذا كُتب النطاق في ورقة المختبر فهو المستخدم في نتائجها.',W-M,H-M-6*S,8,false,'#6B6B76',CW*0.7);
-    g.textAlign='left'; g.direction='ltr'; g.fillText((i+1)+' / '+pages.length+'   ·   '+fDate(gen)+' '+isoTime(gen),M,H-M-6*S); return {jpg:dataURLBytes(cv.toDataURL('image/jpeg',0.9)),w:W,h:H}; }),PW,PH);
+    g.textAlign='left'; g.direction='ltr'; g.fillText((i+1)+' / '+pages.length+'   ·   '+fDate(gen)+' '+isoTime(gen),M,H-M-6*S); const o=pdfPage(cv,W,H); cv.width=cv.height=0; return o; }),PW,PH);
 }
 
 /* ---------- عارض ورقة المختبر (6.8) وتقارير PDF (6.9) ----------
@@ -4543,7 +4609,7 @@ setTimeout(()=>{
 },900);
 
 /* ---------- شريط «يتوفر إصدار جديد» (6.5) ----------
-   يقارن APP_BUILD برقم الكاش في sw.js على الموقع، عند الفتح والرجوع وكل نصف ساعة */
+   يقارن APP_BUILD برقم الكاش في sw.js على الموقع، عند الفتح والرجوع وكل نصف ساعة. ومن 6.10 يعرض رقم الإصدار، من APP_VERSION في index.html المنشور */
 let updAt=0, updTouch=0, updT=null, updNew=0, updRun=false, updTry=0, updRetT=null, updHid=0;
 document.addEventListener('pointerdown',()=>{updTouch=Date.now();},{capture:true,passive:true});
 /* لا تحديث أثناء إدخال أو قراءة أو ملخص، حتى لا يضيع شيء */
@@ -4558,10 +4624,19 @@ async function checkUpdate(timer){
     const r=await fetch('./sw.js?u='+Date.now(),{cache:'no-store',signal:ac.signal});
     const m=r.ok?(await r.text()).match(/daghti-v(\d+)/):null;
     if(m){ ok=true; updAt=Date.now(); updTry=0;
-      if(+m[1]>APP_BUILD){ if(+m[1]!==updNew) updHid=0; updNew=+m[1]; if(Date.now()-updHid>30*60000) showUpd(timer); } }
+      if(+m[1]>APP_BUILD){ if(+m[1]!==updNew) updHid=0; updNew=+m[1]; await updName(updNew); if(Date.now()-updHid>30*60000) showUpd(timer); } }
   }catch(e){}
   clearTimeout(tm); updRun=false;
   if(!ok&&updTry<UPD_RETRY.length) updRetT=setTimeout(()=>{ if(document.visibilityState==='visible') checkUpdate(timer); },UPD_RETRY[updTry++]);
+}
+/* رقم الإصدار الجديد في الشريط. إذا تعذّرت قراءته يظهر الشريط بدون رقم، ويحاول مع الفحص التالي */
+let updNm='';
+async function updName(n){
+  if(updNm===String(n)) return;
+  let v=''; const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),8000);
+  try{ const r=await fetch('./index.html?u='+Date.now(),{cache:'no-store',signal:ac.signal}), h=r.ok?await r.text():'', b=h.match(/APP_BUILD = (\d+)/), a=h.match(/APP_VERSION = '([\d.]+)'/);
+    if(a&&b&&+b[1]>=n){ v=a[1]; updNm=String(n); } }catch(e){}
+  clearTimeout(tm); $('updTx').innerHTML='يتوفر إصدار جديد'+(v?' (<bdi class="num">'+v+'</bdi>)':'');
 }
 const updBack=()=>{ if(document.visibilityState==='visible'){ updTry=0; checkUpdate(); } };
 function showUpd(timer){
