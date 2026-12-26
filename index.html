@@ -595,6 +595,46 @@ body.noNav .upd{display:none}
 .srcn{font-size:13px;color:#8A6300;margin-top:3px;line-height:1.5}
 .srcn.okk{color:#15803D;font-weight:500}
 .srcn .i{margin-inline-end:4px;vertical-align:-3px}
+.cmpb{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:11px 13px;min-height:52px;border-radius:14px;background:rgba(255,255,255,.11);color:#fff;text-align:start}
+.cmpb b{display:block;font-size:16px;font-weight:600;line-height:1.4}
+.cmpb small{display:block;font-size:14px;line-height:1.5;color:rgba(255,255,255,.88)}
+.cmpb>span{flex:1;min-width:0}
+.cmpb>.i.xs{opacity:.6}
+.cmpb.better{color:#8FE3AE}.cmpb.worse{color:#FFB4AE}
+.cmpb.few b{font-weight:500;font-size:15px}
+.btn.vst{width:100%;margin-top:12px;min-height:60px;flex-direction:row;gap:10px;font-size:17px}
+.btn.vst span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.4}
+.btn.vst small{font-size:13px;font-weight:400;color:rgba(255,255,255,.82)}
+.btn.vst+.btns{margin-top:8px}
+[data-ex]{cursor:pointer}
+.exi{color:var(--muted);opacity:.6;margin-inline-start:6px}
+.kv[data-ex]{transition:background-color .12s;margin-inline:-8px;padding-inline:8px}
+.kv[data-ex]>span{display:flex;align-items:center;flex:none}
+.kv[data-ex]>b{min-width:0}
+.kv[data-ex]:active,.exd:active{background:#F1F1F6}
+.stats>div[data-ex]{position:relative;transition:transform .12s var(--ease)}
+.stats>div[data-ex]:active{transform:scale(.97);background:#F1F1F6}
+.stats>div[data-ex] .exi{position:absolute;inset-inline-end:8px;bottom:14px;margin:0}
+.scl .lab b[data-ex]{min-height:44px;margin-block:-10px;padding-block:10px;padding-inline-end:6px}
+.scl .lab .exi,.dcat .exi{color:inherit}
+.big[data-ex]:active,.scl .lab b[data-ex]:active,.sumT[data-ex]:active{opacity:.7}
+.exd{border-radius:10px;margin-inline:-8px;padding-inline:8px}
+.dcat[data-ex]{min-height:44px;margin-inline:-8px;padding:6px 8px;border-radius:10px}
+.dcat[data-ex]:active{background:#F1F1F6}
+[data-ex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#exw .panel:focus{outline:none}
+#exB p{margin:0 0 12px;font-size:16px;line-height:1.8;color:var(--text)}
+#exB>small{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.ext{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 14px}
+.ext>div{display:grid;grid-template-columns:10px 1fr;column-gap:10px;padding:9px 12px;border-top:1px solid var(--line2);font-size:15px;line-height:1.6}
+.ext>div:first-child{border-top:0}
+.ext .dot{margin-top:7px}
+.ext b{font-weight:600}
+.ext span{grid-column:2;color:var(--text2)}
+.ext .on{background:#EEEDF7;box-shadow:inset 0 0 0 1.5px #231F5C;border-radius:12px}
+@media (min-width:480px){.ext>div{grid-template-columns:10px 1fr 1.1fr}.ext span{grid-column:auto}}
+@media (min-width:700px){#exw .panel{max-width:560px}}
+.sndl{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 10px}
 .sumT{font-size:23px;font-weight:600;line-height:1.45;margin-top:2px}
 .hero .sumT+.sub{margin-top:2px}
 #rSum .sumT{font-size:20px;margin-top:14px}
@@ -743,8 +783,9 @@ button.rgr:active{background:#F4F4F7;transform:none}
       <div class="rcount" id="rCount"></div>
     </div></div>
     <div class="wrap">
+      <button type="button" class="btn vst" id="rVisit"><svg class="i"><use href="#i-heartpulse"/></svg><span>تقرير زيارة الطبيب<small>الضغط والسكر والمختبر في ملف واحد</small></span></button>
       <div class="btns">
-        <button class="btn" id="rPdf"><svg class="i"><use href="#i-doc"/></svg>تقرير PDF</button>
+        <button class="btn ghost" id="rPdf"><svg class="i"><use href="#i-doc"/></svg>تقرير PDF</button>
         <button class="btn ghost" id="rCsv"><svg class="i"><use href="#i-table"/></svg>ملف Excel</button>
       </div>
       <div id="rBody"></div>
@@ -806,6 +847,7 @@ button.rgr:active{background:#F4F4F7;transform:none}
         <p class="gmsg hide" id="gNone">لا توجد نتائج. جرّب كلمة أخرى.</p>
         <section class="gsec"><h3>البداية</h3><ul>
           <li data-k="تنزيل ايفون اندرويد ايباد Safari Chrome">طريقة تثبيت التطبيق: من الإعدادات اضغط «طريقة تثبيت التطبيق» لعرض خطوات مرسومة حسب جهازك لإضافته إلى الشاشة الرئيسية. وتظهر الخطوات وحدها أول مرة تفتح فيها الرابط من متصفح الجوال أو الآيباد، وزر «لاحقاً» يغلقها.</li>
+          <li data-k="معنى يعني تفسير توضيح علامة استفهام">اضغط أي رقم أو تصنيف بجانبه علامة <bdi>i</bdi> داخل دائرة لعرض شرح مختصر لمعناه وحدوده، في السجل والتقرير وتفاصيل القراءة وصفحة الفحص.</li>
           <li>التبويبات في أعلى صفحة السجل: الضغط والسكر والمختبر. زر الكاميرا وزر «إدخال يدوي» يسجّلان في التبويب المفتوح.</li>
           <li data-k="حالة سكري مراقبة متابعة">من «ماذا تسجّل؟» في الإعدادات تختار الضغط أو السكر أو كليهما، وتجيب عن سؤال «هل لديك سكري؟». تبويب المختبر يظهر دائماً، ولا تُحذف أي قراءات عند التغيير.</li>
           <li data-k="ضبط خيارات تغيير">كل بند في الإعدادات سطر تظهر حالته بجانبه. المفاتيح ووحدة السكر تتغيّر من السطر نفسه، والبنود التي بجانبها سهم تُفتح بالضغط عليها، والرجوع منها يعيدك إلى الإعدادات.</li>
@@ -820,13 +862,13 @@ button.rgr:active{background:#F4F4F7;transform:none}
           <li data-k="صيام وجبة">في السكر اختر وقت القياس: صائم، أو قبل الأكل، أو بعد الأكل بساعتين، أو عشوائي، أو قبل النوم. الحدود تختلف حسبه.</li>
           <li data-k="قطع اقتصاص">«تعديل القص»: اسحب الزوايا لتحديد الجهاز في الصورة، أو اضغط «الصورة كاملة».</li>
           <li data-k="اعادة محاولة">«اقرأ الأرقام» يعيد القراءة من الصورة نفسها بدون تصوير جديد.</li>
-          <li data-k="زحمة فشل خطا مشكلة عطل 503 Gemini بطيء">إذا كان نموذج القراءة مشغولاً يجرّب التطبيق نموذجاً آخر وحده. وإذا ظهر أن الخدمة مشغولة أو لم ترد فالصورة باقية: انتظر دقيقة واضغط «اقرأ الأرقام» مرة أخرى، أو اكتب الأرقام بنفسك واحفظ، وتُحفظ الصورة مع القراءة.</li>
-          <li data-k="الغاء">زر «إيقاف» يظهر بعد ثوانٍ من بدء القراءة لتوقفها وتكتب الأرقام بنفسك.</li>
+          <li data-k="زحمة فشل خطا مشكلة عطل 503 Gemini بطيء">إذا كان نموذج Gemini مشغولاً يجرّب التطبيق نموذجاً آخر وحده. وإذا ظهر أن الخدمة مشغولة أو لم ترد فالصورة باقية: انتظر دقيقة واضغط «اقرأ الأرقام» مرة أخرى، أو اكتب الأرقام بنفسك واحفظ، وتُحفظ الصورة مع القراءة.</li>
+          <li data-k="الغاء">زر «إيقاف» يظهر بعد 5 ثوانٍ من بدء القراءة، ويوقفها فوراً لتكتب الأرقام بنفسك. ويظهر أيضاً عند قراءة ورقة المختبر وعند كتابة الملخص.</li>
         </ul></section>
         <section class="gsec"><h3>تصنيف الضغط</h3><ul>
           <li data-k="درجات الوان ESH">يُصنَّف الضغط حسب الدليل الأوروبي لارتفاع ضغط الدم 2023: مثالي، وطبيعي، وطبيعي مرتفع، ثم ارتفاع من الدرجة 1 و2 و3.</li>
           <li>الشريط تحت آخر قراءة يبيّن موقعها بين الدرجات، والعلامة البيضاء مكان القراءة.</li>
-          <li data-k="بيت معدل حد">متوسط القياس المنزلي يُعد مرتفعاً من 135/85.</li>
+          <li data-k="بيت معدل حد">متوسط القياس المنزلي يُعد مرتفعاً من 135/85، ويظهر ذلك في التقرير بعبارة «مرتفع حسب القياس المنزلي». أما القراءة الواحدة فتُصنَّف بالدرجات، ويبدأ الارتفاع فيها من 140/90.</li>
           <li data-k="Systolic Diastolic Pulse انجليزي لغة">أسماء القياسات والتصنيفات ووقت القياس مكتوبة بالإنجليزي وتحتها بالعربي، في التطبيق والتقارير، حتى يقرأها أي طبيب.</li>
           <li data-k="خطر طوارئ تحذير">عند حفظ قراءة ضغط مرتفعة جداً (180/110 أو أعلى) يظهر تنبيه بما يجب فعله.</li>
         </ul></section>
@@ -844,7 +886,9 @@ button.rgr:active{background:#F4F4F7;transform:none}
         <section class="gsec"><h3>التقرير</h3><ul>
           <li data-k="مدة شهر اسبوع">اختر الفترة من الأزرار (7 أيام، 30 يوماً، 3 أشهر، الكل) أو من التاريخين. التقرير يخص التبويب المفتوح: الضغط أو السكر أو المختبر. وتقرير المختبر يفتح على «آخر زيارة»، واختر فترة أطول لعرض ما قبلها.</li>
           <li data-k="خلاصة مهم">يبدأ التقرير بأهم ما يحتاجه الطبيب: جملة الخلاصة والمتوسطات في الضغط والسكر، والنتائج خارج النطاق في المختبر، ثم الرسم والتفاصيل.</li>
-          <li data-k="طباعة دكتور تصدير اكسل مشاركة ارسال عرض معاينة">«تقرير PDF» يعرض التقرير داخل التطبيق أولاً، ومنه زر «إرسال» لمشاركته مع الطبيب أو حفظه. و«ملف Excel» جدول بكل القراءات.</li>
+          <li data-k="قارن فرق تحسن افضل أعلى اقل شهر ماضي">تحت الخلاصة مقارنة بالفترة السابقة لها بنفس عدد الأيام: أفضل، أو أعلى، أو قريب منها. اضغطها لعرض تاريخ الفترتين ومتوسطيهما. تحتاج المقارنة إلى 3 قراءات على الأقل في كل فترة، ولا تظهر مع «الكل». وفي السكر تكون بين قراءات الصائم، أو بين قراءات بعد الأكل.</li>
+          <li data-k="دكتور موعد عيادة شامل ملف واحد PDF طباعة ارسال">«تقرير زيارة الطبيب» يجمع الضغط والسكر والمختبر في ملف واحد: ما يحتاج انتباهاً أولاً، ثم متوسط الضغط والسكر ورسمهما في الفترة المختارة، ثم آخر نتيجة لكل فحص مهما كان تاريخها. يُعرض أولاً، ومنه زر «إرسال».</li>
+          <li data-k="طباعة دكتور تصدير اكسل مشاركة ارسال عرض معاينة">«تقرير PDF» يخص التبويب المفتوح، ويعرض التقرير داخل التطبيق أولاً، ومنه زر «إرسال» لمشاركته مع الطبيب أو حفظه. و«ملف Excel» جدول بكل القراءات.</li>
           <li data-k="بياني منحنى">في رسم الضغط كل عمود قراءة: أسفله الانبساطي وأعلاه الانقباضي، ولونه حسب التصنيف. وإذا زادت القراءات على 60 يصير كل عمود متوسط يوم. والنبض في رسم مستقل تحته.</li>
           <li>تقرير المختبر لفترة يعرض آخر نتيجة لكل فحص مع تاريخها: «خارج النطاق» أولاً، ثم الفئات، ثم الزيارات. وتقرير PDF جدول مثل ورقة المختبر: الفحص والنتيجة والنطاق والنتيجة السابقة، والنجمة (*) بجانب النطاق تعني أنه من التطبيق وليس من الورقة.</li>
         </ul></section>
@@ -855,7 +899,7 @@ button.rgr:active{background:#F4F4F7;transform:none}
           <li data-k="كتابة">لإدخال النتائج بنفسك اضغط «إدخال يدوي» ثم «إضافة فحص»، وابحث عن الفحص بالعربي أو الإنجليزي. وإذا لم تجده فاختر «فحص آخر» واكتب اسمه.</li>
           <li data-k="تعديل خطا">قبل الحفظ تظهر صفحة «مراجعة النتائج»: صحّح النتيجة أو الوحدة أو النطاق أو التاريخ أو اسم المختبر، واحذف أي سطر، ثم اضغط «حفظ الزيارة». والتاريخ الذي يقرؤه التطبيق هو تاريخ صدور النتيجة المكتوب في الورقة، لا تاريخ أخذ العينة أو الطباعة.</li>
           <li data-k="مجهول غير معروف">السطر الأصفر فحص لم يتعرف عليه التطبيق. اكتب اسمه بالعربي أو اختره من المكتبة.</li>
-          <li data-k="خصوصية سرية">إذا كان اسمك أو رقم ملفك في الورقة فيمكنك تغطيته قبل التصوير، لأن الصورة تُرسل إلى خدمة القراءة.</li>
+          <li data-k="خصوصية سرية">إذا كان اسمك أو رقم ملفك في الورقة فيمكنك تغطيته قبل التصوير، لأن الصورة تُرسل إلى خدمة القراءة. واسم الخدمة مكتوب في النافذة قبل الإرسال.</li>
         </ul></section>
         <section class="gsec"><h3>المختبر: تحقق التطبيق من القراءة</h3><ul>
           <li data-k="دقة مراجعة">بعد القراءة يفحص التطبيق كل نتيجة، ثم يراجع الذكاء الاصطناعي القائمة مع الورقة ويصحح الأخطاء ويضيف الناقص، ثم يبحث مرة أخيرة عن أي نتيجة لم تُقرأ.</li>
@@ -894,7 +938,8 @@ button.rgr:active{background:#F4F4F7;transform:none}
           <li data-k="فرق قارن">«مقارنة» تختار تلقائياً الزيارة السابقة التي تشترك مع هذه الزيارة في أكثر الفحوصات، ويمكنك تغيير الزيارتين. «ما تغيّر» يعرض ما تحسّن وما ساء، و«الكل» يعرض كل الفحوصات. وتظهر من زيارتين فأكثر.</li>
         </ul></section>
         <section class="gsec"><h3>القراءة التلقائية ومفتاحها</h3><ul>
-          <li data-k="API ذكاء اصطناعي جيميني كلود اشتراك">من الإعدادات افتح «خدمة القراءة والمفتاح»، واختر Gemini (مجاني) أو Claude (مدفوع)، واتبع الخطوات المكتوبة للحصول على المفتاح، ثم الصقه واضغط «حفظ واختبار».</li>
+          <li data-k="API ذكاء اصطناعي جيميني كلود شات جي بي تي OpenAI اشتراك">من الإعدادات افتح «خدمة القراءة والمفتاح»، واختر Gemini (مجاني) أو Claude (مدفوع) أو ChatGPT (مدفوع)، واتبع الخطوات المكتوبة للحصول على المفتاح، ثم الصقه واضغط «حفظ واختبار».</li>
+          <li data-k="بلس Plus Pro رصيد دفع فلوس تكلفة">الخدمة المدفوعة تحتاج رصيداً مشحوناً في حساب المطورين، واشتراك ChatGPT Plus أو Claude Pro لا يشملها. ولا ينتقل التطبيق من خدمة إلى أخرى إلا إذا اخترتها بنفسك.</li>
           <li data-k="خصوصية حذف">المفاتيح تبقى في جهازك فقط، ولا تدخل في النسخة الاحتياطية. وزر «مسح المفتاح» يزيله.</li>
           <li data-k="بطيء زحمة موديل">في النافذة نفسها «اختبار السرعة» يجرّب نماذج Gemini ويبيّن الأسرع. وإذا اخترت نموذجاً بنفسك يُستخدم وحده بدون بديل، و«تلقائي» يجرّب حتى ثلاثة نماذج إذا كان الأول مشغولاً.</li>
           <li data-k="تعطيل تشغيل">مفتاح «القراءة التلقائية بعد التصوير» في الإعدادات: إذا أوقفته فلن تبدأ القراءة إلا بزر «اقرأ الأرقام».</li>
@@ -959,6 +1004,7 @@ button.rgr:active{background:#F4F4F7;transform:none}
             <button class="btn light" id="eRead"><svg class="i"><use href="#i-scan"/></svg>اقرأ الأرقام</button>
             <button class="btn light" id="eCropBtn"><svg class="i"><use href="#i-crop"/></svg>تعديل القص</button>
           </div>
+          <p class="sndl" id="eSend"></p>
         </div>
       </div>
       <div>
@@ -1011,6 +1057,16 @@ button.rgr:active{background:#F4F4F7;transform:none}
   </div>
 </div>
 
+<!-- شرح مختصر لرقم أو تصنيف -->
+<div class="sheet" id="exw" role="dialog" aria-modal="true" aria-labelledby="exT">
+  <div class="panel" tabindex="-1">
+    <div class="grab"></div>
+    <div class="ph"><h3 id="exT"></h3><button type="button" class="x" data-exx aria-label="إغلاق"><svg class="i sm"><use href="#i-x"/></svg></button></div>
+    <div id="exB"></div>
+    <button type="button" class="btn ghost" data-exx style="width:100%;margin-top:8px">إغلاق</button>
+  </div>
+</div>
+
 <!-- نوافذ الإعدادات: قسم واحد يظهر حسب السطر -->
 <div class="sheet" id="setw" role="dialog" aria-modal="true" aria-labelledby="setwT">
   <div class="panel" tabindex="-1">
@@ -1043,6 +1099,7 @@ button.rgr:active{background:#F4F4F7;transform:none}
       <div class="chips" id="sProv" style="margin-bottom:12px">
         <button class="chip" data-p="gemini">Gemini (مجاني)</button>
         <button class="chip" data-p="claude">Claude (مدفوع)</button>
+        <button class="chip" data-p="chatgpt">ChatGPT (مدفوع)</button>
       </div>
       <div id="pGemini">
         <ol class="steps small">
@@ -1059,6 +1116,14 @@ button.rgr:active{background:#F4F4F7;transform:none}
           <li>من <b>API Keys</b> اضغط <b>Create Key</b>، وانسخه والصقه هنا، ثم اضغط <b>حفظ واختبار</b>.</li>
         </ol>
         <p class="ptxt">مدفوع بتكلفة بسيطة جداً لكل صورة. لا تدرّب Anthropic نماذجها على بيانات الـ API.</p>
+      </div>
+      <div id="pGpt">
+        <ol class="steps small">
+          <li>افتح <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a> وأنشئ حساباً أو سجّل الدخول.</li>
+          <li>من <b>Billing</b> اشحن رصيداً ببطاقة. اشتراك ChatGPT Plus لا يشمل هذه الخدمة، فالرصيد منفصل.</li>
+          <li>من <b>API keys</b> اضغط <b>Create new secret key</b>، وانسخه والصقه هنا، ثم اضغط <b>حفظ واختبار</b>.</li>
+        </ol>
+        <p class="ptxt">مدفوع بتكلفة بسيطة لكل صورة. لا تستخدم OpenAI بيانات الـ API لتدريب نماذجها إلا إذا وافقت على ذلك في حسابك.</p>
       </div>
       <label class="f" id="sKeyLbl" for="sKey">المفتاح</label>
       <input class="inp" id="sKey" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr">
@@ -1109,7 +1174,7 @@ button.rgr:active{background:#F4F4F7;transform:none}
     <div class="status" id="laStatus"></div>
     <button class="btn coral hide" id="laRead" style="width:100%;margin-top:12px"><svg class="i"><use href="#i-scan"/></svg>اقرأ النتائج</button>
     <button class="btn ghost" id="laManual" style="width:100%;margin-top:8px"><svg class="i"><use href="#i-pencil"/></svg>إدخال النتائج بنفسي</button>
-    <p class="ptxt" style="margin:12px 0 0">ورقة المختبر فيها غالباً اسمك ورقم ملفك، وتُرسل إلى الخدمة المختارة في الإعدادات لقراءة الأرقام. يمكنك تغطية بياناتك الشخصية قبل التصوير.</p>
+    <p class="ptxt" style="margin:12px 0 0">ورقة المختبر فيها غالباً اسمك ورقم ملفك، و<span id="laSend"></span> لقراءة الأرقام. يمكنك تغطية بياناتك الشخصية قبل التصوير.</p>
     <button class="btn ghost" id="laCancel" style="width:100%;margin-top:12px">إلغاء</button>
   </div>
 </div>
@@ -1176,9 +1241,9 @@ button.rgr:active{background:#F4F4F7;transform:none}
 
 <script>
 'use strict';
-const APP_VERSION = '6.10';
+const APP_VERSION = '6.11';
 /* مثل رقم الكاش في sw.js (daghti-vN)، ويُرفع معه في كل تسليم */
-const APP_BUILD = 20;
+const APP_BUILD = 21;
 const APP_URL = 'https://khalidmaz.github.io/daghti/';
 const LS_REC = 'daghti.records.v1';
 const LS_SUG = 'daghti.sugar.v1';
@@ -1209,17 +1274,22 @@ function loadJSON(key, fallback){
 function saveJSON(key, val){
   try{localStorage.setItem(key, JSON.stringify(val)); return true;}catch(e){toast('تعذر الحفظ: مساحة التخزين ممتلئة'); return false;}
 }
-let settings = Object.assign({name:'', provider:'gemini', gemKey:'', gemModel:'', claudeKey:'', claudeModel:'', autoRead:true, keepPhotos:true, autoCrop:true, enhance:true, gemList:[], gemThinkMap:{}, cond:'watch', unit:'mmol', tab:'bp'}, loadJSON(LS_SET, {}));
+/* خدمات القراءة: الاسم، وخانة المفتاح والنموذج في الإعدادات، وهل هي مدفوعة */
+const PROV={gemini:{n:'Gemini',k:'gemKey',m:'gemModel'}, claude:{n:'Claude',k:'claudeKey',m:'claudeModel',paid:true,ph:'sk-ant-...'}, chatgpt:{n:'ChatGPT',k:'gptKey',m:'gptModel',paid:true,ph:'sk-...'}};
+let settings = Object.assign({name:'', provider:'gemini', gemKey:'', gemModel:'', claudeKey:'', claudeModel:'', gptKey:'', gptModel:'', autoRead:true, keepPhotos:true, autoCrop:true, enhance:true, gemList:[], gemThinkMap:{}, cond:'watch', unit:'mmol', tab:'bp'}, loadJSON(LS_SET, {}));
 if(!settings || typeof settings!=='object') settings={};
-if(settings.provider!=='claude') settings.provider='gemini';
+if(!Object.prototype.hasOwnProperty.call(PROV,settings.provider)) settings.provider='gemini';
 if(!Array.isArray(settings.gemList)) settings.gemList=[];
 if(!settings.gemThinkMap||typeof settings.gemThinkMap!=='object') settings.gemThinkMap={};
 if(!CONDS.includes(settings.cond)) settings.cond='watch';
 if(settings.unit!=='mg') settings.unit='mmol';
 delete settings.gemThink;
 if(!settings.mig4){ settings.gemModel=''; settings.mig4=true; try{localStorage.setItem(LS_SET,JSON.stringify(settings));}catch(e){} }
-const provName=()=>settings.provider==='claude'?'Claude':'Gemini';
-const curKey=()=>settings.provider==='claude'?settings.claudeKey:settings.gemKey;
+const curProv=()=>PROV[settings.provider];
+const provName=()=>curProv().n;
+const curKey=()=>settings[curProv().k];
+/* اسم الخدمة يظهر قبل الإرسال دائماً */
+const sendTxt=()=>'تُرسل إلى خدمة \u2066'+provName()+'\u2069 ('+(curProv().paid?'مدفوعة':'مجانية')+')';
 let records = loadJSON(LS_REC, []);
 if(!Array.isArray(records)) records = [];
 records = records.filter(r => r && typeof r==='object' && typeof r.id==='string' && Number.isFinite(r.t) && Number.isFinite(r.sys) && Number.isFinite(r.dia));
@@ -1448,7 +1518,7 @@ function rowSU(x){
     (note?'<span class="nt">'+escapeHtml(note)+'</span>':'')+'</div>';
 }
 const avgOf=(arr,k)=>{const v=arr.map(x=>x[k]).filter(x=>x>0);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):null;};
-function statBox(l,x,c){return '<div><div class="l">'+l+'</div><div class="xv num">'+x+'</div><div class="c">'+c+'</div></div>';}
+function statBox(l,x,c,ex){return '<div'+EXA(ex)+'>'+(ex?I('info','xs exi'):'')+'<div class="l">'+l+'</div><div class="xv num">'+x+'</div><div class="c">'+c+'</div></div>';}
 const nRead=(n)=>n===1?'قراءة واحدة':n===2?'قراءتان':n+(n>=3&&n<=10?' قراءات':' قراءة');
 
 /* جملة الخلاصة: آخر قراءة في السجل، والمتوسط في التقرير */
@@ -1458,6 +1528,8 @@ const sayG=c=>c.g.replace(/^[^.]*\.\s+/,'');
 const suSay=c=>'سكرك '+(c.k==='pre'?'أعلى من الطبيعي':c.l);
 const nOf=(n,m)=>(n===m?'كل القراءات':n===0?'لا توجد قراءة':n===1?'قراءة واحدة من '+m:n===2?'قراءتان من '+m:nRead(n)+' من '+m);
 function bpSum(st){ const c=classify(st.sys,st.dia), hi=(st.dist.g1||0)+(st.dist.g2||0)+(st.dist.g3||0); if(!c) return null;
+  /* متوسط القياس المنزلي مرتفع من 135/85 (ESH 2023 وجواب الطبيب). تصنيف القراءة الواحدة لا يتغير */
+  if(bpHigh(st)) return {t:'متوسط الضغط مرتفع حسب القياس المنزلي', s:'المتوسط '+bpTxt(st)+(/^g[123]$/.test(c.k)?' (ضمن '+c.l.replace('درجة','الدرجة')+')':'')+'، والحد 135/85.'};
   return {t:bpSay[c.k].replace('ضغطك','متوسط الضغط'), s:nOf(hi,st.count)+' في درجات الارتفاع (140/90 أو أعلى).'}; }
 function suSum(st){ const k=dmMode()?'tgt':'nor', n=st.dist[k]||0, nm=dmMode()?'ضمن الهدف':'ضمن الطبيعي', lo=(st.dist.low||0)+(st.dist.vlow||0);
   return {t:n===st.count?'كل القراءات '+nm:n===0?'لا توجد قراءة '+nm:n+' من '+st.count+' من القراءات '+nm, s:lo?(lo===1?'منها قراءة منخفضة واحدة.':'منها '+(lo===2?'قراءتان منخفضتان.':nRead(lo)+' منخفضة.')):''}; }
@@ -1477,12 +1549,12 @@ function homeBP(){
   const r=records[0], c=classify(r.sys,r.dia);
   H.innerHTML='<div class="hero"><div class="meta">آخر قراءة · '+escapeHtml(shortDay(r.t))+' '+fTime(r.t)+'</div>'+
     sumHead({t:bpSay[c.k],s:sayG(c)})+
-    '<div class="big"><span class="num">'+r.sys+'/'+r.dia+'</span>'+(r.pulse?'<small><bdi>Pulse</bdi> · نبض <span class="num">'+r.pulse+'</span></small>':'')+'</div>'+
-    '<div class="scl"><div class="lab"><b><i class="dot" style="background:'+c.c+'"></i>'+bi(c.en,c.l)+'</b><span>حسب الدليل الأوروبي</span></div>'+bpScale(r.sys,r.dia)+'</div></div>';
+    '<div class="big"><span class="num"'+EXA('bp:'+c.k)+'>'+r.sys+'/'+r.dia+'</span>'+(r.pulse?'<small'+EXA('pulse')+'><bdi>Pulse</bdi> · نبض <span class="num">'+r.pulse+'</span></small>':'')+'</div>'+
+    '<div class="scl"><div class="lab"><b'+EXA('bp:'+c.k)+'><i class="dot" style="background:'+c.c+'"></i>'+bi(c.en,c.l)+I('info','xs exi')+'</b><span>حسب الدليل الأوروبي</span></div>'+bpScale(r.sys,r.dia)+'</div></div>';
   const wk=records.filter(x=>x.t>=Date.now()-7*864e5);
   const am=wk.filter(x=>new Date(x.t).getHours()<12), pm=wk.filter(x=>new Date(x.t).getHours()>=12);
   const bp=a=>a.length?avgOf(a,'sys')+'/'+avgOf(a,'dia'):'—';
-  $('homeStats').innerHTML='<div class="stats">'+statBox(bi('7-day average','متوسط 7 أيام'),bp(wk),nRead(wk.length))+statBox(bi('Morning','الصباح'),bp(am),nRead(am.length))+statBox(bi('Evening','المساء'),bp(pm),nRead(pm.length))+'</div>';
+  $('homeStats').innerHTML='<div class="stats">'+statBox(bi('7-day average','متوسط 7 أيام'),bp(wk),nRead(wk.length),'bpavg')+statBox(bi('Morning','الصباح'),bp(am),nRead(am.length),'ampm')+statBox(bi('Evening','المساء'),bp(pm),nRead(pm.length),'ampm')+'</div>';
   $('list').innerHTML=dayGroups(records,rowBP);
 }
 function homeSugar(){
@@ -1493,15 +1565,15 @@ function homeSugar(){
   }
   const r=sugars[0], c=classifySugar(r.mg,r.w);
   H.innerHTML='<div class="hero"><div class="meta">آخر قراءة · '+escapeHtml(shortDay(r.t))+' '+fTime(r.t)+' · '+biL(WHEN_EN[r.w],WHEN[r.w])+'</div>'+sumHead({t:suSay(c),s:sayG(c)})+
-    '<div class="big"><span class="num">'+fmtSug(r.mg)+'</span><small>'+unitLbl()+'</small></div>'+
-    '<div class="scl"><div class="lab"><b><i class="dot" style="background:'+c.c+'"></i>'+bi(c.en,c.l)+'</b><span>حسب ADA</span></div>'+sugarScale(r.mg,r.w)+'</div></div>';
+    '<div class="big"><span class="num"'+EXA('su:'+r.w+','+c.k)+'>'+fmtSug(r.mg)+'</span><small>'+unitLbl()+'</small></div>'+
+    '<div class="scl"><div class="lab"><b'+EXA('su:'+r.w+','+c.k)+'><i class="dot" style="background:'+c.c+'"></i>'+bi(c.en,c.l)+I('info','xs exi')+'</b><span>حسب ADA</span></div>'+sugarScale(r.mg,r.w)+'</div></div>';
   const wk=sugars.filter(x=>x.t>=Date.now()-7*864e5);
   const fs=wk.filter(x=>x.w==='fast'), po=wk.filter(x=>x.w==='post');
   const av=a=>a.length?fmtSug(a.reduce((s,x)=>s+x.mg,0)/a.length):'—';
   let third;
-  if(dmMode()){ const inT=wk.filter(x=>classifySugar(x.mg,x.w).k==='tgt').length; third=statBox(bi('In target','ضمن الهدف'),wk.length?Math.round(inT/wk.length*100)+'%':'—',nRead(wk.length)); }
-  else third=statBox(bi('Readings','عدد القراءات'),String(wk.length),'آخر 7 أيام');
-  $('homeStats').innerHTML='<div class="stats">'+statBox(bi('Fasting avg','متوسط الصائم'),av(fs),nRead(fs.length))+statBox(bi('After meal','بعد الأكل'),av(po),nRead(po.length))+third+'</div>';
+  if(dmMode()){ const inT=wk.filter(x=>classifySugar(x.mg,x.w).k==='tgt').length; third=statBox(bi('In target','ضمن الهدف'),wk.length?Math.round(inT/wk.length*100)+'%':'—',nRead(wk.length),'good'); }
+  else third=statBox(bi('Readings','عدد القراءات'),String(wk.length),'آخر 7 أيام','cnt');
+  $('homeStats').innerHTML='<div class="stats">'+statBox(bi('Fasting avg','متوسط الصائم'),av(fs),nRead(fs.length),'su:fast')+statBox(bi('After meal','بعد الأكل'),av(po),nRead(po.length),'su:post')+third+'</div>';
   $('list').innerHTML=dayGroups(sugars,rowSU);
 }
 $('rBody').addEventListener('click',e=>{const el=e.target.closest('.row'); if(el) openDetail(el.dataset.k, el.dataset.id);});
@@ -1559,18 +1631,25 @@ async function dataURLToBlob(d){const r=await fetch(d);return r.blob();}
 /* ---------- Gemini ---------- */
 const GEM_BASE='https://generativelanguage.googleapis.com/v1beta/';
 let readAbort=null, diag={};
-function linkAbort(ac){ if(readAbort){ if(readAbort.signal.aborted) ac.abort(); else readAbort.signal.addEventListener('abort',()=>ac.abort()); } }
 const userStopped=()=>!!(readAbort&&readAbort.signal.aborted);
-async function gemFetch(path, opts={}, timeoutMs=20000){
-  const ac=new AbortController(); const tm=setTimeout(()=>ac.abort(), timeoutMs); linkAbort(ac);
-  try{
-    const res=await fetch(GEM_BASE+path,Object.assign({},opts,{signal:ac.signal,headers:Object.assign({'x-goog-api-key':settings.gemKey},opts.headers||{})}));
-    let body=null; try{body=await res.json();}catch(e){}
-    return {status:res.status, ok:res.ok, body};
-  }catch(e){
-    return {status:0, ok:false, body:null, aborted:e&&e.name==='AbortError'};
-  }finally{clearTimeout(tm);}
+/* كل طلب يسابق المهلة وزر «إيقاف» (6.11): الطلب قد يبقى معلّقاً بعد الإلغاء، فلا ننتظره */
+async function raceFetch(url, opts, timeoutMs){
+  const ac=new AbortController(), sig=readAbort&&readAbort.signal; let tm, cut;
+  const gate=new Promise(res=>{ cut=()=>{ res({status:0,ok:false,body:null,aborted:true}); try{ ac.abort(); }catch(e){} }; tm=setTimeout(cut,timeoutMs); if(sig) sig.addEventListener('abort',cut); });
+  if(sig&&sig.aborted) cut();
+  const run=(async()=>{
+    try{ const res=await fetch(url,Object.assign({},opts,{signal:ac.signal})); let body=null; try{ body=await res.json(); }catch(e){} return {status:res.status, ok:res.ok, body}; }
+    catch(e){ return {status:0, ok:false, body:null, aborted:!!e&&e.name==='AbortError'}; }
+  })();
+  try{ return await Promise.race([gate,run]); }
+  finally{ clearTimeout(tm); if(sig) sig.removeEventListener('abort',cut); }
 }
+/* العدّاد يغيّر الرقم وحده كل ثانية، ولا يعيد رسم زر «إيقاف» حتى لا تضيع الضغطة عليه */
+function tickBox(el, sec, html, draw){
+  const k=html.replace(/<span class="num">\d+<\/span>/,''), n=el.querySelector('.num');
+  if(el._tk===k&&n&&el.querySelector('.spin')) n.textContent=sec; else { draw(html); el._tk=k; }
+}
+const gemFetch=(path,opts={},timeoutMs=20000)=>raceFetch(GEM_BASE+path,Object.assign({},opts,{headers:Object.assign({'x-goog-api-key':settings.gemKey},opts.headers||{})}),timeoutMs);
 function gemError(r){
   const msg=(r.body&&r.body.error&&r.body.error.message)||'';
   if(r.status===0) return r.aborted?'لم يرد Gemini في الوقت المحدد. حاول مرة أخرى، أو غيّر النموذج من الإعدادات (اختبار السرعة)، أو أدخل القراءة يدوياً.':'لا يوجد اتصال بالإنترنت. أدخل القراءة يدوياً وستُحفظ الصورة.';
@@ -1693,16 +1772,8 @@ function parseReading(txt, who, kind){
 }
 /* ---------- Claude ---------- */
 const CL_BASE='https://api.anthropic.com/v1/';
-async function clFetch(path, opts={}, timeoutMs=60000){
-  const ac=new AbortController(); const tm=setTimeout(()=>ac.abort(), timeoutMs); linkAbort(ac);
-  try{
-    const res=await fetch(CL_BASE+path,Object.assign({},opts,{signal:ac.signal,headers:Object.assign({
-      'x-api-key':settings.claudeKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},opts.headers||{})}));
-    let body=null; try{body=await res.json();}catch(e){}
-    return {status:res.status, ok:res.ok, body};
-  }catch(e){ return {status:0, ok:false, body:null, aborted:e&&e.name==='AbortError'}; }
-  finally{clearTimeout(tm);}
-}
+const clFetch=(path,opts={},timeoutMs=60000)=>raceFetch(CL_BASE+path,Object.assign({},opts,{headers:Object.assign({
+  'x-api-key':settings.claudeKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},opts.headers||{})}),timeoutMs);
 function clError(r){
   const msg=(r.body&&r.body.error&&r.body.error.message)||'';
   if(r.status===0) return r.aborted?'انتهت مهلة الاتصال. حاول مرة أخرى أو أدخل القراءة يدوياً.':'لا يوجد اتصال بالإنترنت. أدخل القراءة يدوياً وستُحفظ الصورة.';
@@ -1740,9 +1811,59 @@ async function claudeRead(blob, kind){
   const txt=(r.body.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
   return parseReading(txt,'Claude',kind);
 }
+/* ---------- ChatGPT (6.11): واجهة Responses. store:false حتى لا تُحفظ البيانات الصحية في سجل الحساب ---------- */
+const GPT_BASE='https://api.openai.com/v1/', GPT_DEF='gpt-6-luna';
+const gptFetch=(path,opts={},timeoutMs=20000)=>raceFetch(GPT_BASE+path,Object.assign({},opts,{headers:Object.assign({'Authorization':'Bearer '+settings.gptKey},opts.headers||{})}),timeoutMs);
+const gptMsg=r=>{ const e=(r.body&&r.body.error)||{}; return String(e.code||'')+' '+String(e.message||''); };
+const gptNoModel=r=>(r.status===404||r.status===403||r.status===400)&&/model_not_found|does not have access to model|model .*(not exist|not found|not supported)/i.test(gptMsg(r));
+function gptError(r){
+  const msg=gptMsg(r);
+  if(r.status===0) return r.aborted?'لم يرد ChatGPT في الوقت المحدد. حاول مرة أخرى أو أدخل القراءة يدوياً.':'لا يوجد اتصال بالإنترنت. أدخل القراءة يدوياً وستُحفظ الصورة.';
+  if(/insufficient_quota|billing|exceeded your current quota/i.test(msg)) return 'رصيد ChatGPT API انتهى أو لم يُشحن. اشحنه من platform.openai.com أو أدخل القراءة يدوياً.';
+  if(r.status===401) return 'مفتاح ChatGPT غير صحيح. راجعه في الإعدادات.';
+  if(r.status===403) return 'المفتاح ليست له صلاحية، أو أن الخدمة غير متاحة في بلدك. راجعه في الإعدادات.';
+  if(r.status===429) return 'طلبات كثيرة في وقت قصير. انتظر دقيقة ثم حاول.';
+  if(r.status>=500) return 'خدمة ChatGPT مشغولة الآن. حاول بعد قليل.';
+  return 'تعذرت القراءة ('+r.status+'). أدخل القراءة يدوياً.';
+}
+/* الأرخص أولاً (Luna ثم mini)، والأحدث من كل نوع */
+function gptRank(ids){
+  const v=n=>{ const m=/^gpt-(\d+(?:\.\d+)?)/.exec(n); return m?parseFloat(m[1]):0; }, c=n=>/luna/.test(n)?0:/mini/.test(n)?1:/nano/.test(n)?2:3;
+  return ids.filter(n=>/^gpt-\d/.test(n)&&v(n)>=5&&!/audio|realtime|image|tts|transcri|search|codex|chat|pro|live|instruct/.test(n)).sort((a,b)=>c(a)-c(b)||v(b)-v(a)||a.length-b.length);
+}
+async function gptPickModel(){
+  const r=await gptFetch('models'); if(!r.ok||!r.body||!Array.isArray(r.body.data)) return {err:r};
+  const ids=r.body.data.map(m=>String(m.id||'')), pick=ids.includes(GPT_DEF)?GPT_DEF:gptRank(ids)[0];
+  return pick?{model:pick}:{err:{status:404,body:null}};
+}
+async function gptCall(content, effort, maxTok, timeoutMs){
+  const send=(model,think)=>{ diag.model=model; diag.think=think?effort:''; const b={model,input:[{role:'user',content}],text:{format:{type:'json_object'}},max_output_tokens:maxTok,store:false}; if(think) b.reasoning={effort};
+    return gptFetch('responses',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)},timeoutMs); };
+  const run=async model=>{ let r=await send(model,true); if(r.status===400&&/reasoning|effort/i.test(gptMsg(r))&&!userStopped()) r=await send(model,false); return r; };
+  let model=settings.gptModel||GPT_DEF, r=await run(model);
+  if(!r.ok&&gptNoModel(r)&&!userStopped()){ const p=await gptPickModel(); if(p.model&&p.model!==model&&!userStopped()){ model=p.model; r=await run(model); } }
+  diag.status=r.status;
+  if(r.ok&&settings.gptModel!==model){ settings.gptModel=model; saveSettings(); }
+  return r;
+}
+const gptText=r=>((r.body&&r.body.output)||[]).filter(o=>o.type==='message').map(o=>(o.content||[]).filter(c=>c.type==='output_text').map(c=>c.text).join('')).join('');
+async function gptRead(blob, kind){
+  const small=await resizeToBlob(blob,1280,0.82); diag.kb=Math.round(small.size/1024);
+  const r=await gptCall([{type:'input_text',text:promptFor(kind)},{type:'input_image',image_url:'data:image/jpeg;base64,'+await blobToBase64(small),detail:'high'}],'none',1000,20000);
+  if(userStopped()) return {error:'stopped'};
+  return r.ok?parseReading(gptText(r),'ChatGPT',kind):{error:gptError(r)};
+}
+async function gptParts(parts, o){
+  let n=0; const content=parts.map(p=>p.text!=null?{type:'input_text',text:p.text}:p.mime==='application/pdf'?{type:'input_file',filename:'report-'+(++n)+'.pdf',file_data:'data:application/pdf;base64,'+p.b64}:{type:'input_image',image_url:'data:'+p.mime+';base64,'+p.b64,detail:'high'});
+  /* التفكير يُحسب من حد الكلمات، فالحد أوسع من المطلوب للنص */
+  const r=await gptCall(content,'low',(o.maxTokens||8000)+8000,o.timeout||45000);
+  if(!r.ok) return {error:gptError(r).replace(/أدخل القراءة يدوياً/g,'أدخل النتائج يدوياً')};
+  if(r.body&&r.body.status==='incomplete') return {error:'لم يكتمل رد ChatGPT. حاول مرة أخرى.'};
+  return {text:gptText(r)};
+}
 async function aiRead(blob, kind){
   if(!curKey()) return {error:'لا يوجد مفتاح '+provName()+'. أضفه من الإعدادات، أو أدخل القراءة يدوياً.'};
-  return settings.provider==='claude'?claudeRead(blob,kind):geminiRead(blob,kind);
+  return (settings.provider==='claude'?claudeRead:settings.provider==='chatgpt'?gptRead:geminiRead)(blob,kind);
 }
 
 /* ---------- نافذة الإدخال ---------- */
@@ -1802,6 +1923,7 @@ function openEntry(opts){
   if(entry.blob){ $('ePhotoWrap').classList.remove('hide'); updatePreview(); }
   else {$('ePhoto').removeAttribute('src'); $('ePhotoWrap').classList.add('hide');}
   $('eAiRow').classList.toggle('hide', !entry.blob || !!opts.id);
+  $('eSend').classList.toggle('hide', !entry.blob || !!opts.id || !curKey()); $('eSend').textContent='الصورة '+sendTxt()+' لقراءة الأرقام.';
   $('eCropBtn').classList.toggle('hide', !entry.blob || !!opts.id);
   renderTags(); renderWhen(); renderUnit(); updateCat();
   $('entry').querySelector('.panel').scrollTop=0;
@@ -1834,8 +1956,8 @@ async function runRead(){
   const myBlob=entry.blob, kind=entry.kind; diag={}; readAbort=new AbortController();
   const t0=Date.now();
   const tick=()=>{ if(entry.blob!==myBlob) return; const sec=Math.round((Date.now()-t0)/1000);
-    setStatus($('eStatus'),'info','<span class="spin"></span>'+(diag.tried&&diag.tried.length?'النموذج مشغول، جارٍ تجربة نموذج آخر…':'جارٍ قراءة الأرقام…')+' <span class="num">'+sec+'</span> ث'+
-      (sec>=5?' <button class="btn ghost" id="eStop" style="min-height:36px;padding:0 12px;font-size:13px;margin-inline-start:8px">إيقاف</button>':''));
+    tickBox($('eStatus'),sec,'<span class="spin"></span>'+(diag.tried&&diag.tried.length?'النموذج مشغول، جارٍ تجربة نموذج آخر…':'جارٍ قراءة الأرقام…')+' <span class="num">'+sec+'</span> ث'+
+      (sec>=5?' <button class="btn ghost" id="eStop" style="min-height:36px;padding:0 12px;font-size:13px;margin-inline-start:8px">إيقاف</button>':''),h=>setStatus($('eStatus'),'info',h));
     const st=$('eStop'); if(st) st.onclick=()=>{ if(readAbort) readAbort.abort(); }; };
   tick(); const iv=setInterval(tick,1000);
   let r; try{ r=await aiRead(myBlob, kind); }catch(e){ r={error:'حدث خطأ في معالجة الصورة. أدخل القراءة يدوياً.'}; }
@@ -1973,12 +2095,12 @@ async function openDetail(kind, id){
   if(kind==='su'){
     const c=classifySugar(r.mg,r.w);
     html='<div class="dbig"><span class="num">'+fmtSug(r.mg)+'</span><small>'+unitLbl()+'</small></div>'+
-      '<div class="dcat">'+catLine(c)+'</div>'+
+      '<div class="dcat"'+EXA('su:'+r.w+','+c.k)+'>'+catLine(c)+I('info','xs exi')+'</div>'+
       '<div class="dmeta">'+escapeHtml(dayLabel(r.t))+' · الساعة '+fTime(r.t)+' · '+biL(WHEN_EN[r.w],WHEN[r.w])+(r.ai?' · مقروءة من الصورة':'')+'</div>';
   }else{
     const c=classify(r.sys,r.dia);
     html='<div class="dbig"><span class="num">'+r.sys+'/'+r.dia+'</span>'+(r.pulse?'<small><bdi>Pulse</bdi> · نبض <span class="num">'+r.pulse+'</span></small>':'')+'</div>'+
-      '<div class="dcat">'+catLine(c)+'</div>'+
+      '<div class="dcat"'+EXA('bp:'+c.k)+'>'+catLine(c)+I('info','xs exi')+'</div>'+
       '<div class="dmeta">'+escapeHtml(dayLabel(r.t))+' · الساعة '+fTime(r.t)+(r.ai?' · مقروءة من الصورة':'')+'</div>';
   }
   const note=[...(r.tags||[]),r.note||''].filter(Boolean).join(' · ');
@@ -2006,6 +2128,7 @@ $('dDel').onclick=async()=>{
 document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return;
   if($('dlg').classList.contains('open')||$('cropper').classList.contains('open')) return;
   if($('viewer').classList.contains('open')) return closeViewer();
+  if(exOpen) return closeEx();
   if(rngOpen) return closeRng();
   if($('labPick').classList.contains('open')) return closePicker();
   if($('labAdd').classList.contains('open')) return closeLabAdd();
@@ -2026,6 +2149,53 @@ function sheetDrag(sheet, close){
 }
 sheetDrag($('entry'), closeEntry); sheetDrag($('detail'), closeDetail);
 [$('labAdd'),$('labPick')].forEach(s=>s.addEventListener('click',e=>{ if(e.target===s){ s.id==='labAdd'?closeLabAdd():closePicker(); } }));
+
+/* ---------- نافذة الشرح المختصر (6.11) ----------
+   أي عنصر عليه data-ex يفتحها. لها خطوة في السجل مثل نوافذ الإعدادات، و popstate هو الذي يخفيها */
+let exOpen=false, exClosing=false, exFrom=null, exDown=null, exInert=false;
+const exP=t=>'<p>'+t+'</p>', exN=t=>'<bdi class="num">'+escapeHtml(t)+'</bdi>';
+const exT=rows=>'<div class="ext">'+rows.map(r=>'<div'+(r[3]?' class="on"':'')+'><i class="dot" style="background:'+r[2]+'"></i><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')+'</div>';
+const BP_RNG={low:['90','60'],opt:['120','80'],nor:['120–129','80–84'],hn:['130–139','85–89'],g1:['140–159','90–99'],g2:['160–179','100–109'],g3:['180','110']};
+const bpRows=k=>BP_CATS.map(c=>{ const r=BP_RNG[c.k].map(exN); return [biL(c.en,c.l), c.k==='low'?'أقل من '+r[0]+' أو أقل من '+r[1]:c.k==='opt'?'أقل من '+r[0]+' وأقل من '+r[1]:c.k==='g3'?r[0]+' أو أكثر، أو '+r[1]+' أو أكثر':r[0]+' أو '+r[1], c.c, c.k===k]; });
+const suVal=mg=>settings.unit==='mg'?String(mg):(mg/18).toFixed(1);
+const suRows=(w,k)=>{ const sg=sugarSegs(w,dmMode()); return sg.map((s,i)=>{ const D=SU_DEF[s[0]]; return [biL(D.en,D.l), i===0?'أقل من '+exN(suVal(s[2])):i===sg.length-1?'من '+exN(suVal(s[1]))+' فأكثر':'من '+exN(suVal(s[1]))+' إلى أقل من '+exN(suVal(s[2])), D.c, s[0]===k]; }); };
+const EX={
+  bp:k=>({t:'تصنيف قراءة الضغط',h:exP('الرقم الأول <bdi>Systolic</bdi> · الانقباضي: الضغط عندما ينقبض القلب. والثاني <bdi>Diastolic</bdi> · الانبساطي: الضغط عندما يرتخي.')+exT(bpRows(k))+
+    exP('إذا وقع كل رقم في درجة، تُحسب القراءة على الدرجة الأعلى. القراءة الواحدة لا تكفي للحكم، والمتوسط أهم منها.')+'<small>حسب الدليل الأوروبي لارتفاع ضغط الدم 2023</small>'}),
+  bpavg:()=>({t:'متوسط الضغط',h:exP('متوسط كل قراءات الفترة. القياس في المنزل يكون عادةً أقل من العيادة، لذلك حدّه مختلف:')+
+    exT([['القياس المنزلي (المتوسط)','مرتفع من '+exN('135/85'),'#EA7A14'],['القياس في العيادة','مرتفع من '+exN('140/90'),'#8E8BB8']])+exP('يكفي أن يصل أحد الرقمين إلى الحد ليُعد المتوسط مرتفعاً. كلما زادت القراءات كان المتوسط أدق.')+'<small>حسب الدليل الأوروبي لارتفاع ضغط الدم 2023</small>'}),
+  pulse:()=>({t:'النبض',h:exP('عدد دقات القلب في الدقيقة. المعتاد للبالغ وقت الراحة من '+exN('60')+' إلى '+exN('100')+'، وقد يكون أقل عند من يمارس الرياضة.')+exP('يرتفع مع الحركة والتوتر والقهوة، فاسترح 5 دقائق قبل القياس.')}),
+  ampm:()=>({t:'الصباح والمساء',h:exP('الصباح: القراءات قبل الساعة 12 ظهراً. والمساء: القراءات بعدها.')+exP('الضغط يتغيّر خلال اليوم، والفرق بين المتوسطين يساعد الطبيب في معرفة الوقت الذي يرتفع فيه.')}),
+  minmax:()=>({t:'الأعلى والأقل',h:exP('أعلى قراءة وأقل قراءة في الفترة، مع تاريخ كل منهما.')+exP('قراءة واحدة بعيدة عن غيرها قد تكون بسبب الحركة أو التوتر أو طريقة القياس. إذا تكررت فأخبر الطبيب.')}),
+  cnt:()=>({t:'عدد القراءات',h:exP('عدد القراءات المسجّلة في الفترة. كلما زاد كان المتوسط أدق.')}),
+  dist:()=>({t:'توزيع القراءات',h:exP('الشريط يبيّن نصيب كل تصنيف من قراءات الفترة، والرقم بجانب كل تصنيف هو عدد قراءاته.')}),
+  su:a=>{ const p=String(a||'').split(','), w=WHEN[p[0]]?p[0]:'rand'; return {t:'تصنيف السكر: '+WHEN[w],h:exP(w==='fast'?'قراءة بعد 8 ساعات على الأقل بدون أكل.':w==='post'?'قراءة بعد ساعتين من بداية الأكل.':'الحدود تختلف حسب وقت القياس.')+
+    exT(suRows(w,p[1]))+exP('الوحدة: '+unitLbl()+'. '+(dmMode()?'الحدود هنا أهداف مريض السكري، وقد يحدد لك طبيبك هدفاً آخر.':'الحدود هنا لمن ليس لديه سكري. القراءة الواحدة لا تكفي للتشخيص.'))+'<small>حسب الجمعية الأمريكية للسكري ADA</small>'}; },
+  suall:()=>({t:'متوسط كل القراءات',h:exP('متوسط كل قراءات السكر في الفترة مهما كان وقت القياس. يفيد في المتابعة العامة، أما المقارنة بالحدود فتكون بمتوسط الصائم أو متوسط بعد الأكل.')}),
+  good:()=>({t:dmMode()?'ضمن الهدف':'ضمن الطبيعي',h:exP('نسبة قراءات السكر التي وقعت '+(dmMode()?'ضمن الهدف':'ضمن الحدود الطبيعية')+' من كل قراءات الفترة. كل قراءة تُقارن بحدود وقت قياسها.')}),
+  lab:()=>({t:'تصنيف نتيجة المختبر',h:exT([[biL('Normal','طبيعي'),'النتيجة داخل النطاق',ST.ok.c],[biL('High','مرتفع'),'أعلى من النطاق',ST.hi.c],[biL('Low','منخفض'),'أقل من النطاق',ST.lo.c],['حدّي','قريبة من الحد، مثل «ما قبل السكري» و«غير كافٍ»',ST.bd.c],['بدون نطاق','لا يوجد نطاق للمقارنة',ST.na.c]])+
+    exP('النطاق هو المكتوب في ورقة المختبر، وإذا لم يُكتب فنطاق التطبيق. والخروج البسيط عن النطاق لا يعني دائماً وجود مرض، فاسأل الطبيب عنه.')}),
+  cmp:()=>{ const c=cmpNow; if(!c) return null; const r=x=>'من '+exN(fDate(x.a))+' إلى '+exN(fDate(x.b)); return {t:'المقارنة بالفترة السابقة',h:
+    exT([['الفترة المختارة',r(c.B)+'<br>'+(c.n[0]?nRead(c.n[0]):'لا توجد قراءات')+(c.cur?'، المتوسط '+exN(c.cur):''),'#231F5C'],['الفترة السابقة',r(c.P)+'<br>'+(c.n[1]?nRead(c.n[1]):'لا توجد قراءات')+(c.prv?'، المتوسط '+exN(c.prv):''),'#8E8BB8']])+
+    exP('الفترتان بنفس عدد الأيام. تحتاج المقارنة إلى 3 قراءات على الأقل في كل فترة'+(tab==='su'?'، وتكون بين قراءات الصائم أو بين قراءات بعد الأكل. والفرق الذي يقل عن '+exN(settings.unit==='mg'?'6':'0.3')+' لا يُعد تغيّراً.':'. والفرق الذي يقل عن '+exN('3')+' لا يُعد تغيّراً.'))}; }
+};
+let cmpNow=null;
+function openEx(key,from){
+  if(exOpen) return; const i=key.indexOf(':'), f=EX[i<0?key:key.slice(0,i)], o=f&&f(i<0?'':key.slice(i+1)); if(!o) return;
+  exOpen=true; exClosing=false; exFrom=from||null; exDown=null;
+  $('exT').textContent=o.t; $('exB').innerHTML=o.h;
+  try{ history.pushState({ex:1},''); }catch(e){}
+  exInert=!document.querySelector('main').inert; if(exInert) setBg(true); $('detail').inert=true;
+  $('exw').classList.add('open'); const p=$('exw').querySelector('.panel'); p.scrollTop=0; p.focus({preventScroll:true});
+}
+function closeEx(){ if(!exOpen||exClosing) return; exClosing=true; history.back(); setTimeout(()=>{ if(exOpen&&exClosing) hideEx(); },600); }
+function hideEx(){ exOpen=false; exClosing=false; $('exw').classList.remove('open'); if(exInert) setBg(false); $('detail').inert=false; if(exFrom&&exFrom.isConnected) exFrom.focus({preventScroll:true}); exFrom=null; }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-ex]'); if(b) openEx(b.dataset.ex,b); });
+document.addEventListener('keydown',e=>{ if(e.key!=='Enter'&&e.key!==' ') return; const b=e.target.closest&&e.target.closest('[data-ex]'); if(b&&b.tagName!=='BUTTON'){ e.preventDefault(); openEx(b.dataset.ex,b); } });
+$('exw').addEventListener('pointerdown',e=>{ exDown=e.target; });
+/* الخلفية تغلق النافذة فقط إذا بدأت الضغطة عليها، لا بالضغطة التي فتحتها */
+$('exw').addEventListener('click',e=>{ if(e.target.closest('[data-exx]')||(e.target===$('exw')&&exDown===$('exw'))) closeEx(); });
+sheetDrag($('exw'),closeEx);
 
 /* ---------- التقرير ---------- */
 function setRange(days){
@@ -2055,8 +2225,8 @@ function rangeBounds(){
   if(a>b){const t=a;a=b;b=t;}
   return {a, b, end:b+864e5};
 }
-function reportData(){
-  const {a,b,end}=rangeBounds();
+function reportData(R){
+  const {a,b,end}=R||rangeBounds();
   const recs=records.filter(r=>r.t>=a && r.t<end).sort((x,y)=>x.t-y.t);
   const st={count:recs.length, from:a, to:b};
   st.sys=avgOf(recs,'sys'); st.dia=avgOf(recs,'dia'); st.pulse=avgOf(recs,'pulse');
@@ -2072,8 +2242,8 @@ function reportData(){
   st.dist={}; recs.forEach(r=>{const c=classify(r.sys,r.dia); if(c) st.dist[c.k]=(st.dist[c.k]||0)+1;});
   return {recs, st};
 }
-function sugarData(){
-  const {a,b,end}=rangeBounds();
+function sugarData(R){
+  const {a,b,end}=R||rangeBounds();
   const recs=sugars.filter(r=>r.t>=a && r.t<end).sort((x,y)=>x.t-y.t);
   const st={count:recs.length, from:a, to:b};
   const av=arr=>arr.length?arr.reduce((s,x)=>s+x.mg,0)/arr.length:null;
@@ -2089,11 +2259,45 @@ const bpTxt=(o)=>o&&o.sys?o.sys+'/'+o.dia:'—';
 const suOrder=()=>dmMode()?SU_ORDER_DM:SU_ORDER_WATCH;
 function distHTML(order, dist, count, info){
   const present=order.filter(k=>dist[k]);
-  return '<div class="dist">'+present.map(k=>'<i style="flex:'+dist[k]+';background:'+info(k).c+'"></i>').join('')+'</div>'+
-    '<div class="legend">'+present.map(k=>'<span><i class="dot" style="background:'+info(k).c+'"></i>'+biL(info(k).en,info(k).l)+' <b class="num" style="font-weight:500">'+dist[k]+'</b></span>').join('')+'</div>';
+  return '<div class="exd"'+EXA('dist')+'><div class="dist">'+present.map(k=>'<i style="flex:'+dist[k]+';background:'+info(k).c+'"></i>').join('')+'</div>'+
+    '<div class="legend">'+present.map(k=>'<span><i class="dot" style="background:'+info(k).c+'"></i>'+biL(info(k).en,info(k).l)+' <b class="num" style="font-weight:500">'+dist[k]+'</b></span>').join('')+'</div></div>';
 }
-const kv=(l,v,sm)=>'<div class="kv"><span>'+l+'</span><b><bdi class="num">'+v+'</bdi>'+(sm?'<small>'+sm+'</small>':'')+'</b></div>';
+const EXA=k=>k?' data-ex="'+k+'" role="button" tabindex="0"':'';
+const kv=(l,v,sm,ex)=>'<div class="kv"'+EXA(ex)+'><span>'+l+(ex?I('info','xs exi'):'')+'</span><b><bdi class="num">'+v+'</bdi>'+(sm?'<small>'+sm+'</small>':'')+'</b></div>';
 
+/* ---------- المقارنة بالفترة السابقة (6.11) ----------
+   الفترة السابقة بنفس عدد الأيام، وتنتهي قبل بداية الفترة المختارة مباشرة. لا مقارنة مع «الكل».
+   الفرق أقل من 3 في الضغط أو أقل من 0.3 ملمول/لتر في السكر لا يُعد تغيّراً. السكر يُقارن بنفس وقت القياس فقط */
+const bpHigh=st=>st.sys>=135||st.dia>=85;
+const CMP_MIN=3;
+function prevBounds(B){ const d=new Date(B.a), n=Math.round((B.end-B.a)/864e5); d.setDate(d.getDate()-n); return {a:d.getTime(), b:B.a-864e5, end:B.a}; }
+function cmpData(su,B,all){
+  if(all||!(B.a>0)) return null;
+  const P=prevBounds(B), few={k:'few',t:'القراءات لا تكفي للمقارنة',s:'',doc:'القراءات لا تكفي للمقارنة بالفترة السابقة',P,B};
+  let cur,prv,ds,word='',low,wasLow,high;
+  if(su){
+    const c=sugarData(B), p=sugarData(P), w=['fast','post'].find(k=>c.st[k].n>=CMP_MIN&&p.st[k].n>=CMP_MIN);
+    few.n=[c.recs.length,p.recs.length]; if(!w) return few;
+    cur=fmtSug(c.st[w].v); prv=fmtSug(p.st[w].v); ds=[+cur-+prv]; word=w==='fast'?'متوسط الصائم ':'متوسط بعد الأكل ';
+    const LOW=['vlow','low','below'], cc=classifySugar(c.st[w].v,w), pc=classifySugar(p.st[w].v,w), nl=x=>(x.st.dist.vlow||0)+(x.st.dist.low||0);
+    low=LOW.includes(cc.k)||nl(c)>nl(p); wasLow=LOW.includes(pc.k); high=!['nor','tgt'].includes(cc.k)&&!low; few.n=[c.st[w].n,p.st[w].n];
+  }else{
+    const c=reportData(B), p=reportData(P); few.n=[c.recs.length,p.recs.length];
+    if(c.recs.length<CMP_MIN||p.recs.length<CMP_MIN) return few;
+    cur=bpTxt(c.st); prv=bpTxt(p.st); ds=[c.st.sys-p.st.sys, c.st.dia-p.st.dia];
+    low=classify(c.st.sys,c.st.dia).k==='low'; wasLow=classify(p.st.sys,p.st.dia).k==='low'; high=bpHigh(c.st);
+  }
+  const min=su?(settings.unit==='mg'?5.4:0.3):3, dn=ds.some(x=>x<=-min+1e-9), up=ds.some(x=>x>=min-1e-9), base={P,B,n:few.n,cur,prv,word};
+  const num=x=>su&&settings.unit!=='mg'?Math.abs(x).toFixed(1):String(Math.abs(x));
+  const was='كان '+prv+'، والآن '+cur, W=word+was;
+  if(dn===up) return Object.assign(base,{k:'near',t:'قريب من الفترة السابقة',s:W,doc:'قريب من الفترة السابقة ('+prv+')'});
+  const same=ds.every(x=>dn?x<=1e-9:x>=-1e-9), diff=ds.map(num).join('/'), by=(dn?'أقل':'أعلى')+' بـ '+diff;
+  const s=same?word+'كان '+prv+'، وصار '+by:W;
+  const doc=(dn?'أقل':'أعلى')+' من الفترة السابقة'+(same?' بـ '+diff:' ('+prv+')');
+  if(dn) return Object.assign(base,{k:low?'down':'better',dir:'dn',t:low?'أقل من الفترة السابقة':'أفضل من الفترة السابقة',s,doc});
+  return Object.assign(base,{k:!high||wasLow?'up':'worse',dir:'up',t:'أعلى من الفترة السابقة',s,doc});
+}
+const cmpHTML=c=>!c?'':'<button type="button" class="cmpb '+c.k+'" data-ex="cmp">'+I(c.dir==='dn'?'adn':c.dir==='up'?'aup':'cmp')+'<span><b>'+escapeHtml(c.t)+'</b>'+(c.s?'<small>'+escapeHtml(c.s)+'</small>':'')+'</span>'+I('info','xs')+'</button>';
 function showDates(){
   const f=v=>{const t=dayStart(v); return v&&Number.isFinite(t)?fDate(t):'—';};
   $('rFromTxt').textContent=f($('rFrom').value); $('rToTxt').textContent=f($('rTo').value);
@@ -2110,19 +2314,19 @@ function renderReport(){
   const {recs, st}=su?sugarData():reportData();
   $('rCount').textContent=recs.length?nRead(recs.length):'';
   if(!recs.length){ B.innerHTML='<div class="card empty">'+I('calx','lg')+'<p style="margin:8px 0 0">لا توجد قراءات '+(su?'سكر':'ضغط')+' في هذه الفترة.</p></div>'; return; }
-  const SM=su?suSum(st):bpSum(st); if(SM) $('rSum').innerHTML=sumHead(SM);
+  const SM=su?suSum(st):bpSum(st); cmpNow=cmpData(su,rangeBounds(),rDays===0); $('rSum').innerHTML=(SM?sumHead(SM):'')+cmpHTML(cmpNow);
   let h='', ch='';
   if(su){
     ch='<div class="card"><h2>القراءات<span class="lg"><span><i style="background:#4DA3FF"></i>'+unitLbl()+'</span></span></h2><canvas class="chart" id="rChart"></canvas>'+
       '<div class="cnote">المنطقة المظللة: '+(dmMode()?'نطاق الهدف':'النطاق الطبيعي')+'، ولون النقطة حسب التصنيف</div></div>';
     const mx=st.max, mn=st.min;
     h+='<div class="card">'+
-      kv(bi('Fasting average','متوسط الصائم'),st.fast.v?fmtSug(st.fast.v):'—',st.fast.n?nRead(st.fast.n):'')+
-      kv(bi('After-meal average','متوسط بعد الأكل'),st.post.v?fmtSug(st.post.v):'—',st.post.n?nRead(st.post.n):'')+
-      kv(bi('Overall average','متوسط كل القراءات'),fmtSug(st.all),nRead(st.count))+
-      kv(bi('Highest','الأعلى'),fmtSug(mx.mg),fDate(mx.t)+' · '+biL(WHEN_EN[mx.w],WHEN_SHORT[mx.w]))+
-      kv(bi('Lowest','الأقل'),fmtSug(mn.mg),fDate(mn.t)+' · '+biL(WHEN_EN[mn.w],WHEN_SHORT[mn.w]))+
-      kv(dmMode()?bi('In target','ضمن الهدف'):bi('In normal range','ضمن الطبيعي'),st.goodPct+'%')+
+      kv(bi('Fasting average','متوسط الصائم'),st.fast.v?fmtSug(st.fast.v):'—',st.fast.n?nRead(st.fast.n):'',st.fast.v?'su:fast,'+classifySugar(st.fast.v,'fast').k:'su:fast')+
+      kv(bi('After-meal average','متوسط بعد الأكل'),st.post.v?fmtSug(st.post.v):'—',st.post.n?nRead(st.post.n):'',st.post.v?'su:post,'+classifySugar(st.post.v,'post').k:'su:post')+
+      kv(bi('Overall average','متوسط كل القراءات'),fmtSug(st.all),nRead(st.count),'suall')+
+      kv(bi('Highest','الأعلى'),fmtSug(mx.mg),fDate(mx.t)+' · '+biL(WHEN_EN[mx.w],WHEN_SHORT[mx.w]),'su:'+mx.w+','+classifySugar(mx.mg,mx.w).k)+
+      kv(bi('Lowest','الأقل'),fmtSug(mn.mg),fDate(mn.t)+' · '+biL(WHEN_EN[mn.w],WHEN_SHORT[mn.w]),'su:'+mn.w+','+classifySugar(mn.mg,mn.w).k)+
+      kv(dmMode()?bi('In target','ضمن الهدف'):bi('In normal range','ضمن الطبيعي'),st.goodPct+'%','','good')+
       distHTML(suOrder(), st.dist, st.count, k=>SU_DEF[k])+'</div>'+ch;
     h+='<div class="rlist"><h2>كل القراءات</h2>'+dayGroups(recs.slice().reverse(),rowSU)+'</div>';
     h+='<div class="card tblcard"><h2>كل القراءات</h2><div class="tblwrap"><table class="tbl"><thead><tr><th>اليوم</th><th>التاريخ</th><th>الساعة</th><th>'+bi('Reading','القراءة')+'</th><th>'+bi('Timing','وقت القياس')+'</th><th>'+bi('Category','التصنيف')+'</th><th>ملاحظات</th></tr></thead><tbody>'+
@@ -2136,12 +2340,12 @@ function renderReport(){
       '<div class="cnote">'+(bpDaily(recs)?'عمود لكل يوم من متوسط الانبساطي إلى متوسط الانقباضي':'عمود لكل قراءة من الانبساطي (أسفله) إلى الانقباضي (أعلاه)')+'، ولونه حسب التصنيف. الخطان المتقطعان: حد القياس المنزلي 135/85.</div></div>';
     if(recs.some(r=>r.pulse>0)) ch+='<div class="card"><h2><span><bdi>Pulse</bdi> · النبض</span></h2><canvas class="chart sm" id="rPulse"></canvas></div>';
     h+='<div class="card">'+
-      kv(bi('Average','المتوسط'),bpTxt(st),ac?biL(ac.en,ac.l):'')+
-      kv(bi('Average pulse','متوسط النبض'),st.pulse||'—',st.pmin!=null?'المدى <span class="num">'+st.pmin+'–'+st.pmax+'</span>':'')+
-      kv(bi('Morning','الصباح'),bpTxt(st.am),st.am.n?nRead(st.am.n):'')+
-      kv(bi('Evening','المساء'),bpTxt(st.pm),st.pm.n?nRead(st.pm.n):'')+
-      kv(bi('Highest','الأعلى'),bpTxt(st.max),fDate(st.max.t))+
-      kv(bi('Lowest','الأقل'),bpTxt(st.min),fDate(st.min.t))+
+      kv(bi('Average','المتوسط'),bpTxt(st),bpHigh(st)?'مرتفع حسب القياس المنزلي':ac?biL(ac.en,ac.l):'','bpavg')+
+      kv(bi('Average pulse','متوسط النبض'),st.pulse||'—',st.pmin!=null?'المدى <span class="num">'+st.pmin+'–'+st.pmax+'</span>':'','pulse')+
+      kv(bi('Morning','الصباح'),bpTxt(st.am),st.am.n?nRead(st.am.n):'','ampm')+
+      kv(bi('Evening','المساء'),bpTxt(st.pm),st.pm.n?nRead(st.pm.n):'','ampm')+
+      kv(bi('Highest','الأعلى'),bpTxt(st.max),fDate(st.max.t),'minmax')+
+      kv(bi('Lowest','الأقل'),bpTxt(st.min),fDate(st.min.t),'minmax')+
       distHTML(BP_CATS.map(c=>c.k), st.dist, st.count, k=>BP_CATS.find(c=>c.k===k))+'</div>'+ch;
     h+='<div class="rlist"><h2>كل القراءات</h2>'+dayGroups(recs.slice().reverse(),rowBP)+'</div>';
     h+='<div class="card tblcard"><h2>كل القراءات</h2><div class="tblwrap"><table class="tbl"><thead><tr><th>اليوم</th><th>التاريخ</th><th>الساعة</th><th>'+bi('BP','الضغط')+'</th><th>'+bi('Pulse','النبض')+'</th><th>'+bi('Category','التصنيف')+'</th><th>ملاحظات</th></tr></thead><tbody>'+
@@ -2450,15 +2654,15 @@ function renderSettings(){
   $('sDmInfo').textContent='يحدد الحدود التي تُقارن بها قراءات السكر والسكر التراكمي. الآن: '+(dmOn?'أهداف مريض السكري.':'الحدود الطبيعية لمن ليس لديه سكري.');
   $('sUnitBox').classList.toggle('hide', settings.cond==='bp');
   document.querySelectorAll('#sUnit .chip').forEach(c=>{const on=c.dataset.u===settings.unit; c.classList.toggle('on',on); c.setAttribute('aria-pressed',on);});
-  const cl=settings.provider==='claude';
+  const gm=settings.provider==='gemini';
   document.querySelectorAll('#sProv .chip').forEach(c=>c.classList.toggle('on',c.dataset.p===settings.provider));
-  $('pGemini').classList.toggle('hide',cl); $('pClaude').classList.toggle('hide',!cl);
+  $('pGemini').classList.toggle('hide',!gm); $('pClaude').classList.toggle('hide',settings.provider!=='claude'); $('pGpt').classList.toggle('hide',settings.provider!=='chatgpt');
   $('sKeyLbl').textContent='مفتاح '+provName()+' API';
-  $('sKey').placeholder=cl?'sk-ant-...':'AIza...';
+  $('sKey').placeholder=curProv().ph||'AIza...';
   $('sKey').value=curKey()||'';
   $('sAuto').checked=!!settings.autoRead; $('sPhotos').checked=!!settings.keepPhotos;
-  $('sModel').textContent=cl?(settings.claudeModel||'تلقائي'):(settings.gemModel||'تلقائي (الأسرع)');
-  $('gemModelBox').classList.toggle('hide', cl || !settings.gemKey);
+  $('sModel').textContent=settings[curProv().m]||(gm?'تلقائي (الأسرع)':'تلقائي');
+  $('gemModelBox').classList.toggle('hide', !gm || !settings.gemKey);
   fillGemSelect();
   $('sCrop').checked=!!settings.autoCrop; $('sEnh').checked=!!settings.enhance;
   $('bInfo').textContent='المحفوظ في هذا الجهاز: '+backupCount();
@@ -2569,19 +2773,20 @@ $('sPhotos').addEventListener('change',()=>{settings.keepPhotos=$('sPhotos').che
 $('sKeySave').onclick=async()=>{
   const k=$('sKey').value.trim().replace(/\s+/g,'');
   if(!k) return setStatus($('sKeyStatus'),'err','الصق المفتاح أولاً.');
-  const cl=settings.provider==='claude';
-  if(cl){settings.claudeKey=k; settings.claudeModel='';} else {settings.gemKey=k; settings.gemModel=''; settings.gemThinkMap={}; gemListCache=null;}
+  const pk=settings.provider, V=PROV[pk], paid=!!V.paid;
+  if(paid){settings[V.k]=k; settings[V.m]='';} else {settings.gemKey=k; settings.gemModel=''; settings.gemThinkMap={}; gemListCache=null;}
   saveSettings();
   setStatus($('sKeyStatus'),'info','<span class="spin"></span>جارٍ الاختبار…'); $('sKeySave').disabled=true;
-  const p=cl?await clPickModel():await pickModel(); $('sKeySave').disabled=false;
+  const p=await (pk==='claude'?clPickModel():pk==='chatgpt'?gptPickModel():pickModel()); $('sKeySave').disabled=false;
+  if(p.model&&paid&&settings[V.k]===k){ settings[V.m]=p.model; saveSettings(); }
+  if(settings.provider!==pk) return; /* اختار خدمة أخرى أثناء الاختبار */
   if(p.model){
-    if(cl){ settings.claudeModel=p.model; $('sModel').textContent=p.model; } else { $('sModel').textContent='تلقائي (الأسرع)'; }
-    saveSettings(); renderSettings();
-    setStatus($('sKeyStatus'),'ok','المفتاح يعمل. القراءة التلقائية جاهزة.'+(cl?' (تأكد من وجود رصيد مشحون)':''));
-  } else setStatus($('sKeyStatus'),'err',escapeHtml(cl?clError(p.err):gemError(p.err))+' (المفتاح محفوظ ويمكنك تعديله)');
+    renderSettings();
+    setStatus($('sKeyStatus'),'ok','المفتاح يعمل. القراءة التلقائية جاهزة.'+(paid?' (تأكد من وجود رصيد مشحون)':''));
+  } else setStatus($('sKeyStatus'),'err',escapeHtml((pk==='claude'?clError:pk==='chatgpt'?gptError:gemError)(p.err))+' (المفتاح محفوظ ويمكنك تعديله)');
 };
 $('sKeyDel').onclick=async()=>{ if(!await confirmBox('مسح المفتاح','ستتوقف القراءة التلقائية عبر '+provName()+'. هل أنت متأكد؟','مسح')) return;
-  if(settings.provider==='claude'){settings.claudeKey='';settings.claudeModel='';} else {settings.gemKey='';settings.gemModel='';settings.gemList=[];settings.gemThinkMap={};gemListCache=null;}
+  if(curProv().paid){settings[curProv().k]='';settings[curProv().m]='';} else {settings.gemKey='';settings.gemModel='';settings.gemList=[];settings.gemThinkMap={};gemListCache=null;}
   saveSettings(); renderSettings(); clearStatus($('sKeyStatus')); toast('تم مسح المفتاح'); };
 
 /* مشاركة التطبيق */
@@ -2604,7 +2809,7 @@ $('bExport').onclick=async()=>{
     const photos={};
     for(const r of [...records,...sugars]){ if(r.hasPhoto){ const b=await PhotoDB.get(r.id); if(b) photos[r.id]=await blobToDataURL(b); } }
     for(const v of labs){ for(const f of v.files||[]){ const k=fileKey(v.id,f.n); const b=await PhotoDB.get(k); if(b) photos[k]=await blobToDataURL(b); } }
-    const s=Object.assign({},settings); delete s.gemKey; delete s.claudeKey;
+    const s=Object.assign({},settings); Object.values(PROV).forEach(p=>delete s[p.k]);
     const data={app:'daghti', version:3, exported:new Date().toISOString(), settings:s, records, sugars, labs, ranges:RNG, photos};
     const base='مؤشرات-نسخة-احتياطية_', tail=isoDate(Date.now())+'_'+nowStamp()+'.json', cnt=backupCount();
     const how=await shareOrDownload(new Blob([JSON.stringify(data)],{type:'application/json'}),base+tail);
@@ -3145,6 +3350,7 @@ let skipPop=false;
 window.addEventListener('popstate',async()=>{
   if(instOpen){ hideInst(); return; }
   if(vw){ hideViewer(); return; }
+  if(exOpen){ hideEx(); return; }
   if(rngOpen){
     if($('dlg').classList.contains('open')&&!rngClosing){ try{ history.pushState({rng:1},''); }catch(e){} $('dlgB').lastElementChild.click(); return; }
     hideRng(); return;
@@ -3188,7 +3394,7 @@ function renderTest(){
   setCbar(g.name,'<div class="cv"><b class="num">'+escapeHtml(valTxt(t))+'</b><span style="color:'+stc+'">'+escapeHtml(st.l)+'</span></div>');
   let h='<div class="top"><div class="wrap">'+subBar(g.name, g.sub)+
     '<div class="meta" style="margin-top:12px">آخر نتيجة · '+escapeHtml(dayName(g.last.v.t))+' <span class="num">'+fDate(g.last.v.t)+'</span>'+(g.last.v.lab?' · <bdi>'+escapeHtml(g.last.v.lab)+'</bdi>':'')+'</div>'+
-    '<div class="sumT" style="color:'+stc+'">'+biL(stEn(st),st.l)+'</div>'+
+    '<div class="sumT" style="color:'+stc+'"'+EXA('lab')+'>'+biL(stEn(st),st.l)+I('info','xs exi')+'</div>'+
     '<div class="big" data-cbt><span class="num">'+escapeHtml(valTxt(t))+'</span>'+(t.unit?'<small dir="ltr">'+escapeHtml(t.unit)+'</small>':'')+'</div>'+
     (rs?'<div class="tst">'+escapeHtml(rs.replace(/^و/,''))+'</div>':'')+rangeBar(t)+
     (hasL?'<div class="rline"><span>'+(t.src==='lib'?(rs?'النطاق من التطبيق، غير مكتوب في الورقة':'لا يوجد نطاق في الورقة'):'النطاق كما في الورقة')+'<small>'+(t.src==='lib'?(docOf(t)?'أكّده الطبيب في '+fDate(docOf(t)):'لم يؤكده الطبيب بعد'):'وفي نتائج سابقة من التطبيق')+'</small></span><button type="button" class="btn" id="ltRng">'+I('pencil')+'تعديل النطاق</button></div>':'')+
@@ -3295,6 +3501,7 @@ function renderVisit(){
     :'راجع الورقة، وإذا وجدت نتيجة ناقصة فأضفها من «تعديل الزيارة». وبعد المراجعة اضغط «إخفاء».')+'</p>'+
     VU.map(t=>'<div class="vu"><span><b>'+escapeHtml(tBi(t))+'</b> <bdi class="num">'+escapeHtml(valTxt(t)+(t.unit?' '+t.unit:''))+'</bdi>: '+escapeHtml(t.uns)+'</span><button type="button" class="btn ghost vuOk" data-key="'+escapeHtml(tKey(t))+'">تأكيد</button></div>').join('')+
     VW.map((w,i)=>'<div class="vu"><span>'+escapeHtml(w)+'</span><button type="button" class="btn ghost vwOk" data-i="'+i+'">إخفاء</button></div>').join('')+'</div>';
+  if(curKey()) h+='<p class="sndl" style="margin:12px 4px 0">عند طلب الملخص: النتائج '+sendTxt()+'.</p>';
   h+='<div id="vSumBox">'+sumHTML(v)+'</div>';
   const vo=v.tests.filter(t=>isOut(labStatus(t))).sort(labOrd);
   if(vo.length) h+='<div class="rows att"><div class="atth"><b>خارج النطاق</b><i>'+nTest(vo.length)+'</i></div>'+vo.map(t=>testRow(t,prevOf(v,t))).join('')+'</div>';
@@ -3419,7 +3626,7 @@ async function runSummary(){
   sumBusy=true; const btn=$('vSum'); if(btn) btn.disabled=true;
   const box=$('vSumBox'); const t0=Date.now(); diag={}; readAbort=new AbortController();
   const tick=()=>{ const b=$('vSumBox'); if(!b||curVisitId!==v.id) return; const sec=Math.round((Date.now()-t0)/1000);
-    b.innerHTML='<div class="status show info"><span class="spin"></span>جارٍ كتابة الملخص… <span class="num">'+sec+'</span> ث'+(sec>=5?' <button class="btn ghost" id="vSumStop" style="min-height:36px;padding:0 12px;font-size:13px;margin-inline-start:8px">إيقاف</button>':'')+'</div>';
+    tickBox(b,sec,'<div class="status show info"><span class="spin"></span>جارٍ كتابة الملخص… <span class="num">'+sec+'</span> ث'+(sec>=5?' <button class="btn ghost" id="vSumStop" style="min-height:36px;padding:0 12px;font-size:13px;margin-inline-start:8px">إيقاف</button>':'')+'</div>',h=>{ b.innerHTML=h; });
     const st=$('vSumStop'); if(st) st.onclick=()=>{ if(readAbort) readAbort.abort(); }; };
   tick(); const iv=setInterval(tick,1000);
   let r; try{ r=await aiJSON([{text:prompt}],{timeout:60000,maxTokens:8000}); }catch(e){ r={error:'حدث خطأ غير متوقع.'}; }
@@ -3450,7 +3657,7 @@ async function runSummary(){
 async function aiJSON(parts, o){
   if(!curKey()) return {error:'لا يوجد مفتاح '+provName()+'. أضفه من الإعدادات.'};
   let r;
-  if(settings.provider==='claude') r=await claudeParts(parts,o); else r=await gemParts(parts,o);
+  r=await (settings.provider==='claude'?claudeParts:settings.provider==='chatgpt'?gptParts:gemParts)(parts,o);
   if(r.error) return r;
   try{ const txt=r.text||''; const m=/\{[\s\S]*\}/.exec(txt); return {json:JSON.parse(m?m[0]:txt)}; }
   catch(e){ return {error:'رد غير مفهوم من '+provName()+'. حاول مرة أخرى.'}; }
@@ -3611,6 +3818,7 @@ function renderLabAdd(){
     '<span class="lan num">'+(i+1)+'</span><button type="button" class="lax" data-i="'+i+'" aria-label="إزالة الصفحة">'+I('x','xs')+'</button></div>').join('');
   $('laFiles').classList.toggle('hide',!F.length);
   $('laHint').textContent=F.length?('أُضيف '+(F.length===1?'ملف واحد':F.length+' ملفات')+'. يمكنك إضافة صفحات أخرى قبل القراءة.'):'صوّر كل صفحة من ورقة النتائج، أو اختر صورها من الألبوم، أو اختر ملف PDF.';
+  $('laSend').textContent=sendTxt();
   $('laRead').disabled=!F.length||labAdd.busy; $('laRead').classList.toggle('hide',!F.length);
 }
 $('laFiles').addEventListener('click',e=>{const b=e.target.closest('.lax'); if(!b||labAdd.busy) return; const f=labAdd.files.splice(+b.dataset.i,1)[0]; if(f&&f.url) URL.revokeObjectURL(f.url); renderLabAdd();});
@@ -3637,8 +3845,8 @@ $('laRead').onclick=async()=>{
   labAdd.busy=true; renderLabAdd(); diag={}; readAbort=new AbortController();
   const t0=Date.now(), my=labAdd; let phase=1;
   const tick=()=>{ if(labAdd!==my) return; const sec=Math.round((Date.now()-t0)/1000);
-    setStatus($('laStatus'),'info','<span class="spin"></span>'+(phase===2?'جارٍ التحقق من النتائج…':phase===3?'جارٍ البحث عن نتائج ناقصة…':'جارٍ قراءة النتائج…')+' <span class="num">'+sec+'</span> ث'+(sec>=5?' <button class="btn ghost" id="laStop" style="min-height:36px;padding:0 12px;font-size:13px;margin-inline-start:8px">إيقاف</button>':'')+
-      (sec>=20?'<div class="small" style="margin-top:4px">الورقة الكاملة تأخذ وقتاً أطول من شاشة الجهاز.</div>':''));
+    tickBox($('laStatus'),sec,'<span class="spin"></span>'+(phase===2?'جارٍ التحقق من النتائج…':phase===3?'جارٍ البحث عن نتائج ناقصة…':'جارٍ قراءة النتائج…')+' <span class="num">'+sec+'</span> ث'+(sec>=5?' <button class="btn ghost" id="laStop" style="min-height:36px;padding:0 12px;font-size:13px;margin-inline-start:8px">إيقاف</button>':'')+
+      (sec>=20?'<div class="small" style="margin-top:4px">الورقة الكاملة تأخذ وقتاً أطول من شاشة الجهاز.</div>':''),h=>setStatus($('laStatus'),'info',h));
     const st=$('laStop'); if(st) st.onclick=()=>{ if(readAbort) readAbort.abort(); }; };
   tick(); const iv=setInterval(tick,1000);
   let r, parts;
@@ -4168,6 +4376,132 @@ function makeLabPdf(vs){
     out.push(pdfPage(cv,W,H)); cv.width=cv.height=0; });
   return buildPdf(out,PW,PH);
 }
+/* ---------- تقرير زيارة الطبيب (6.11): الضغط والسكر والمختبر في ملف واحد ----------
+   الضغط والسكر حسب الفترة المختارة، والمختبر آخر نتيجة لكل فحص مهما كان تاريخها.
+   في تبويب المختبر مع «آخر زيارة» تُستخدم فترة الضغط والسكر المختارة */
+function visitBounds(){
+  let k={d:rDays,a:$('rFrom').value,b:$('rTo').value}; if(k.d===-1) k=rKeep.rd;
+  if(k.d==null){ let a=dayStart(k.a), b=dayStart(k.b); if(!Number.isFinite(a)) a=0; if(!Number.isFinite(b)) b=dayStart(isoDate(Date.now())); if(a>b){ const t=a; a=b; b=t; } return {a,b,end:b+864e5,all:false}; }
+  const b=dayStart(isoDate(Date.now())); let a;
+  if(k.d>0){ const d=new Date(b); d.setDate(d.getDate()-(k.d-1)); a=d.getTime(); }
+  else { const ts=records.concat(sugars).map(r=>r.t); a=ts.length?dayStart(isoDate(Math.min(...ts))):b; }
+  return {a,b,end:b+864e5,all:k.d===0};
+}
+function visitData(){
+  const B=visitBounds(), T=tabs(), D={B,cards:[],att:[]};
+  const cat=(o,c)=>{ o.cat=c.l; o.en=c.en; o.col=inkOf(c.c); };
+  if(T.includes('bp')&&records.length){
+    const {recs,st}=reportData(B), o={k:'bp',en0:'Blood pressure',ar0:'الضغط',recs,n:recs.length};
+    if(recs.length){
+      const c=classify(st.sys,st.dia), hi=bpHigh(st); o.big=bpTxt(st); o.sub='متوسط '+nRead(recs.length);
+      if(hi){ o.cat='مرتفع حسب القياس المنزلي'; o.en='High'; o.col='#B51E2B'; } else cat(o,c);
+      o.more=[st.am.n?'الصباح '+bpTxt(st.am):'',st.pm.n?'المساء '+bpTxt(st.pm):'',st.pulse?'النبض '+st.pulse:''].filter(Boolean).join('   ·   ');
+      if(hi) D.att.push(['Average BP',o.big,'مرتفع (الحد المنزلي 135/85)']); else if(c.k==='low') D.att.push(['Average BP',o.big,'منخفض']);
+      const g3=recs.filter(r=>classify(r.sys,r.dia).k==='g3'); if(g3.length){ const m=g3.reduce((a,r)=>r.sys>a.sys||(r.sys===a.sys&&r.dia>a.dia)?r:a); D.att.push(['Highest BP',bpTxt(m),'قراءة شديدة الارتفاع في '+fDate(m.t)]); }
+      o.cmp=cmpData(false,B,B.all);
+    }
+    D.cards.push(o);
+  }
+  if(T.includes('su')&&sugars.length){
+    const {recs,st}=sugarData(B), o={k:'su',en0:'Blood sugar',ar0:'السكر',recs,n:recs.length}, good=dmMode()?'tgt':'nor';
+    if(recs.length){
+      const w=st.fast.n?'fast':st.post.n?'post':'', EN={fast:'Fasting average',post:'After-meal average'}, AR={fast:'متوسط الصائم',post:'متوسط بعد الأكل'};
+      o.big=fmtSug(w?st[w].v:st.all); o.sub=(w?AR[w]:'متوسط كل القراءات')+'، '+unitLbl();
+      if(w) cat(o,classifySugar(st[w].v,w)); else { o.cat=(st.dist[good]||0)+' من '+st.count+(dmMode()?' ضمن الهدف':' ضمن الطبيعي'); o.en=''; o.col='#16161D'; }
+      o.more=[w==='fast'&&st.post.n?'بعد الأكل '+fmtSug(st.post.v):'',w?st.goodPct+'% من القراءات '+(dmMode()?'ضمن الهدف':'ضمن الطبيعي'):'',nRead(st.count)].filter(Boolean).join('   ·   ');
+      ['fast','post'].forEach(x=>{ if(!st[x].n) return; const c=classifySugar(st[x].v,x); if(c.k!==good) D.att.push([EN[x],fmtSug(st[x].v),c.l]); });
+      const lo=(st.dist.low||0)+(st.dist.vlow||0); if(lo) D.att.push(['Low glucose',fmtSug(st.min.mg),lo===1?'قراءة منخفضة واحدة':(lo===2?'قراءتان منخفضتان':nRead(lo)+' منخفضة')+'، وهذه أقلها']);
+      if((st.dist.vhigh||0)&&dmMode()) D.att.push(['Highest glucose',fmtSug(st.max.mg),'مرتفع جداً في '+fDate(st.max.t)]);
+      o.cmp=cmpData(true,B,B.all);
+    }
+    D.cards.push(o);
+  }
+  const L=latestIn(labs), out=L.filter(x=>isOut(labStatus(x.t)));
+  D.outs=out; D.labs=out.concat(L.filter(x=>!out.includes(x)));
+  out.forEach(x=>D.att.push([tMain(x.t),valTxt(x.t),labStatus(x.t).l+(x.t.uns?' (غير مؤكد)':'')]));
+  D.empty=!D.cards.some(c=>c.n)&&!L.length;
+  return D;
+}
+function makeVisitPdf(D){
+  const PW=595.28, PH=841.89, S=PDF_S, W=Math.round(PW*S), H=Math.round(PH*S), M=30*S, CW=W-2*M, B=D.B;
+  const ff=getComputedStyle(document.body).fontFamily, font=(sz,b)=>(b?'600 ':'400 ')+(sz*S)+'px '+ff, iso=t=>'\u2066'+t+'\u2069';
+  const bottom=H-M-24*S, pages=[]; let c,g,y;
+  const fit=(t,w)=>{ t=String(t); if(g.measureText(t).width<=w) return t; while(t.length>1&&g.measureText(t+'…').width>w) t=t.slice(0,-1); return t+'…'; };
+  const cell=(t,w,sz,b)=>{ t=String(t); let z=sz; g.font=font(z,b); while(g.measureText(t).width>w&&z>7.5){ z-=0.5; g.font=font(z,b); } return fit(t,w); };
+  const put=(t,x,yy,sz,b,col,al,dir)=>{ g.font=font(sz,b); g.fillStyle=col; g.textAlign=al||'right'; g.direction=dir||'rtl'; g.fillText(t,x,yy); const w=g.measureText(t).width; g.direction='rtl'; return w; };
+  const title=iso('Doctor Visit Report')+' · تقرير زيارة الطبيب', per='من '+fDate(B.a)+' إلى '+fDate(B.b);
+  const newPage=()=>{ c=document.createElement('canvas'); c.width=W; c.height=H; g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.direction='rtl'; g.textBaseline='middle'; y=M;
+    if(pages.length){ put(fitT(title+(settings.name?' — '+settings.name:'')+' · '+per,12),W-M,M+8*S,12,true,'#231F5C'); y=M+26*S; } pages.push(c); };
+  const fitT=(t,z)=>{ g.font=font(z,true); return fit(t,CW); };
+  newPage();
+  /* الرأس */
+  const hb=(settings.name?74:60)*S; g.fillStyle='#231F5C'; g.fillRect(M,y,CW,hb);
+  put(title,W-M-14*S,y+21*S,17,true,'#fff'); put('مؤشرات',M+14*S,y+21*S,10,false,'#fff','left');
+  let hy=y+42*S; if(settings.name){ g.font=font(11.5,true); put(fit('الاسم: '+settings.name,CW-28*S),W-M-14*S,hy,11.5,true,'#fff'); hy+=16*S; }
+  put((D.cards.length?'فترة '+D.cards.map(x=>x.ar0).join(' و')+': '+per:'تاريخ التقرير: '+fDate(Date.now())),W-M-14*S,hy,10.5,false,'rgba(255,255,255,.88)');
+  y+=hb+12*S;
+  /* يحتاج انتباه: بنود متتالية، كل جزء باتجاهه */
+  const X0=W-M-12*S, TW=CW-24*S, lh=17*S, sg=[]; let x=0, ln=0;
+  const MAXA=14, items=D.att.slice(0,MAXA);
+  items.forEach((it,i)=>{ const p=[[it[0],10.5,true,'#16161D',hasAr(it[0])?'rtl':'ltr'],[it[1],11,true,'#B51E2B',hasAr(it[1])?'rtl':'ltr'],[it[2],10,false,'#4A4A55','rtl']];
+    let w=0; p.forEach(q=>{ g.font=font(q[1],q[2]); q[0]=fit(q[0],TW*0.6); q.w=g.measureText(q[0]).width; w+=q.w+5*S; });
+    if(x&&x+w>TW){ x=0; ln++; } p.forEach(q=>{ sg.push({q,x,ln}); x+=q.w+5*S; }); x+=16*S; });
+  const rest=D.att.length-items.length, A=D.att.length>0, nl=(A?ln+1+(rest?1:0):1), ah=(26*S+nl*lh+6*S);
+  g.fillStyle=A?'#FDF0F1':'#EFF8F2'; g.fillRect(M,y,CW,ah); g.strokeStyle=A?'#D92D3A':'#178A45'; g.lineWidth=1.2*S; g.strokeRect(M,y,CW,ah);
+  put(A?iso('Needs attention')+' · يحتاج انتباه ('+D.att.length+')':iso('Nothing out of range')+' · لا شيء خارج النطاق',X0,y+15*S,12,true,A?'#A51823':'#126B36');
+  if(A){ sg.forEach(s=>{ const yy=y+34*S+s.ln*lh, q=s.q; put(q[0],q[4]==='ltr'?X0-s.x-q.w:X0-s.x,yy,q[1],q[2],q[3],q[4]==='ltr'?'left':'right',q[4]); });
+    if(rest) put('و'+(rest===1?'بند آخر':rest===2?'بندان آخران':rest+' بنود أخرى')+' في الجدول.',X0,y+34*S+(ln+1)*lh,10,false,'#4A4A55'); }
+  else put('حسب '+[D.cards.some(o=>o.n)?'القراءات المسجّلة في الفترة':'',D.labs.length?'آخر نتائج المختبر':''].filter(Boolean).join(' و')+'.',X0,y+34*S,10,false,'#4A4A55');
+  y+=ah+12*S;
+  /* الضغط والسكر */
+  if(D.cards.length){
+    const nC=D.cards.length, gap=12*S, cw=nC===2?(CW-gap)/2:CW, ch=(D.cards.some(o=>o.n)?232:64)*S;
+    D.cards.forEach((o,i)=>{ const xl=nC===2&&i===0?W-M-cw:M, xr=xl+cw-11*S, tw=cw-22*S;
+      g.strokeStyle='#D8D8E0'; g.lineWidth=S; g.strokeRect(xl,y,cw,ch);
+      put(iso(o.en0)+' · '+o.ar0,xr,y+15*S,12,true,'#231F5C');
+      if(!o.n){ put('لا توجد قراءات في هذه الفترة.',xr,y+38*S,10.5,false,'#6B6B76'); return; }
+      const bw=put(o.big,xr,y+42*S,23,true,'#16161D','right','ltr'); g.font=font(9.5); put(fit(o.sub,tw-bw-8*S),xr-bw-8*S,y+45*S,9.5,false,'#5A5A66');
+      const ct=cell((o.en?iso(o.en)+' · ':'')+o.cat,tw,11.5,true); g.fillStyle=o.col; g.textAlign='right'; g.fillText(ct,xr,y+66*S);
+      const m=cell(o.more,tw,9.5); g.fillStyle='#4A4A55'; g.fillText(m,xr,y+82*S);
+      if(o.cmp){ const col='#333340', d=cell(o.cmp.doc,tw-14*S,10); g.fillStyle=col; g.fillText(d,xr-(o.cmp.dir?13*S:0),y+98*S);
+        if(o.cmp.dir){ const ax=xr-4.5*S, ay=y+98*S, s=o.cmp.dir==='dn'?1:-1; g.strokeStyle=col; g.lineWidth=1.3*S; g.lineCap='round'; g.lineJoin='round'; g.beginPath(); g.moveTo(ax,ay-4*S*s); g.lineTo(ax,ay+4*S*s); g.moveTo(ax-3*S,ay+1*S*s); g.lineTo(ax,ay+4*S*s); g.lineTo(ax+3*S,ay+1*S*s); g.stroke(); } }
+      const cy=y+110*S, hh=ch-116*S;
+      if(o.k==='bp') drawBP(g,xl+4*S,cy,cw-8*S,hh,o.recs,8*S,false); else drawChart(g,xl+4*S,cy,cw-8*S,hh,o.recs,chartOpts(true,8*S));
+      g.direction='rtl'; g.textBaseline='middle'; });
+    y+=ch+14*S;
+  }
+  /* المختبر */
+  let star=false;
+  if(D.labs.length){
+    const cols=[['Test','الفحص',178],['Result','النتيجة',104],['Range','النطاق',112],['Previous','السابقة',70]]; cols.push(['Date','التاريخ',CW/S-cols.reduce((n,k)=>n+k[2],0)]);
+    const rowH=30*S, hdH=29*S;
+    const hdr=()=>{ g.fillStyle='#231F5C'; g.fillRect(M,y,CW,hdH); let cx=W-M; cols.forEach(k=>{ put(k[0],cx-6*S,y+10*S,10,true,'#fff'); put(k[1],cx-6*S,y+21*S,8.5,false,'#fff'); cx-=k[2]*S; }); y+=hdH; };
+    if(y+20*S+hdH+rowH*2>bottom) newPage();
+    const tw=put(iso('Lab results')+' · المختبر',W-M,y+7*S,12,true,'#231F5C'); put('آخر نتيجة لكل فحص، والخارج عن النطاق أولاً',W-M-tw-10*S,y+7.5*S,9.5,false,'#5A5A66'); y+=20*S; hdr();
+    D.labs.forEach(it=>{
+      if(y+rowH>bottom){ newPage(); hdr(); }
+      const t=it.t, st=labStatus(t), p=prevOf(it.v,t), r=rangeAr(t.lo,t.hi), ap=!!r&&appSrc(t), o=D.outs.includes(it); if(ap) star=true;
+      if(o){ g.fillStyle='#FDF0F1'; g.fillRect(M,y,CW,rowH); }
+      const rows=[[{t:tMain(t),z:10.5,b:true},{t:tSub(t),z:9,c:'#5A5A66'}],[{t:valTxt(t),z:11.5,b:true,c:st.c},{t:(stEn(st)?iso(stEn(st))+' · ':'')+st.l+(t.uns?' (غير مؤكد)':''),z:8.5,c:st.c}],
+        [{t:r?r+(ap?' *':''):'—',z:10},{t:unitTxt(t.unit),z:8.5,c:'#5A5A66'}],p?[{t:pvTxt(p.t,t),z:10,c:'#4A4A55'},{t:fDate(p.v.t),z:8.5,c:'#6B6B76'}]:[{t:'—',z:10,c:'#6B6B76'}],[{t:fDate(it.v.t),z:9.5,c:'#4A4A55'}]];
+      let cx=W-M; rows.forEach((q,i)=>{ const w=cols[i][2]*S-10*S, line=(a,yy)=>{ const s=cell(a.t,w,a.z,a.b); g.fillStyle=a.c||'#16161D'; g.textAlign='right'; g.direction=hasAr(s)?'rtl':'ltr'; g.fillText(s,cx-6*S,yy); g.direction='rtl'; };
+        if(q[1]&&q[1].t){ line(q[0],y+10.5*S); line(q[1],y+22*S); } else line(q[0],y+rowH/2); cx-=cols[i][2]*S; });
+      g.strokeStyle=o?'#F0D5D8':'#E6E6EC'; g.lineWidth=S/2; g.beginPath(); g.moveTo(M,y+rowH); g.lineTo(W-M,y+rowH); g.stroke(); y+=rowH;
+    });
+    if(star){ if(y+14*S>bottom) newPage(); put('* النطاق من التطبيق، غير مكتوب في الورقة.',W-M,y+10*S,9,false,'#5A5A66'); y+=16*S; }
+  }
+  const gen=Date.now(), out=[];
+  pages.forEach((cv,i)=>{ g=cv.getContext('2d'); put('التصنيف استرشادي: الضغط ESH 2023، والسكر ADA، والمختبر حسب نطاق الورقة. ولا يغني عن الطبيب.',W-M,H-M-4*S,8,false,'#7A7A85');
+    put((i+1)+' / '+pages.length+'   ·   '+fDate(gen)+' '+isoTime(gen),M,H-M-4*S,8,false,'#7A7A85','left','ltr'); out.push(pdfPage(cv,W,H)); cv.width=cv.height=0; });
+  return buildPdf(out,PW,PH);
+}
+$('rVisit').onclick=async()=>{
+  const D=visitData(); if(D.empty) return alertBox('تقرير زيارة الطبيب','لا توجد قراءات في هذه الفترة ولا نتائج مختبر. اختر فترة أطول.');
+  const btn=$('rVisit'), old=btn.innerHTML; btn.disabled=true; btn.textContent='جارٍ التجهيز…';
+  try{ await new Promise(r=>setTimeout(r,30)); openReport(makeVisitPdf(D),'تقرير-زيارة-الطبيب_'+isoDate(D.B.a)+'_'+isoDate(D.B.b)+'_'+nowStamp()+'.pdf','تقرير زيارة الطبيب'); }
+  catch(e){ console.error(e); alertBox('خطأ','تعذر إنشاء ملف PDF.'); }
+  finally{ btn.disabled=false; btn.innerHTML=old; }
+};
 function labCsv(vs){
   const lines=[['Date التاريخ','Lab المختبر','Category الفئة','Test','الفحص','Result النتيجة','Unit الوحدة','Range النطاق','مصدر النطاق','Status','التصنيف']];
   vs.slice().sort((a,b)=>a.t-b.t).forEach(v=>v.tests.forEach(t=>{ lines.push([fDate(v.t),v.lab||'',CAT_NAME[tCat(t)],tEnm(t)||t.name||'',tArm(t),valTxt(t),t.unit||'',fmtRange(t.lo,t.hi),!fmtRange(t.lo,t.hi)?'':t.src==='lib'?(docOf(t)?'التطبيق (أكّده الطبيب)':'التطبيق'):'الورقة',stEn(labStatus(t)),labStatus(t).l]); }));
@@ -4420,13 +4754,14 @@ const Guide={
     'نبض نبضات قلب',
     'تقرير تقارير PDF Excel إكسل طباعة',
     'نسخة احتياطية تصدير استيراد استرجاع باك',
-    'مفتاح API Gemini جيميني Claude كلود',
+    'مفتاح API Gemini جيميني Claude كلود ChatGPT OpenAI شات',
     'نموذج نماذج موديل',
     'مشغولة زحمة بطيء بطء سرعة تأخير',
     'تحديث إصدار',
     'تثبيت تنزيل',
     'طبيب دكتور',
     'مقارنة قارن فرق',
+    'شرح معنى يعني تفسير توضيح',
     'ملخص تلخيص',
     'زيارة زيارات',
     'بحث ابحث دور',
